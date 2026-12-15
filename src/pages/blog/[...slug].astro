@@ -97,13 +97,13 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
   button { display: none; }
   ol { margin-top: 14px; }
   .outline-nav a {
-    display: block; padding: 6px 12px; border-left: 2px solid #d4d2c9;
-    color: #595851; font: 500 15px/1.35 var(--sans); letter-spacing: -.015em;
+    display: block; padding: 6px 12px; border-left: 2px solid var(--line-soft);
+    color: var(--muted); font: 500 15px/1.35 var(--sans); letter-spacing: -.015em;
   }
   .outline-nav a:focus-visible { outline-offset: -2px; }
-  .outline-nav a[aria-current] { border-color: #f35420; color: var(--accent); }
-  .tags { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 36px; padding-top: 20px; border-top: 1px solid #b9b7ae; font: 13px/1.5 var(--mono); }
-  .tags a:hover { color: #21211f; }
+  .outline-nav a[aria-current] { border-color: var(--dot); color: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); font: 13px/1.5 var(--mono); }
+  .tags a:hover { color: var(--ink); }
   @media(max-width: 760px) {
     .outline-nav { width: 100%; position: static; max-height: none; }
     button:not([hidden]) { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 32px; }

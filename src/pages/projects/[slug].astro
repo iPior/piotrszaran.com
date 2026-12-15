@@ -59,16 +59,16 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
 <style>
   nav, nav a { display: flex; align-items: center; }
   a:hover { color: var(--accent); }
-  .state { color: #a93810; }
+  .state { color: var(--accent-ink); }
   nav { flex-wrap: wrap; gap: 24px; }
   nav:has(a) { margin-top: 24px; }
   nav a { gap: 4px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
   aside { grid-column: 2; grid-row: 1; }
-  aside h2, section time { font: 13px var(--mono); color: #55544e; }
+  aside h2, section time { font: 13px var(--mono); color: var(--muted); }
   aside ul { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
-  aside li { font-size: 12px; border: 1px solid #cdcac2; padding: 4px 8px; background: #efeee8; border-radius: 5px; }
+  aside li { font-size: 12px; border: 1px solid var(--line-soft); padding: 4px 8px; background: var(--chip); border-radius: 5px; }
   ol li { display: flex; gap: 14px; align-items: center; }
-  ol li::before { content: ''; width: 12px; height: 12px; flex-shrink: 0; border: 1px solid #77756d; border-radius: 50%; }
-  ol .done::before { background: #252521; border-color: #252521; }
-  ol .current::before { background: #f35420; border-color: #f35420; }
+  ol li::before { content: ''; width: 12px; height: 12px; flex-shrink: 0; border: 1px solid var(--faint); border-radius: 50%; }
+  ol .done::before { background: var(--ink); border-color: var(--ink); }
+  ol .current::before { background: var(--dot); border-color: var(--dot); }
 </style>

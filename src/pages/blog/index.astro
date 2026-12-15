@@ -45,18 +45,18 @@ const dateLabel = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numer
     display: grid; align-items: center; column-gap: 2.5%; row-gap: 5px;
     grid-template-columns: 94px minmax(0, 1fr) auto auto;
     grid-template-areas: "cover title meta arrow" "cover tags meta arrow";
-    padding: clamp(13px,1.9vh,18px) 6px; border-bottom: 1px solid #cccac2;
+    padding: clamp(13px,1.9vh,18px) 6px; border-bottom: 1px solid var(--line-soft);
   }
   .entry:is(:hover, :focus-visible) { color: var(--accent); }
   .thumbnail {
     grid-area: cover; display: grid; place-items: center; aspect-ratio: 100/62;
-    background: #e7e5de; border-radius: 7px; overflow: hidden; outline: 1px solid #21211f20; outline-offset: -1px;
+    background: var(--chip); border-radius: 7px; overflow: hidden; outline: 1px solid var(--outline); outline-offset: -1px;
   }
   .thumbnail img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
   .thumbnail .square { object-fit: contain; background: #f9f8f8; }
   h2 { grid-area: title; align-self: end; font: 650 22px/1.2 var(--sans); letter-spacing: -.035em; }
-  .tags { grid-area: tags; display: flex; flex-wrap: wrap; gap: 0 14px; align-self: start; font-size: 12px; color: #615f57; }
-  .meta { grid-area: meta; display: grid; text-align: right; gap: 4px; color: #595851; font-size: 13px; }
+  .tags { grid-area: tags; display: flex; flex-wrap: wrap; gap: 0 14px; align-self: start; font-size: 12px; color: var(--muted); }
+  .meta { grid-area: meta; display: grid; text-align: right; gap: 4px; color: var(--muted); font-size: 13px; }
   .entry > :global(svg) { grid-area: arrow; }
   @media(max-width: 660px) {
     .entry:not([hidden]) {

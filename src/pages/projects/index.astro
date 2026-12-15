@@ -39,17 +39,17 @@ const month = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric'
 <style>
   .entry:not([hidden]) {
     display: grid; grid-template-columns: 32px minmax(0, 1fr) 80px 75px auto; align-items: center;
-    column-gap: 2.5%; padding: clamp(13px,1.9vh,18px) 6px; border-bottom: 1px solid #cccac2;
+    column-gap: 2.5%; padding: clamp(13px,1.9vh,18px) 6px; border-bottom: 1px solid var(--line-soft);
   }
   .icon { display: grid; place-content: center; }
   h2 { font: 650 21px/1.25 var(--sans); letter-spacing: -.035em; }
   .entry p {
-    margin-top: 4px; color: #595851; font: 15px/1.45 var(--sans);
+    margin-top: 4px; color: var(--muted); font: 15px/1.45 var(--sans);
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
   }
-  .category, time { color: #595851; font-size: 13px; }
+  .category, time { color: var(--muted); font-size: 13px; }
   .category { display: flex; align-items: center; gap: 7px; }
-  .dot { width: 6px; height: 6px; background: #f35420; border-radius: 50%; }
+  .dot { width: 6px; height: 6px; background: var(--dot); border-radius: 50%; }
   .entry:is(:hover, :focus-visible) { color: var(--accent); }
   @media(max-width: 855px) {
     .entry:not([hidden]) { grid-template-columns: 28px minmax(0,1fr) 75px auto; }

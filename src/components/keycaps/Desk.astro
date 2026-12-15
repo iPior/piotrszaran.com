@@ -9,15 +9,21 @@ const { name, home = false } = Astro.props;
 <Page title={home ? 'Piotr Szaran' : `${name} | Piotr Szaran`} description={Astro.props.description}>
   <div class:list={["desk", { archive: !home }]}>
     <header>
-      <a href="/" aria-label="Piotr Szaran home" class="logo">
-        <svg viewBox="0 0 42 38" width="42" height="38" aria-hidden="true">
-          <rect x="2" y="1" width="38" height="30" rx="5" fill="currentColor" />
-          <path d="M16 30h10v5h7v3H9v-3h7z" fill="currentColor" />
-          <path d="M13 10v6m16-6v6m-13 5q5 5 10 0" fill="none" stroke="#f8f7f2" stroke-width="3" />
-          <circle cx="35" cy="26" r="1.8" fill="#ff5a14" />
-        </svg>
-        {!home && <span>Piotr Szaran</span>}
-      </a>
+      <div class="logo">
+        <button type="button" class="buddy" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
+          <svg viewBox="0 0 42 38" width="42" height="38" aria-hidden="true">
+            <rect x="2" y="1" width="38" height="30" rx="5" fill="currentColor" />
+            <path d="M16 30h10v5h7v3H9v-3h7z" fill="currentColor" />
+            <g fill="none" stroke="var(--bg)" stroke-width="3">
+              <path class="awake" d="M13 10v6m16-6v6" />
+              <path class="asleep" d="M10.5 13q2.5 2.5 5 0m10 0q2.5 2.5 5 0" />
+              <path d="M16 21q5 5 10 0" />
+            </g>
+            <circle cx="35" cy="26" r="1.8" fill="#ff5a14" />
+          </svg>
+        </button>
+        {!home && <a href="/">Piotr Szaran</a>}
+      </div>
       {!home && <a class="freelance" href={studio}>Freelance <ArrowUpRight size={14}/></a>}
     </header>
     <slot />
@@ -63,6 +69,24 @@ const { name, home = false } = Astro.props;
       oscillator.stop(start + delay + .08);
     }
   }
+
+  const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
+  const root = document.documentElement;
+  const syncTheme = () => themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  syncTheme();
+  themeToggle.onclick = () => {
+    clickSound();
+    const dark = root.dataset.theme !== 'dark';
+    const apply = () => {
+      if (dark) root.dataset.theme = 'dark';
+      else delete root.dataset.theme;
+      syncTheme();
+    };
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
+    else apply();
+    try { localStorage.setItem('keycaps-theme', dark ? 'dark' : 'light'); }
+    catch { /* The theme still changes on this page. */ }
+  };
 
   const keys = [...document.querySelectorAll<HTMLElement>('[data-key]')];
   const toggle = document.querySelector<HTMLButtonElement>('[data-shortcuts]');
@@ -111,9 +135,8 @@ const { name, home = false } = Astro.props;
 
 <style>
   .desk {
-    --accent: #ce3900;
-    background: #f4f3ee;
-    color: #21211f; color-scheme: light; min-height: 100svh;
+    background: var(--bg);
+    color: var(--ink); min-height: 100svh;
     display: grid; grid-template-rows: auto 1fr auto;
     padding: clamp(20px,4.8vh,65px) 5vw; isolation: isolate; position: relative;
   }
@@ -121,19 +144,26 @@ const { name, home = false } = Astro.props;
   .archive::before { opacity: .65; }
   .desk::before {
     content: ''; position: absolute; inset: 0; z-index: -1;
-    background-image: radial-gradient(#27292322 .74px, transparent .9px);
+    background-image: radial-gradient(var(--grid) .74px, transparent .9px);
     background-size: 18px 18px;
     mask-image: linear-gradient(0deg, transparent, black 20%, black 75%, transparent);
   }
   header, footer, nav, a { display: flex; align-items: center; }
   header, footer { justify-content: space-between; font: 13px var(--mono); }
   a:hover { color: var(--accent); }
-  .logo { gap: 12px; font: 660 18px var(--sans); letter-spacing: -.045em; }
+  .logo { display: flex; align-items: center; gap: 12px; font: 660 18px var(--sans); letter-spacing: -.045em; }
+  .buddy { display: block; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
+  .buddy svg { transition: transform .15s ease-out; }
+  .buddy:hover svg { transform: rotate(-6deg); }
+  .buddy:active svg { transform: scale(.92); }
+  .asleep, :global([data-theme=dark]) .awake { display: none; }
+  :global([data-theme=dark]) .asleep { display: inline; }
+  @media(prefers-reduced-motion: reduce) { .buddy svg { transition: none; } }
   .freelance { gap: 4px; min-height: 38px; }
   footer nav { gap: 27px; }
   footer a { gap: 5px; min-height: 36px; }
   .clock { display: flex; gap: 10px; align-items: center; }
-  .clock::before { content:''; width: 7px; height: 7px; border-radius: 50%; background: #f35420; }
+  .clock::before { content:''; width: 7px; height: 7px; border-radius: 50%; background: var(--dot); }
   @media(max-width: 660px) {
     .desk { padding: 18px 5vw; }
     header, footer { font-size: 12px; }
@@ -145,6 +175,6 @@ const { name, home = false } = Astro.props;
   @media(max-width: 375px) {
     footer a :global(svg) { display: none; }
     .clock::before { display: none; }
-    .logo span { display: none; }
+    .logo a { display: none; }
   }
 </style>
