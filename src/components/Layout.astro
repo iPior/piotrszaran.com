@@ -1,0 +1,93 @@
+---
+import '@fontsource-variable/dm-sans'
+import {
+  ChevronLeft,
+  ChevronRight,
+  ChevronDown,
+  ArrowUpRight,
+  Check,
+} from '@lucide/astro'
+import { designs, email, linkedin, github, studio } from '../data'
+import '../base.css'
+interface Props {
+  design?: number
+  title?: string
+}
+const { design = 0, title = 'Software Engineer' } = Astro.props
+const next = (delta: number) =>
+  designs[(design + delta + designs.length) % designs.length][1]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Piotr Szaran | {title}</title>
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    {title === 'Software Engineer' && (
+      <aside aria-label="Design preview">
+        <a href={next(-1)} aria-label="Previous design">
+          <ChevronLeft size={17} />
+        </a>
+        <span>Design preview</span>
+        <nav class="tabs" aria-label="Choose design">
+          {designs.map(([name, url], i) => (
+            <a href={url} aria-current={i === design ? 'page' : undefined}>
+              {name}
+            </a>
+          ))}
+        </nav>
+        <details>
+          <summary aria-label="Choose design">
+            <small>
+              Design {design + 1}/{designs.length}
+            </small>{' '}
+            {designs[design][0]}
+            <ChevronDown size={16} />
+          </summary>
+          <nav aria-label="Choose design">
+            {designs.map(([name, url], i) => (
+              <a href={url} aria-current={i === design ? 'page' : undefined}>
+                {i + 1}. {name}
+                {i === design && <Check size={15} />}
+              </a>
+            ))}
+          </nav>
+        </details>
+        <a href={next(1)} aria-label="Next design">
+          <ChevronRight size={17} />
+        </a>
+      </aside>
+    )}
+    <slot />
+    <footer>
+      <a href={'mailto:' + email}>{email}</a>
+      <a href={github}>GitHub</a>
+      <a href={linkedin}>LinkedIn</a>
+      <a href={studio}>
+        Freelance <ArrowUpRight size={15} />
+      </a>
+    </footer>
+    <script>
+      const picker = document.querySelector('aside details')
+      if (picker instanceof HTMLDetailsElement) {
+        document.addEventListener('click', (event) => {
+          if (!picker.contains(event.target as Node)) picker.open = false
+        })
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && picker.open) {
+            picker.open = false
+            picker.querySelector('summary')?.focus()
+          }
+        })
+      }
+    </script>
+  </body>
+</html>

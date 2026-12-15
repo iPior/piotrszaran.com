@@ -1,0 +1,432 @@
+---
+import '@fontsource-variable/lora'
+import {
+  ArrowUpRight,
+  Clock3,
+  Sunrise,
+  Sun,
+  Sunset,
+  Moon,
+  Sparkles,
+} from '@lucide/astro'
+import Layout from '../components/Layout.astro'
+import Experience from '../components/Experience.astro'
+import Case from '../components/Case.astro'
+import Skyline from '../components/Skyline.astro'
+import { projects, studio, email, resume, jobs } from '../data'
+const moments = [
+  {
+    icon: Sunrise,
+    name: 'Dawn',
+    description:
+      'The server stays up while I sleep. I run private apps for my household on a decade-old PC.',
+    projects: [4, 0],
+  },
+  {
+    icon: Sun,
+    name: 'Daytime',
+    description:
+      'At the Ministry of the Attorney General, I build software that helps Ontario’s courts manage equipment and get IT support.',
+    projects: [],
+  },
+  {
+    icon: Sunset,
+    name: 'Dusk',
+    description:
+      'After work, I build full-stack apps for my family. We use them to plan dinner, track spending and ask AI for a hand.',
+    projects: [1, 3],
+  },
+  {
+    icon: Moon,
+    name: 'Evening',
+    description:
+      'I run the platform behind our family apps, from the server in our home to the code that deploys each release.',
+    projects: [0, 4],
+  },
+  {
+    icon: Sparkles,
+    name: 'Late night',
+    description:
+      'My home lab is where I try out ideas in Go and explore what happens when a distributed system fails.',
+    projects: [2],
+  },
+]
+---
+
+<Layout design={14}>
+  <main id="main">
+    <section class="panorama" data-period="2">
+      <div class="art">
+        <Skyline />
+      </div>
+      <div class="wrap">
+        <header>
+          <b>
+            <Clock3 size={19} /> Toronto
+          </b>
+          <a href="#experience">Experience</a>
+          <a href={studio}>
+            Freelance <ArrowUpRight size={16} />
+          </a>
+        </header>
+        <div class="intro">
+          <h1>Piotr Szaran</h1>
+          <h2>Software engineer</h2>
+          <div aria-live="polite">
+            {moments.map((m, i) => (
+              <p hidden={i !== 2}>{m.description}</p>
+            ))}
+          </div>
+          <nav>
+            <a href={resume}>
+              View résumé <ArrowUpRight size={17} />
+            </a>
+            <a href={'mailto:' + email}>Email me</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <div class="timeline">
+        <input
+          type="range"
+          min="0"
+          max="4"
+          step="1"
+          value="2"
+          aria-label="Time of day"
+          aria-valuetext="Dusk"
+        />
+        <div class="labels">
+          {moments.map(({ icon: Icon, name }, i) => (
+            <button aria-pressed={i === 2}>
+              <Icon size={20} />
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <section class="chapters" aria-live="polite">
+        {moments.map((m, i) => (
+          <div hidden={i !== 2}>
+            {m.projects.map((idx) => (
+              <article>
+                <div>
+                  <small>{projects[idx].areas.join(' / ')}</small>
+                  <h2>{projects[idx].name}</h2>
+                </div>
+                <Case project={projects[idx]} />
+              </article>
+            ))}
+            {i === 1 && (
+              <article>
+                <div>
+                  <small>{jobs[0].org}</small>
+                  <h2>{jobs[0].role}</h2>
+                </div>
+                <div>
+                  {jobs[0].details.map((d) => (
+                    <p>{d}</p>
+                  ))}
+                </div>
+              </article>
+            )}
+          </div>
+        ))}
+      </section>
+      <Experience />
+    </div>
+  </main>
+</Layout>
+<script>
+  const panorama = document.querySelector<HTMLElement>('.panorama')!
+  const range = document.querySelector('input')!
+  const labels = document.querySelectorAll<HTMLButtonElement>('.labels button')
+  function change(index: number) {
+    range.value = String(index)
+    range.setAttribute('aria-valuetext', labels[index].textContent!.trim())
+    panorama.dataset.period = String(index)
+    labels.forEach((button, i) =>
+      button.setAttribute('aria-pressed', String(i === index)),
+    )
+    for (const selector of ['.intro p', '.chapters>div']) {
+      document
+        .querySelectorAll<HTMLElement>(selector)
+        .forEach((el, i) => (el.hidden = i !== index))
+    }
+  }
+  labels.forEach((el, i) => (el.onclick = () => change(i)))
+  range.oninput = () => change(Number(range.value))
+  change(Number(range.value))
+</script>
+<style>
+  :global(html:root) {
+    --bg: #101527;
+    --ink: #fff6e9;
+    --accent: #ffbf92;
+    --muted: #c6cada;
+    --rule: #393c54;
+    --width: 1160px;
+  }
+  .panorama {
+    --zenith: #332d69;
+    --mid: #df6b87;
+    --low: #ffca80;
+    --sun: #ffedb5;
+    --position: 1260px, 208px;
+    --stars: 0.4;
+    --back: #9b5981;
+    --tower: #4b3969;
+    --front: #262346;
+    --windows: #ffbb70;
+    position: relative;
+    isolation: isolate;
+  }
+  [data-period='0'] {
+    --zenith: #345482;
+    --mid: #f7b398;
+    --low: #fcecc3;
+    --sun: #fff8ba;
+    --position: 785px, 292px;
+    --stars: 0.12;
+    --back: #af7980;
+    --tower: #685277;
+    --front: #363550;
+    --windows: #eed4a4;
+  }
+  [data-period='1'] {
+    --zenith: #125378;
+    --mid: #80cee0;
+    --low: #e0eee9;
+    --sun: #fff2b4;
+    --position: 912px, 114px;
+    --stars: 0;
+    --back: #6a9bbe;
+    --tower: #426583;
+    --front: #2b445d;
+    --windows: #6daabf;
+  }
+  [data-period='3'] {
+    --zenith: #101743;
+    --mid: #634da2;
+    --low: #e59086;
+    --sun: #fff3d3;
+    --position: 1340px, 154px;
+    --stars: 0.82;
+    --back: #5d5390;
+    --tower: #2b2b63;
+    --front: #171b3b;
+    --windows: #ffcb8a;
+  }
+  [data-period='4'] {
+    --zenith: #070e25;
+    --mid: #203372;
+    --low: #5563a5;
+    --sun: #c9e8ff;
+    --position: 1160px, 104px;
+    --stars: 1;
+    --back: #303a6e;
+    --tower: #171e44;
+    --front: #0d102c;
+    --windows: #e3b786;
+  }
+  .art,
+  .art:after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+  }
+  .art:after {
+    content: '';
+    z-index: 1;
+    background:
+      linear-gradient(90deg, #101527f5, #101527bd 32%, transparent 61%),
+      linear-gradient(#10152766, transparent 30% 76%, var(--bg));
+  }
+  .art :global(svg) {
+    position: absolute;
+    width: max(100%, 1380px);
+    left: 59%;
+    translate: -59% 0;
+    object-fit: cover;
+  }
+  header,
+  header b,
+  nav,
+  .labels {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  header {
+    padding: 28px 0;
+  }
+  header b {
+    gap: 10px;
+    margin-right: auto;
+  }
+  .intro {
+    padding: clamp(50px, 5vw, 100px) 0 clamp(110px, 8vw, 154px);
+    width: 48%;
+  }
+  h1 {
+    font:
+      550 clamp(60px, 6.6vw, 102px)/1.1 'Lora Variable',
+      serif;
+    letter-spacing: -0.065em;
+  }
+  .intro h2 {
+    font-size: clamp(22px, 2vw, 29px);
+    margin: 8px 0 20px;
+    font-weight: 500;
+  }
+  .intro div {
+    display: grid;
+  }
+  .intro div p {
+    grid-area: 1/1;
+  }
+  .intro p[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+  .intro p {
+    font-size: 18px;
+    max-width: 400px;
+    color: #f3f3ff;
+    min-height: 7em;
+    text-wrap: pretty;
+  }
+  nav a:first-child {
+    color: var(--bg);
+    background: var(--ink);
+    padding: 13px 18px;
+    border-radius: 30px;
+    font-weight: 600;
+  }
+  nav a:first-child:hover {
+    background: var(--accent);
+  }
+  .timeline {
+    margin: -18px 0 42px;
+    position: relative;
+  }
+  input {
+    display: block;
+    width: calc(100% - 80px);
+    margin: 0 auto 14px;
+    accent-color: var(--accent);
+    cursor: ew-resize;
+  }
+  .labels {
+    justify-content: space-between;
+    gap: 0;
+  }
+  button {
+    width: 98px;
+    white-space: nowrap;
+    gap: 7px;
+    justify-content: center;
+    color: var(--muted);
+  }
+  [aria-pressed='true'],
+  small {
+    color: var(--accent);
+  }
+  article {
+    border-top: 1px solid var(--rule);
+    padding: 32px 0;
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 6%;
+  }
+  article h2 {
+    font:
+      500 36px 'Lora Variable',
+      serif;
+    letter-spacing: -0.04em;
+    margin-top: 10px;
+  }
+  article p {
+    margin: 0 0 12px;
+  }
+  @media (min-width: 1600px) {
+    .panorama {
+      min-height: 37.5vw;
+    }
+  }
+  @media (max-width: 900px) {
+    .art :global(svg) {
+      left: 66%;
+      translate: -66% 0;
+    }
+    .intro {
+      width: 52%;
+    }
+    .intro p {
+      font-size: 16px;
+    }
+  }
+  @media (max-width: 740px) {
+    header {
+      font-size: 14px;
+      gap: 12px;
+    }
+    header b {
+      gap: 5px;
+    }
+    .panorama {
+      background: var(--zenith);
+    }
+    .art {
+      top: auto;
+      height: 62vw;
+    }
+    .art :global(svg) {
+      width: 166%;
+      left: 80%;
+      translate: -80% 0;
+    }
+    .art:after {
+      background: linear-gradient(
+        var(--zenith),
+        transparent 15% 76%,
+        var(--bg)
+      );
+    }
+    .intro {
+      width: 100%;
+      padding: 12px 0 62vw;
+    }
+    h1 {
+      font-size: 13.5vw;
+    }
+    .intro p {
+      min-height: 0;
+      margin-bottom: 20px;
+    }
+    .intro h2 {
+      margin-bottom: 11px;
+    }
+    .timeline {
+      margin: 10px 0 28px;
+    }
+    input {
+      width: calc(100% - 40px);
+    }
+    button {
+      flex-direction: column;
+      white-space: nowrap;
+      font-size: 12px;
+      width: 20%;
+    }
+    article {
+      display: block;
+      padding: 22px 0;
+    }
+    article h2 {
+      font-size: 28px;
+    }
+  }
+</style>

@@ -1,0 +1,150 @@
+---
+import Page from './Page.astro';
+import { studio, github, linkedin } from '@/data';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+
+interface Props { name: string; home?: boolean; description?: string }
+const { name, home = false } = Astro.props;
+---
+<Page title={home ? 'Piotr Szaran' : `${name} | Piotr Szaran`} description={Astro.props.description}>
+  <div class:list={["desk", { archive: !home }]}>
+    <header>
+      <a href="/" aria-label="Piotr Szaran home" class="logo">
+        <svg viewBox="0 0 42 38" width="42" height="38" aria-hidden="true">
+          <rect x="2" y="1" width="38" height="30" rx="5" fill="currentColor" />
+          <path d="M16 30h10v5h7v3H9v-3h7z" fill="currentColor" />
+          <path d="M13 10v6m16-6v6m-13 5q5 5 10 0" fill="none" stroke="#f8f7f2" stroke-width="3" />
+          <circle cx="35" cy="26" r="1.8" fill="#ff5a14" />
+        </svg>
+        {!home && <span>Piotr Szaran</span>}
+      </a>
+      {!home && <a class="freelance" href={studio}>Freelance <ArrowUpRight size={14}/></a>}
+    </header>
+    <slot />
+    <footer>
+      <div class="clock">Toronto <time></time></div>
+      <nav aria-label="Social profiles">
+        <a href={github}>GitHub<ArrowUpRight size={14}/></a>
+        <a href={linkedin}>LinkedIn<ArrowUpRight size={14}/></a>
+      </nav>
+    </footer>
+  </div>
+</Page>
+
+<script>
+  const time = document.querySelector('footer time')!;
+  const clock = new Intl.DateTimeFormat('en-CA', {
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Toronto',
+  });
+  const tick = () => time.textContent = clock.format(new Date());
+  tick();
+  setInterval(tick, 10_000);
+
+  let audio: AudioContext | undefined;
+  function clickSound() {
+    try {
+      audio ??= new AudioContext();
+      if (audio.state === 'suspended') void audio.resume().catch(() => {});
+    } catch {
+      // Keep navigation usable when Web Audio is unavailable.
+      return;
+    }
+    const start = audio.currentTime;
+    // Short high tap and the lower resonance of the case.
+    for (const [hz, delay, volume] of [[1750, 0, .045], [335, .008, .16], [720, .012, .07]]) {
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      oscillator.type = 'triangle';
+      oscillator.frequency.value = hz;
+      gain.gain.setValueAtTime(volume, start + delay);
+      gain.gain.exponentialRampToValueAtTime(.0001, start + delay + .075);
+      oscillator.connect(gain).connect(audio.destination);
+      oscillator.start(start + delay);
+      oscillator.stop(start + delay + .08);
+    }
+  }
+
+  const keys = [...document.querySelectorAll<HTMLElement>('[data-key]')];
+  const toggle = document.querySelector<HTMLButtonElement>('[data-shortcuts]');
+  let enabled = true;
+  try { enabled = sessionStorage.getItem('keycaps-shortcuts') !== 'false'; }
+  catch { /* Private browsing may disable storage. */ }
+  function applyShortcuts() {
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(enabled));
+      toggle.querySelector('span')!.textContent = enabled ? 'on' : 'off';
+    }
+    for (const key of keys) {
+      if (enabled || key.dataset.key === 'Escape') key.setAttribute('aria-keyshortcuts', key.dataset.key!);
+      else key.removeAttribute('aria-keyshortcuts');
+    }
+  }
+  if (toggle) toggle.onclick = () => {
+    enabled = !enabled;
+    try { sessionStorage.setItem('keycaps-shortcuts', String(enabled)); }
+    catch { /* The toggle still works on this page. */ }
+    applyShortcuts();
+  };
+  applyShortcuts();
+
+  for (const key of keys) {
+    key.onpointerdown = clickSound;
+    key.onkeydown = event => {
+      if (event.key === 'Enter' || (event.key === ' ' && key instanceof HTMLButtonElement)) clickSound();
+    };
+  }
+  document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.repeat ||
+        event.isComposing || event.defaultPrevented || event.target instanceof HTMLInputElement) return;
+    const shortcut = event.key.length === 1 ? event.key.toUpperCase() : event.key;
+    const key = keys.find(el => el.getAttribute('aria-keyshortcuts') === shortcut && !el.closest('[hidden]'));
+    if (!key) return;
+    event.preventDefault();
+    clickSound();
+    key.classList.add('pressed');
+    setTimeout(() => {
+      key.classList.remove('pressed');
+      key.click();
+    }, 105);
+  });
+</script>
+
+<style>
+  .desk {
+    --accent: #ce3900;
+    background: #f4f3ee;
+    color: #21211f; color-scheme: light; min-height: 100svh;
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: clamp(20px,4.8vh,65px) 5vw; isolation: isolate; position: relative;
+  }
+  .archive { padding-block: clamp(20px, 3.5vh, 42px); }
+  .archive::before { opacity: .65; }
+  .desk::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background-image: radial-gradient(#27292322 .74px, transparent .9px);
+    background-size: 18px 18px;
+    mask-image: linear-gradient(0deg, transparent, black 20%, black 75%, transparent);
+  }
+  header, footer, nav, a { display: flex; align-items: center; }
+  header, footer { justify-content: space-between; font: 13px var(--mono); }
+  a:hover { color: var(--accent); }
+  .logo { gap: 12px; font: 660 18px var(--sans); letter-spacing: -.045em; }
+  .freelance { gap: 4px; min-height: 38px; }
+  footer nav { gap: 27px; }
+  footer a { gap: 5px; min-height: 36px; }
+  .clock { display: flex; gap: 10px; align-items: center; }
+  .clock::before { content:''; width: 7px; height: 7px; border-radius: 50%; background: #f35420; }
+  @media(max-width: 660px) {
+    .desk { padding: 18px 5vw; }
+    header, footer { font-size: 12px; }
+    .logo svg { width: 35px; }
+    .logo { gap: 7px; font-size: 16px; }
+    footer nav { gap: 14px; }
+    .clock { gap: 6px; }
+  }
+  @media(max-width: 375px) {
+    footer a :global(svg) { display: none; }
+    .clock::before { display: none; }
+    .logo span { display: none; }
+  }
+</style>

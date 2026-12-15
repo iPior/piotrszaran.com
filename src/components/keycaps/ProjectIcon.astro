@@ -1,0 +1,22 @@
+---
+import Boxes from '@lucide/astro/icons/boxes';
+import ChefHat from '@lucide/astro/icons/chef-hat';
+import Heart from '@lucide/astro/icons/heart';
+import KeyRound from '@lucide/astro/icons/key-round';
+import Package from '@lucide/astro/icons/package';
+import Server from '@lucide/astro/icons/server';
+import Bot from '@lucide/astro/icons/bot';
+import Network from '@lucide/astro/icons/network';
+interface Props { slug: string; size?: number }
+const icons: Record<string, typeof Boxes> = {
+  'pior-labs': Boxes,
+  'jito-enarf-form': KeyRound,
+  'piorlabs-cookbook': ChefHat,
+  'optiplex-home-server': Server,
+  'wedding-website': Heart,
+  'jito-jbot': Bot,
+  'distributed-system-lab': Network,
+};
+const Icon = icons[Astro.props.slug] ?? Package;
+---
+<Icon size={Astro.props.size ?? 18} stroke-width={1.7} />

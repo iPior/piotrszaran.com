@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import Archive from '@/components/keycaps/Archive.astro';
+import { calculateReadingTime, publishedPosts } from '@/lib/blog';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import FileCode from '@lucide/astro/icons/file-code';
+
+const posts = await publishedPosts();
+const tagged = (...tags: string[]) => posts.filter(post => post.data.tags?.some(tag => tags.includes(tag)));
+const groups = [
+  { id: 'all', label: 'All', items: posts },
+  { id: 'web', label: 'Web', items: tagged('webdev', 'react', 'nextjs', 'astro', 'html') },
+  { id: 'homelab', label: 'Homelab', items: tagged('homelab', 'self-hosting', 'infrastructure') },
+  { id: 'ai', label: 'AI', items: tagged('ai', 'ai-workflow', 'agentic-coding', 'llm', 'mcp') },
+  { id: 'clients', label: 'Clients', items: tagged('freelance', 'client-work') },
+];
+const dateLabel = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Archive title="Blog" item="post" searchBy="title or tag" groups={groups}>
+  {posts.map(({ id: slug, data, body }) => {
+    const { title, date, tags = [], coverImage, description, projectSlug } = data;
+    const minutes = data.readingTime ?? calculateReadingTime(body ?? '');
+    return (
+      <a class="entry" href={`/blog/${slug}`} data-slug={slug} data-tags={tags.join(' ').toLowerCase()}
+        data-keywords={[title, slug, projectSlug, description, ...tags].join(' ').toLowerCase()}>
+        <span class="thumbnail">
+          {coverImage
+            ? <Image src={coverImage} width={260} format="webp" alt="" class:list={{ square: coverImage.width === coverImage.height }} />
+            : <FileCode size={26} />}
+        </span>
+        <h2>{title}</h2>
+        <div class="tags">{tags.slice(0, 3).map(tag => <span>#{tag}</span>)}</div>
+        <div class="meta">
+          <time datetime={date.toISOString()}>{dateLabel.format(date)}</time>
+          <span>{minutes} min read</span>
+        </div>
+        <ArrowRight size={19} />
+      </a>
+    );
+  })}
+</Archive>
+
+<style>
+  .entry:not([hidden]) {
+    display: grid; align-items: center; column-gap: 2.5%; row-gap: 5px;
+    grid-template-columns: 94px minmax(0, 1fr) auto auto;
+    grid-template-areas: "cover title meta arrow" "cover tags meta arrow";
+    padding: clamp(13px,1.9vh,18px) 6px; border-bottom: 1px solid #cccac2;
+  }
+  .entry:is(:hover, :focus-visible) { color: var(--accent); }
+  .thumbnail {
+    grid-area: cover; display: grid; place-items: center; aspect-ratio: 100/62;
+    background: #e7e5de; border-radius: 7px; overflow: hidden; outline: 1px solid #21211f20; outline-offset: -1px;
+  }
+  .thumbnail img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  .thumbnail .square { object-fit: contain; background: #f9f8f8; }
+  h2 { grid-area: title; align-self: end; font: 650 22px/1.2 var(--sans); letter-spacing: -.035em; }
+  .tags { grid-area: tags; display: flex; flex-wrap: wrap; gap: 0 14px; align-self: start; font-size: 12px; color: #615f57; }
+  .meta { grid-area: meta; display: grid; text-align: right; gap: 4px; color: #595851; font-size: 13px; }
+  .entry > :global(svg) { grid-area: arrow; }
+  @media(max-width: 660px) {
+    .entry:not([hidden]) {
+      grid-template-columns: clamp(60px,18vw,90px) minmax(0,1fr) auto; padding: 16px 0; gap: 7px 12px;
+      grid-template-areas: "cover title arrow" "cover meta arrow";
+    }
+    .thumbnail { aspect-ratio: 1.15; }
+    .tags { display: none; }
+    h2 { font-size: 18px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 11px; align-self: start; }
+  }
+  @media(max-width: 375px) {
+    .entry > :global(svg) { display: none; }
+    .entry:not([hidden]) { grid-template-columns: 54px 1fr; grid-template-areas: "cover title" "cover meta"; }
+    .meta { column-gap: 9px; }
+  }
+</style>

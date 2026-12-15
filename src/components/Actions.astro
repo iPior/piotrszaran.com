@@ -1,0 +1,53 @@
+---
+import { FileText, Mail } from '@lucide/astro'
+import { resume, email, linkedin, github } from '../data'
+---
+
+<div class="actions">
+  <a href={resume} class="resume">
+    <FileText size={17} /> Résumé
+  </a>
+  <a aria-label="GitHub" href={github}>
+    <svg viewBox="0 0 24 24" width="21" fill="currentColor">
+      <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.15c-3.24.7-3.92-1.38-3.92-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.21 1.79 1.21 1.04 1.79 2.73 1.27 3.4.97.1-.76.41-1.27.74-1.56-2.59-.29-5.31-1.29-5.31-5.74 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.84 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.73 5.44-5.33 5.73.42.36.79 1.07.79 2.17v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z" />
+    </svg>
+  </a>
+  <a aria-label="LinkedIn" href={linkedin}>
+    <svg viewBox="0 0 24 24" width="21" fill="currentColor">
+      <path
+        fill-rule="evenodd"
+        d="M3 1H21Q23 1 23 3V21Q23 23 21 23H3Q1 23 1 21V3Q1 1 3 1M4 9H7.4V20H4ZM5.7 3.6a1.94 1.94 0 1 0 .01 3.88 1.94 1.94 0 0 0-.01-3.88M10 9V20H13.4V14.5Q13.4 11.6 15.4 11.6T17.2 14.5V20H20.5V13.6Q20.5 8.7 16.7 8.7Q14.4 8.7 13.3 10.5V9Z"
+      />
+    </svg>
+  </a>
+  <a aria-label="Email Piotr" href={'mailto:' + email}>
+    <Mail size={22} />
+  </a>
+</div>
+<style>
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  a {
+    justify-content: center;
+    width: 36px;
+    height: 42px;
+    color: var(--ink);
+  }
+  .resume {
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 15px;
+    font-weight: 650;
+    width: auto;
+    padding: 0 18px;
+    border-radius: 8px;
+    margin-right: 8px;
+  }
+  .resume:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+</style>

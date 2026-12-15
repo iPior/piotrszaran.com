@@ -1,0 +1,227 @@
+---
+import Layout from '../components/Layout.astro'
+import Experience from '../components/Experience.astro'
+import Actions from '../components/Actions.astro'
+import { Image } from 'astro:assets'
+import portrait from '../pior.jpeg'
+import { projects, studio } from '../data'
+import { ArrowUpRight, ExternalLink } from '@lucide/astro'
+---
+
+<Layout design={1}>
+  <main class="wrap" id="main">
+    <header>
+      <Image
+        src={portrait}
+        width={300}
+        height={300}
+        fit="cover"
+        alt="Piotr canoeing"
+      />
+      <h1>Piotr Szaran</h1>
+      <h2>Software Engineer</h2>
+      <p>Toronto, Canada</p>
+      <Actions />
+      <nav>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Personal projects</a>
+        <a href="#skills">Technical skills</a>
+        <a href={studio}>
+          Freelance studio <ArrowUpRight size={16} />
+        </a>
+      </nav>
+    </header>
+    <div class="cv">
+      <p class="lead">
+        I build software for Ontario’s judicial staff and run a small platform
+        for my family at home.
+      </p>
+      <p>
+        At work, I’ve shipped a help desk tool to over 2,600 computers. At home,
+        I use the same mix of application development and infrastructure skills
+        to tackle smaller problems, like deciding what to cook tonight.
+      </p>
+      <Experience />
+      <section id="projects">
+        <h2>Personal projects</h2>
+        {projects.map((p) => (
+          <details>
+            <summary>
+              {p.name} <small>{p.areas[0]}</small>
+            </summary>
+            <p>{p.summary}</p>
+            <a href={'/specs/' + p.slug + '/'}>
+              Project spec <ExternalLink size={14} />
+            </a>
+            {p.post && (
+              <a href={'/writing/' + p.slug + '/'}>
+                Read story <ExternalLink size={14} />
+              </a>
+            )}
+          </details>
+        ))}
+      </section>
+      <section id="skills">
+        <h2>Technical skills</h2>
+        {[
+          'TypeScript · React · Astro · Node.js · Go · Python',
+          'PostgreSQL · REST APIs · OAuth · MCP · LLM integration',
+          'Docker · GitHub Actions · Linux · Terraform · Ansible',
+        ].map((s) => (
+          <p>{s}</p>
+        ))}
+      </section>
+    </div>
+  </main>
+</Layout>
+<style>
+  :global(html:root) {
+    --bg: #f5f7fb;
+    --ink: #152137;
+    --muted: #526079;
+    --accent: #294fbe;
+    --rule: #d4dceb;
+    --width: 1040px;
+  }
+  main {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 8%;
+    align-items: start;
+    padding: 9vh 0;
+  }
+  header {
+    position: sticky;
+    top: 82px;
+  }
+  header img {
+    width: 118px;
+    border-radius: 50%;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: clamp(36px, 3.5vw, 48px);
+    letter-spacing: -0.055em;
+  }
+  header h2 {
+    font-size: 21px;
+    color: var(--accent);
+    margin: 9px 0 4px;
+    font-weight: 550;
+    letter-spacing: -0.02em;
+  }
+  header p {
+    margin-bottom: 25px;
+  }
+  nav {
+    display: grid;
+    gap: 20px;
+    margin-top: 40px;
+    font-weight: 600;
+  }
+  nav a:last-child {
+    color: var(--accent);
+    border-top: 1px solid var(--rule);
+    padding-top: 19px;
+  }
+  .lead {
+    font-size: clamp(27px, 2.5vw, 36px);
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    font-weight: 550;
+    margin-bottom: 19px;
+  }
+  .cv :global(#experience) {
+    margin-top: 45px;
+  }
+  .cv :global(#experience div) {
+    border: none;
+    border-left: 1px solid var(--rule);
+    padding: 0 0 32px 24px;
+    position: relative;
+  }
+  .cv :global(#experience div:before) {
+    content: '';
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+    border-radius: 100%;
+    position: absolute;
+    top: 6px;
+    left: -5px;
+    box-shadow: 0 0 0 5px #e3eafa;
+  }
+  .cv :global(#experience div:last-child) {
+    padding-bottom: 0;
+  }
+  .cv :global(#experience small) {
+    float: none;
+    display: block;
+    margin-bottom: 6px;
+  }
+  section h2 {
+    font-size: 30px;
+    margin-bottom: 22px;
+  }
+  details {
+    border-top: 1px solid var(--rule);
+    padding: 19px 0;
+  }
+  summary {
+    display: flex;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  summary:after {
+    content: '+';
+    color: var(--accent);
+    font-size: 22px;
+  }
+  details[open] summary:after {
+    content: '−';
+  }
+  summary small {
+    margin-left: auto;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  details p {
+    margin: 12px 0;
+  }
+  details a {
+    margin-right: 18px;
+    color: var(--accent);
+  }
+  #skills {
+    margin-top: 55px;
+  }
+  @media (max-width: 890px) {
+    main {
+      display: block;
+      padding: 42px 0;
+      max-width: 620px;
+    }
+    header {
+      position: static;
+      margin-bottom: 42px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+      margin-top: 25px;
+    }
+    nav a:last-child {
+      border: 0;
+      padding: 0;
+    }
+    summary small {
+      display: none;
+    }
+    summary {
+      justify-content: space-between;
+    }
+  }
+</style>

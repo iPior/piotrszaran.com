@@ -1,0 +1,153 @@
+---
+let seed = 92
+const rand = (limit: number) =>
+  Math.floor(((seed = (seed * 16807) % 2147483647) / 2147483647) * limit)
+const buildings = (count: number, scale: number) =>
+  Array.from({ length: count }, (_, i) => {
+    const x = (1600 / count) * i - 6
+    const width = Math.ceil(1600 / count) + rand(18)
+    const height = Math.round(
+      (32 +
+        rand(85) +
+        Math.exp(-Math.pow((x - 1210) / 165, 2)) * rand(190) +
+        Math.exp(-Math.pow((x - 790) / 115, 2)) * rand(80)) *
+        scale,
+    )
+    return { x, width, height }
+  })
+const near = buildings(39, 0.88)
+const lights = near.map(({ height, width }) => {
+  let lit = '',
+    unlit = ''
+  for (let y = 8; y < height; y += 10)
+    for (let x = 5; x < width - 4; x += 8) {
+      const window = 'M' + x + ' ' + y + 'h4v5h-4Z'
+      if (rand(7) < 2) lit += window
+      else unlit += window
+    }
+  return { lit, unlit }
+})
+---
+
+<svg
+  preserveAspectRatio="none"
+  viewBox="0 0 1600 600"
+  role="img"
+  aria-label="Toronto skyline over Lake Ontario"
+>
+  <defs>
+    <linearGradient id="horizon" x2="0" y2="1">
+      <stop stop-color="var(--zenith)" />
+      <stop offset=".63" stop-color="var(--mid)" />
+      <stop offset="1" stop-color="var(--low)" />
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffdfab" stop-opacity=".52" />
+      <stop offset="1" stop-color="#ffccab" stop-opacity="0" />
+    </radialGradient>
+    <g id="city">
+      {buildings(67, 1).map(({ x, width, height }) => (
+        <rect {x} y={460 - height} {width} {height} fill="var(--back)" />
+      ))}
+      <g fill="var(--tower)">
+        {buildings(53, 0.78).map(({ x, width, height }) => (
+          <rect {x} y={460 - height} {width} {height} />
+        ))}
+        <path d="M998 450L1020 204L1003 187V180L1021 173L1023 144H1020V132H1024L1027 55L1031 132H1034V144H1031L1033 173L1051 180V187L1035 204L1059 450Z" />
+        <path
+          d="M1027 70V132M1005 185H1049"
+          stroke="#ff837a"
+          stroke-width="3"
+        />
+        <path d="M1024 210L1010 402H1025Z" fill="var(--back)" />
+        <circle cx="1027" cy="54" r="2" fill="#ffada5" />
+      </g>
+      {near.map(({ x, width, height }, i) => (
+        <g transform={'translate(' + x + ' ' + (460 - height) + ')'}>
+          <path d={'M6 0v-9h' + (width - 12) + 'v9'} fill="var(--tower)" />
+          <rect {width} {height} fill="var(--front)" />
+          <rect
+            width={width * 0.35}
+            {height}
+            fill="var(--tower)"
+            opacity=".35"
+          />
+          <path d={lights[i].lit} fill="var(--windows)" />
+          <path d={lights[i].unlit} fill="var(--back)" opacity=".22" />
+        </g>
+      ))}
+      <path d="M820 451Q899 317 983 451Z" fill="var(--back)" />
+      <path
+        d="M820 451Q910 349 983 451ZM0 442H1600V460H0Z"
+        fill="var(--front)"
+      />
+      <path
+        d="M0 451H1600"
+        stroke="var(--windows)"
+        stroke-width="3"
+        stroke-dasharray="3 8 7 17 2 12"
+      />
+    </g>
+  </defs>
+  <rect width="1600" height="460" fill="url(#horizon)" />
+  <g opacity="var(--stars)" fill="#fffaf4">
+    {Array.from({ length: 136 }, () => (
+      <circle cx={rand(1600)} cy={rand(334)} r={rand(14) / 10 + 0.3} />
+    ))}
+  </g>
+  <g class="sun">
+    <circle r="207" fill="url(#glow)" />
+    <circle r="53" fill="var(--sun)" />
+  </g>
+  <g opacity=".22" fill="var(--low)">
+    {Array.from({ length: 24 }, () => (
+      <ellipse
+        cx={rand(1600)}
+        cy={110 + rand(220)}
+        rx={20 + rand(170)}
+        ry={1 + rand(5)}
+      />
+    ))}
+  </g>
+  <use href="#city" />
+  <rect y="460" width="1600" height="140" fill="var(--mid)" />
+  <use href="#city" transform="translate(0 795) scale(1 -.73)" opacity=".76" />
+  <g>
+    {Array.from({ length: 480 }, () => (
+      <rect
+        x={rand(1600)}
+        y={460 + rand(140)}
+        width={5 + rand(110)}
+        height={rand(5) + 1}
+        fill={rand(8) ? 'var(--front)' : 'var(--low)'}
+        opacity={rand(6) * 0.1 + 0.16}
+      />
+    ))}
+  </g>
+</svg>
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .sun {
+    transform: translate(var(--position));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sun {
+      transition: transform 0.65s ease;
+    }
+    rect,
+    path,
+    g,
+    circle {
+      transition:
+        fill 0.5s,
+        opacity 0.5s;
+    }
+    stop {
+      transition: stop-color 0.5s;
+    }
+  }
+</style>

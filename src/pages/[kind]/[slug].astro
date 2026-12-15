@@ -1,0 +1,118 @@
+---
+import { ArrowLeft, ArrowUpRight } from '@lucide/astro'
+import Layout from '../../components/Layout.astro'
+import { projects } from '../../data'
+export function getStaticPaths() {
+  return projects.flatMap((project) =>
+    (project.post ? ['specs', 'writing'] : ['specs']).map((kind) => ({
+      params: { kind, slug: project.slug },
+      props: { project },
+    })),
+  )
+}
+const { project } = Astro.props
+const { kind, slug } = Astro.params
+const article = kind === 'writing'
+const title = article ? project.post! : project.name
+const pages = import.meta.glob<{ Content: any }>('../../{specs,writing}/*.md')
+const { Content } = await pages['../../' + kind + '/' + slug + '.md']()
+---
+
+<Layout title={title}>
+  <main id="main">
+    <a class="back" href="/">
+      <ArrowLeft size={17} /> Portfolio
+    </a>
+    <article>
+      <small>
+        {article ? 'Writing' : 'Project spec'} · {project.date}
+      </small>
+      <h1>{title}</h1>
+      <p>{project.stack.join(' · ')}</p>
+      <nav>
+        {article ? (
+          <a href={'/specs/' + slug + '/'}>
+            Project spec <ArrowUpRight size={17} />
+          </a>
+        ) : (
+          project.post && (
+            <a href={'/writing/' + slug + '/'}>
+              Read the story <ArrowUpRight size={17} />
+            </a>
+          )
+        )}
+        {!article && project.repo && (
+          <a href={project.repo}>
+            GitHub <ArrowUpRight size={17} />
+          </a>
+        )}
+      </nav>
+      <Content />
+    </article>
+  </main>
+</Layout>
+<script>
+  import { designs } from '../../data'
+  const back = document.querySelector<HTMLAnchorElement>('.back')!
+  if (
+    document.referrer &&
+    new URL(document.referrer).origin === location.origin
+  ) {
+    const path = new URL(document.referrer).pathname
+    if (designs.some(([, url]) => url === path))
+      sessionStorage.setItem('portfolio', path)
+    const from = sessionStorage.getItem('portfolio')
+    if (from && designs.some(([, url]) => url === from)) back.href = from
+  }
+</script>
+<style>
+  main {
+    max-width: min(90%, 740px);
+    margin: 42px auto 80px;
+  }
+  article {
+    margin-top: 54px;
+    color: #c2c9cf;
+    line-height: 1.75;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    font-size: clamp(40px, 6vw, 66px);
+    margin: 14px 0;
+    color: var(--ink);
+  }
+  nav {
+    display: flex;
+    gap: 22px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 16px;
+  }
+  article :global(:is(h2, h3, h4)) {
+    margin: 40px 0 14px;
+    color: var(--ink);
+    font-size: 26px;
+  }
+  article :global(p) {
+    margin-top: 14px;
+    line-height: inherit;
+    color: inherit;
+  }
+  article :global(a),
+  small {
+    color: var(--accent);
+  }
+  article :global(a:hover) {
+    text-decoration: underline;
+  }
+  article :global(li) {
+    margin-bottom: 12px;
+  }
+  article :global(blockquote) {
+    margin: 22px 0;
+  }
+  article :global(pre) {
+    overflow: auto;
+  }
+</style>

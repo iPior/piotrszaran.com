@@ -1,0 +1,414 @@
+---
+import '@fontsource/ibm-plex-mono/latin-400.css'
+import '@fontsource-variable/space-grotesk'
+import {
+  ArrowUpRight,
+  Server,
+  ChefHat,
+  Network,
+  ChartNoAxesCombined,
+  HardDrive,
+  ChevronRight,
+  Mail,
+} from '@lucide/astro'
+import Layout from '../components/Layout.astro'
+import Experience from '../components/Experience.astro'
+import Case from '../components/Case.astro'
+import { projects, studio, resume, email } from '../data'
+const icons = [Server, ChefHat, Network, ChartNoAxesCombined, HardDrive]
+const notes = [
+  'Each app keeps its own session. A central OpenID Connect service handles sign-in across apps.',
+  'Ingredient quantities use exact fractions. Changing the serving count leaves the saved recipe intact.',
+  'Terraform and Ansible create disposable VMs. A single Go API runs today, with replicas and load balancing next.',
+  'Statement imports go into a review queue. A read-only MCP server exposes seven tools for querying spending.',
+  'Caddy handles TLS and routing. Tailscale gives me remote access to services that stay off the public internet.',
+]
+---
+
+<Layout design={13}>
+  <main id="main" class="wrap">
+    <header>
+      <svg viewBox="0 0 64 34" width="60" aria-hidden="true">
+        {[0, 1, 2, 3].map((i) => (
+          <path
+            d={'M' + i * 13 + ' 33l14 -32h10l-14 32Z'}
+            fill="currentColor"
+          />
+        ))}
+      </svg>
+      <a href="#experience">Experience</a>
+      <a href={studio}>
+        Freelance <ArrowUpRight size={16} />
+      </a>
+      <a href={resume}>
+        Résumé <ArrowUpRight size={16} />
+      </a>
+    </header>
+    <div class="bio">
+      <div>
+        <h1>Piotr Szaran</h1>
+        <p>Software engineer / Toronto</p>
+      </div>
+      <div>
+        <p>
+          I build full-stack software for Ontario’s courts and run a home lab
+          for personal apps, AI tools and distributed systems experiments.
+        </p>
+        <a href={'mailto:' + email}>
+          <Mail size={17} />
+          {email}
+        </a>
+      </div>
+    </div>
+    <section class="unit" aria-label="Project rack">
+      <div class="panel">
+        <div class="top">
+          <i></i>Personal projects<span></span>
+          <i></i>
+        </div>
+        {projects.map((p, i) => {
+          const Icon = icons[i]
+          return (
+            <button aria-pressed={i === 0}>
+              <span class="lamp"></span>
+              <Icon size={21} />
+              {p.name}
+              <b></b>
+              <ChevronRight size={17} />
+            </button>
+          )
+        })}
+        <div class="base">
+          <i></i>
+          <span></span>
+          <i></i>
+        </div>
+      </div>
+      <div class="display">
+        <div class="screen" aria-live="polite">
+          {projects.map((p, i) => (
+            <article hidden={i !== 0}>
+              <div class="row">
+                <small>Module 0{i + 1} / 05</small>
+                <small>{p.date}</small>
+              </div>
+              <h2>{p.name}</h2>
+              <Case project={p} />
+              <details>
+                <summary>Engineering notes</summary>
+                <p>{notes[i]}</p>
+              </details>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <Experience />
+  </main>
+</Layout>
+<script>
+  const keys = document.querySelectorAll('.panel button')
+  const displays = document.querySelectorAll('article')
+  keys.forEach((key, i) =>
+    key.addEventListener('click', () => {
+      keys.forEach((el, j) => el.setAttribute('aria-pressed', String(i === j)))
+      displays.forEach((el, j) => (el.hidden = i !== j))
+      displays[i].scrollIntoView({ block: 'nearest' })
+    }),
+  )
+</script>
+<style>
+  :global(html:root) {
+    --bg: #deded7;
+    --ink: #232621;
+    --muted: #454b45;
+    --accent: #aa380c;
+    --rule: #a1a39a;
+    --width: 1180px;
+  }
+  main {
+    font-family: 'Space Grotesk Variable', sans-serif;
+  }
+  header,
+  .bio,
+  .row,
+  .top,
+  .base,
+  .panel button {
+    display: flex;
+    align-items: center;
+  }
+  header {
+    padding: 28px 0;
+    gap: 30px;
+    font-weight: 600;
+  }
+  header > svg {
+    margin-right: auto;
+    color: #e95219;
+  }
+  header a:last-child {
+    background: #222420;
+    color: white;
+    padding: 11px 16px;
+    border-radius: 6px;
+  }
+  header a:last-child:hover {
+    background: var(--accent);
+  }
+  .bio {
+    justify-content: space-between;
+    align-items: end;
+    margin: 44px 0;
+  }
+  h1 {
+    font-size: clamp(55px, 7vw, 96px);
+    letter-spacing: -0.067em;
+    line-height: 1;
+  }
+  .bio > div:first-child p {
+    font-size: 22px;
+    margin-top: 12px;
+    color: var(--ink);
+  }
+  .bio > div:last-child {
+    width: 39%;
+  }
+  .bio a {
+    margin-top: 12px;
+    font-weight: 600;
+  }
+  .unit {
+    background: #272924;
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    gap: 5px;
+    padding: 9px;
+    border-radius: 21px;
+    box-shadow:
+      inset 0 1px 2px #eee,
+      0 4px #171914,
+      0 12px 15px #1d211f38,
+      0 25px 42px #3328221f;
+    margin-bottom: 95px;
+  }
+  .panel,
+  .display {
+    background: linear-gradient(110deg, #ecece4, #b7b8ae);
+    border-radius: 13px 4px 4px 13px;
+    box-shadow:
+      inset 0 2px 3px #fff,
+      inset 0 -3px #8c8c83;
+  }
+  .panel {
+    padding: 12px 17px;
+    display: grid;
+    gap: 7px;
+    grid-template-rows: auto repeat(5, 1fr) auto;
+  }
+  .top,
+  .base {
+    gap: 16px;
+    font:
+      14px 'IBM Plex Mono',
+      monospace;
+  }
+  .top span,
+  .base span {
+    flex: 1;
+    background: radial-gradient(circle, #282a26 1.8px, transparent 2.2px) 0 0 /
+      7px 7px;
+    height: 14px;
+  }
+  .top {
+    padding-bottom: 10px;
+  }
+  .base {
+    padding-top: 10px;
+  }
+  i {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #999b93 43%, #444 45% 55%, #aaa 57%);
+    box-shadow:
+      inset 0 1px 2px #333,
+      0 1px #fcfbf2;
+  }
+  .panel button {
+    border-radius: 6px;
+    color: #282923;
+    min-height: 63px;
+    background: linear-gradient(#f8f7ee, #d1d0c7);
+    box-shadow:
+      0 2px 0 1px #474741,
+      0 0 0 1px #68675f,
+      inset 0 -3px #b4b2aa,
+      inset 0 2px white;
+    font-size: clamp(16px, 1.42vw, 21px);
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    gap: 13px;
+    padding: 10px 18px;
+    text-align: left;
+  }
+  .panel button:hover {
+    background: #fffef6;
+  }
+  .panel button[aria-pressed='true'] {
+    background: linear-gradient(#fd6a2d, #ff8853);
+    box-shadow:
+      inset 0 3px 5px #621e0f80,
+      0 0 0 1px #6a3d23;
+    transform: translateY(1px);
+    color: #271c14;
+  }
+  .lamp {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    border-radius: 50%;
+    background: #51564e;
+    box-shadow:
+      inset 1px 2px 3px #0008,
+      0 1px #fffc;
+  }
+  [aria-pressed='true'] .lamp {
+    background: #fff7ac;
+    box-shadow:
+      0 0 8px 2px #ffda62,
+      0 0 0 2px #79351b;
+  }
+  b {
+    margin-left: auto;
+    width: 14%;
+    height: 18px;
+    background: repeating-linear-gradient(
+      90deg,
+      #2c2e2a 0 3px,
+      transparent 3px 7px
+    );
+    border-radius: 2px;
+  }
+  .display {
+    padding: 18px;
+    border-radius: 4px 13px 13px 4px;
+  }
+  .screen {
+    height: 100%;
+    border: 6px solid #373833;
+    border-radius: 12px;
+    background:
+      repeating-linear-gradient(#0001 0 1px, transparent 1px 4px), #142b29;
+    color: #e3ffd9;
+    --muted: #b3d6c6;
+    --accent: #ffe290;
+    box-shadow:
+      inset 0 5px 17px #0009,
+      0 2px #fff8;
+    padding: clamp(20px, 2.5vw, 40px);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .row {
+    justify-content: space-between;
+    color: #a6d6b6;
+  }
+  h2 {
+    font-size: clamp(24px, 2.4vw, 34px);
+    margin-top: 20px;
+  }
+  details {
+    border-top: 1px dashed #799388;
+    margin-top: 24px;
+    padding-top: 16px;
+  }
+  summary {
+    color: var(--accent);
+    font-size: 15px;
+  }
+  summary:before {
+    content: '+';
+  }
+  details[open] summary:before {
+    content: '−';
+  }
+  details p {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+  @media (max-width: 880px) {
+    .unit {
+      grid-template-columns: 1fr;
+    }
+    .panel,
+    .display {
+      border-radius: 9px;
+    }
+    .bio {
+      display: block;
+      margin: 18px 0 28px;
+    }
+    .bio > div:last-child {
+      width: auto;
+      margin-top: 14px;
+    }
+    .panel button {
+      min-height: 48px;
+    }
+    .base {
+      display: none;
+    }
+    .panel {
+      padding: 12px;
+    }
+    .display {
+      padding: 10px;
+    }
+    header {
+      gap: 14px;
+      font-size: 14px;
+    }
+    header > svg {
+      width: 38px;
+    }
+    header a:last-child {
+      padding: 8px;
+    }
+    .bio > div:first-child p {
+      font-size: 18px;
+    }
+  }
+  @media (max-width: 520px) {
+    .panel button {
+      padding: 8px;
+      gap: 7px;
+      font-size: 15px;
+    }
+    .panel b,
+    .panel button :global(svg:last-child) {
+      display: none;
+    }
+    .panel button :global(svg) {
+      flex: none;
+      width: 18px;
+    }
+    .unit {
+      padding: 6px;
+    }
+    .screen {
+      padding: 16px;
+      font-size: 14px;
+    }
+    header {
+      gap: 10px;
+      font-size: 13px;
+      justify-content: space-between;
+    }
+    header > svg {
+      display: none;
+    }
+    h1 {
+      font-size: 14vw;
+    }
+  }
+</style>

@@ -1,0 +1,286 @@
+---
+import '@fontsource-variable/lora'
+import { Image } from 'astro:assets'
+import poster from '../portage.png'
+import {
+  ArrowUpRight,
+  Compass,
+  TreePine,
+  Tent,
+  WavesHorizontal,
+  MountainSnow,
+  Flame,
+} from '@lucide/astro'
+import Layout from '../components/Layout.astro'
+import Experience from '../components/Experience.astro'
+import Case from '../components/Case.astro'
+import { projects, studio, resume, email } from '../data'
+const stops = [projects[4], projects[3], projects[0], projects[1], projects[2]]
+const icons = [TreePine, WavesHorizontal, Tent, Flame, MountainSnow]
+const passages = [
+  'I started with a free PC. Running it headless meant learning to manage Linux, routing and TLS myself.',
+  'I wanted to get our household finances out of Excel. Importing bank statements gave me a reason to build a private app.',
+  'One app led to another. I pulled login, deployment and database setup into a shared platform so I could reuse them.',
+  'I put that platform to the test with a cookbook. This time, I could focus on recipe import, meal planning and AI tools.',
+  'Now I’m experimenting with what happens when a service runs on more than one machine. My next step is load balancing a Go API.',
+]
+---
+
+<Layout design={12}>
+  <main id="main">
+    <header class="wrap">
+      <Compass size={34} />
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href={studio}>
+        Freelance <ArrowUpRight size={16} />
+      </a>
+    </header>
+    <section class="lake">
+      <Image
+        src={poster}
+        loading="eager"
+        quality={90}
+        alt="A red canoe on a forest lake at sunset"
+      />
+      <div class="wrap">
+        <h1>
+          Piotr <br />
+          Szaran
+        </h1>
+        <p>
+          Toronto software engineer with a soft spot for home servers and quiet
+          lakes.
+        </p>
+        <nav>
+          <a href={resume}>
+            Résumé <ArrowUpRight size={17} />
+          </a>
+          <a href={'mailto:' + email}>Contact me</a>
+        </nav>
+      </div>
+    </section>
+    <div class="wrap">
+      <section id="projects">
+        <h2>From a spare PC to a home lab</h2>
+        <div class="route">
+          {stops.map((project, i) => {
+            const Icon = icons[i]
+            return (
+              <button aria-pressed={i === 0} aria-label={project.name}>
+                <span>
+                  <Icon size={23} />
+                </span>
+                <b>{project.name}</b>
+              </button>
+            )
+          })}
+        </div>
+        <div aria-live="polite">
+          {stops.map((p, i) => (
+            <article hidden={i !== 0}>
+              <div>
+                <small>{p.date}</small>
+                <h3>{p.name}</h3>
+                <p>{passages[i]}</p>
+              </div>
+              <Case project={p} />
+            </article>
+          ))}
+        </div>
+      </section>
+      <Experience />
+    </div>
+  </main>
+</Layout>
+<script>
+  const stops = document.querySelectorAll('.route button')
+  const stories = document.querySelectorAll('article')
+  stops.forEach((stop, i) =>
+    stop.addEventListener('click', () => {
+      stops.forEach((s, j) => s.setAttribute('aria-pressed', String(i === j)))
+      stories.forEach((s, j) => (s.hidden = i !== j))
+    }),
+  )
+</script>
+<style>
+  :global(html:root) {
+    --bg: #031f1c;
+    --ink: #ffefd0;
+    --accent: #ffb462;
+    --muted: #c0cfc3;
+    --rule: #34544a;
+    --width: 1190px;
+  }
+  header,
+  nav,
+  .route {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  header {
+    padding: 19px 0;
+  }
+  header :global(svg:first-child) {
+    margin-right: auto;
+  }
+  .lake {
+    position: relative;
+    isolation: isolate;
+    padding: 5vw 0;
+    min-height: min(44vw, 730px);
+    display: grid;
+  }
+  .lake img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 32%;
+    z-index: -2;
+  }
+  .lake:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      #021c19df 0%,
+      #021c1966 35%,
+      transparent 56%
+    );
+    z-index: -1;
+  }
+  .lake div {
+    margin-block: auto;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: 'Lora Variable', serif;
+  }
+  h1 {
+    font-size: clamp(74px, 8vw, 130px);
+    line-height: 0.9;
+    letter-spacing: -0.07em;
+  }
+  .lake p {
+    font-size: clamp(17px, 1.5vw, 22px);
+    max-width: min(30vw, 370px);
+    color: var(--ink);
+    margin: 24px 0;
+  }
+  nav a:first-child {
+    background: #ffe3ab;
+    color: #042922;
+    padding: 12px 21px;
+    border-radius: 35px;
+    font-weight: 700;
+  }
+  nav a:first-child:hover {
+    background: var(--accent);
+  }
+  #projects {
+    margin: 56px 0;
+  }
+  h2 {
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 550;
+  }
+  .route {
+    position: relative;
+    align-items: start;
+    margin: 33px 0;
+    gap: 0;
+  }
+  .route:before {
+    content: '';
+    border-top: 2px dashed #728875;
+    position: absolute;
+    top: 26px;
+    left: 10%;
+    right: 10%;
+    z-index: -1;
+  }
+  button {
+    width: 20%;
+    flex-direction: column;
+    gap: 12px;
+  }
+  button span {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border: 2px solid #90a28d;
+    border-radius: 50%;
+    background: var(--bg);
+  }
+  button[aria-pressed='true'] {
+    color: var(--accent);
+  }
+  button[aria-pressed='true'] span {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+  article:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    border-block: 1px solid var(--rule);
+    padding: 30px 0;
+  }
+  h3 {
+    font-size: 28px;
+    margin: 10px 0;
+  }
+  small {
+    color: var(--accent);
+  }
+  @media (max-width: 740px) {
+    header {
+      font-size: 14px;
+      gap: 13px;
+    }
+    .lake {
+      padding: 26px 0 72vw;
+    }
+    .lake:before {
+      background: linear-gradient(var(--bg) 45%, transparent 59%);
+    }
+    .lake img {
+      inset: auto 0 0;
+      height: 68vw;
+      object-position: right bottom;
+    }
+    .lake p {
+      max-width: 370px;
+      margin: 16px 0;
+    }
+    h1 {
+      font-size: 14.3vw;
+    }
+    h1 br {
+      display: none;
+    }
+    .route b {
+      display: none;
+    }
+    button span {
+      width: 43px;
+      height: 43px;
+    }
+    .route:before {
+      top: 21px;
+    }
+    article:not([hidden]) {
+      display: block;
+    }
+    article > div:first-child {
+      margin-bottom: 20px;
+    }
+  }
+</style>

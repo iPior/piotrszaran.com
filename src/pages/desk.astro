@@ -1,0 +1,266 @@
+---
+import '@fontsource-variable/space-grotesk'
+import Layout from '../components/Layout.astro'
+import Experience from '../components/Experience.astro'
+import Workspace from '../components/Workspace.astro'
+import { Moon, Sun, ArrowUpRight, Coffee, ArrowRight } from '@lucide/astro'
+import { projects, resume, studio, email } from '../data'
+---
+
+<Layout design={9}>
+  <main id="main" class="wrap">
+    <header>
+      <b>
+        <Coffee size={24} /> Piotr Szaran
+      </b>
+      <a href="#experience" id="work-link">
+        Experience
+      </a>
+      <a href={studio}>
+        Freelance <ArrowUpRight size={17} />
+      </a>
+    </header>
+    <div class="split">
+      <div>
+        <nav aria-label="View portfolio by setting">
+          <button aria-pressed="false">
+            <Sun size={18} /> At work
+          </button>
+          <button aria-pressed="true">
+            <Moon size={18} /> At home
+          </button>
+        </nav>
+        <div aria-live="polite">
+          <h1>
+            Software engineer
+            <br />
+            in Toronto.
+          </h1>
+          <p class="home">
+            After hours, I run a small platform on a secondhand PC. My wife and
+            I use it to plan dinners, track spending and try out new AI tools.
+          </p>
+          <p class="job">
+            I build software for Ontario’s courts. My help desk app collects
+            diagnostics and guides staff through filing tickets on over 2,600
+            computers.
+          </p>
+        </div>
+        <div class="actions">
+          <a href={resume}>
+            Résumé <ArrowUpRight size={18} />
+          </a>
+          <a href={'mailto:' + email}>Contact me</a>
+        </div>
+      </div>
+      <Workspace />
+    </div>
+    <div class="content">
+      <section>
+        <h2>Home projects</h2>
+        {projects.map((p) => (
+          <details>
+            <summary>
+              <span>{p.name}</span>
+              <small>{p.areas[0]}</small>
+              <ArrowRight size={21} />
+            </summary>
+            <p>{p.summary}</p>
+            <a href={'/specs/' + p.slug + '/'}>Read spec</a>
+            {p.post && <a href={'/writing/' + p.slug + '/'}>Read story</a>}
+          </details>
+        ))}
+      </section>
+      <Experience />
+    </div>
+  </main>
+</Layout>
+<script>
+  const choices = document.querySelectorAll('main nav button')
+  function selectOffice(enabled: boolean) {
+    document.documentElement.classList.toggle('office', enabled)
+    choices.forEach((btn, i) =>
+      btn.setAttribute('aria-pressed', String(enabled === (i === 0))),
+    )
+  }
+  choices.forEach((btn, i) =>
+    btn.addEventListener('click', () => selectOffice(i === 0)),
+  )
+  document
+    .querySelector('#work-link')!
+    .addEventListener('click', () => selectOffice(true))
+</script>
+<style>
+  :global(html:root) {
+    --bg: #19172e;
+    --ink: #fff3df;
+    --accent: #ffc080;
+    --muted: #c7c1de;
+    --rule: #423e5e;
+    --width: 1190px;
+  }
+  :global(html:root.office) {
+    --bg: #fff7ea;
+    --ink: #1d3342;
+    --accent: #91441e;
+    --muted: #465967;
+    --rule: #d0c7b5;
+  }
+  header,
+  header b,
+  nav,
+  .actions,
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  header {
+    padding: 32px 0;
+  }
+  header b {
+    margin-right: auto;
+    gap: 12px;
+    font: 650 21px 'Space Grotesk Variable';
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    align-items: center;
+    margin: 44px 0 72px;
+  }
+  nav {
+    width: fit-content;
+    border-radius: 32px;
+    border: 1px solid var(--rule);
+    padding: 4px;
+    gap: 3px;
+  }
+  nav button {
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  [aria-pressed='true'] {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  h1 {
+    font: 600 clamp(40px, 4.75vw, 68px)/1.04 'Space Grotesk Variable';
+    letter-spacing: -0.065em;
+    margin: 25px 0 20px;
+  }
+  .split p {
+    max-width: 440px;
+    font-size: 18px;
+    margin-bottom: 28px;
+  }
+  .actions a:first-child {
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 700;
+    padding: 13px 19px;
+    border-radius: 10px;
+  }
+  .actions a:first-child:hover {
+    background: var(--accent);
+  }
+  .content {
+    display: flex;
+    flex-direction: column;
+  }
+  .job,
+  :global(html.office) .home {
+    display: none;
+  }
+  :global(html.office) .job {
+    display: block;
+  }
+  :global(html.office) .content :global(#experience) {
+    order: -1;
+    margin-top: 0;
+  }
+  section {
+    margin-bottom: 42px;
+  }
+  h2 {
+    font-size: 30px;
+    margin-bottom: 22px;
+  }
+  details {
+    border-top: 1px solid var(--rule);
+    padding: 22px 0;
+  }
+  summary {
+    font-size: 22px;
+    font-weight: 550;
+    letter-spacing: -0.025em;
+    gap: 12px;
+  }
+  summary small {
+    margin-left: auto;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  details[open] summary :global(svg) {
+    rotate: 90deg;
+  }
+  details p {
+    max-width: 55ch;
+    margin: 15px 0;
+  }
+  details a {
+    margin-right: 20px;
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  @media (max-width: 850px) {
+    .split {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      align-items: start;
+      margin: 28px 0 44px;
+    }
+    .split > :global(svg) {
+      max-width: 550px;
+      align-self: center;
+    }
+    h1 {
+      font-size: clamp(36px, 9.7vw, 62px);
+    }
+    .split p {
+      font-size: 16px;
+    }
+    header {
+      padding: 18px 0;
+      gap: 15px;
+      font-size: 14px;
+    }
+    header b {
+      font-size: 16px;
+      gap: 5px;
+    }
+    summary small {
+      display: none;
+    }
+    summary {
+      justify-content: space-between;
+      font-size: 19px;
+    }
+  }
+  @media (max-width: 440px) {
+    header b :global(svg) {
+      display: none;
+    }
+    header {
+      gap: 9px;
+      font-size: 13px;
+    }
+    header b {
+      font-size: 14px;
+    }
+  }
+</style>

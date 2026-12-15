@@ -1,0 +1,421 @@
+---
+import '@fontsource-variable/space-grotesk'
+import {
+  AudioLines,
+  ArrowUpRight,
+  Play,
+  Pause,
+  SkipBack,
+  SkipForward,
+  Volume2,
+} from '@lucide/astro'
+import Layout from '../components/Layout.astro'
+import Experience from '../components/Experience.astro'
+import Case from '../components/Case.astro'
+import { projects, studio, resume, email } from '../data'
+const inks = ['#ff8055', '#ccd990', '#b7a7ed', '#72cbd8', '#f9c764']
+---
+
+<Layout design={11}>
+  <main id="main" class="wrap">
+    <header>
+      <b>
+        <AudioLines size={27} /> Piotr Szaran
+      </b>
+      <a href="#experience">Experience</a>
+      <a href={resume}>Résumé</a>
+      <a href={studio}>
+        Freelance <ArrowUpRight size={16} />
+      </a>
+    </header>
+    <div class="album">
+      <div class="player">
+        <div class="deck">
+          <div class="record">
+            <svg viewBox="-100 -100 200 200" aria-hidden="true">
+              <circle r="100" fill="var(--label)" />
+              {Array.from({ length: 34 }, (_, i) => (
+                <ellipse
+                  stroke="#292322"
+                  stroke-width="2.1"
+                  fill="none"
+                  cx="29"
+                  cy="0"
+                  rx="56"
+                  ry="24"
+                  transform={'rotate(' + (i * 360) / 34 + ')'}
+                />
+              ))}
+              <circle r="32" fill="var(--label)" />
+              <circle r="10" fill="#211e21" />
+            </svg>
+          </div>
+          <div class="arm">
+            <i></i>
+          </div>
+          <div class="light"></div>
+        </div>
+        <div class="controls">
+          <button aria-label="Previous project">
+            <SkipBack size={20} />
+          </button>
+          <button aria-label="Play instrumental" id="play">
+            <Play size={19} fill="currentColor" />
+            <Pause size={19} fill="currentColor" />
+          </button>
+          <button aria-label="Next project">
+            <SkipForward size={20} />
+          </button>
+          <Volume2 size={18} />
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="40"
+            aria-label="Instrumental volume"
+          />
+        </div>
+      </div>
+      <section>
+        <h1>Side projects</h1>
+        <p>
+          I’m Piotr, a software engineer in Toronto. I build apps for my family,
+          run my own servers and experiment with AI.
+        </p>
+        <div class="tracks">
+          {projects.map((p, i) => (
+            <button data-color={inks[i]} aria-pressed={i === 0}>
+              <span>{'0' + (i + 1)}</span>
+              {p.name}
+              <AudioLines size={20} />
+            </button>
+          ))}
+        </div>
+        <div aria-live="polite">
+          {projects.map((p, i) => (
+            <article hidden={i !== 0}>
+              <Case project={p} />
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+    <div class="contact">
+      <a href={'mailto:' + email}>
+        Get in touch <ArrowUpRight size={18} />
+      </a>
+    </div>
+    <Experience />
+  </main>
+</Layout>
+<script>
+  import { createPlayer } from '../sound'
+  const tracks = document.querySelectorAll<HTMLButtonElement>('.tracks button')
+  const articles = document.querySelectorAll('article')
+  const [previous, play, next] =
+    document.querySelectorAll<HTMLButtonElement>('.controls button')
+  const volume = document.querySelector('input')!
+  const player = createPlayer()
+  let selected = 0
+  const show = (i: number) => {
+    selected = (i + tracks.length) % tracks.length
+    tracks.forEach((el, j) =>
+      el.setAttribute('aria-pressed', String(selected === j)),
+    )
+    articles.forEach((el, j) => (el.hidden = selected !== j))
+    document.documentElement.style.setProperty(
+      '--label',
+      tracks[selected].dataset.color!,
+    )
+    player.change(selected)
+  }
+  function toggle() {
+    const active = player.toggle(+volume.value)
+    document.querySelector('.player')!.classList.toggle('playing', active)
+    play.setAttribute(
+      'aria-label',
+      active ? 'Pause instrumental' : 'Play instrumental',
+    )
+  }
+  play.onclick = toggle
+  previous.onclick = () => show(selected - 1)
+  next.onclick = () => show(selected + 1)
+  tracks.forEach((el, i) => (el.onclick = () => show(i)))
+  volume.oninput = () => player.volume(+volume.value)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && player.playing()) toggle()
+  })
+</script>
+<style>
+  :global(html:root) {
+    --bg: #231f20;
+    --ink: #fff3dc;
+    --label: #ff8055;
+    --accent: var(--label);
+    --muted: #c3b8ad;
+    --rule: #494241;
+    --width: 1180px;
+  }
+  main {
+    font-family: 'Space Grotesk Variable', sans-serif;
+  }
+  header,
+  header b,
+  .tracks button,
+  .controls {
+    display: flex;
+    align-items: center;
+  }
+  header {
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  header b {
+    gap: 10px;
+    margin-right: auto;
+    font-size: 23px;
+    letter-spacing: -0.05em;
+  }
+  header b :global(svg) {
+    color: var(--accent);
+  }
+  .album {
+    display: grid;
+    grid-template-columns: 47% 45%;
+    justify-content: space-between;
+    align-items: center;
+    margin: 60px 0 34px;
+  }
+  .player {
+    container-type: inline-size;
+  }
+  .deck {
+    position: relative;
+    aspect-ratio: 1.08;
+    background:
+      repeating-linear-gradient(1deg, #ae5d3320 0 1px, transparent 1px 4px),
+      linear-gradient(115deg, #9d5b36, #d38451 53%, #a45d37);
+    border-radius: 3cqw;
+    box-shadow:
+      inset 1px 2px 2px #ffdb9877,
+      0 1cqw #603c2b,
+      0 1.5cqw #120f0e,
+      0 3cqw 6cqw #10090799;
+  }
+  .record {
+    position: absolute;
+    width: 82%;
+    top: 5%;
+    left: 3%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+      repeating-radial-gradient(circle, #0000 0 0.36cqw, #fff1 0.39cqw 0.49cqw),
+      conic-gradient(
+        from 25deg,
+        #0c0b0e,
+        #333233 10%,
+        #141214 18%,
+        #060507 36%,
+        #343130 46%,
+        #0f0e11 56%,
+        #0b090b 76%,
+        #29272b 88%,
+        #0c0b0e
+      );
+    border: 1cqw solid #101013;
+    box-shadow:
+      0 0 0 1cqw #625f60,
+      0 0 0 1.7cqw #272526,
+      0 1cqw 0 2cqw #171616,
+      0 2cqw 3cqw 2cqw #23110877;
+  }
+  .record svg {
+    position: absolute;
+    inset: 32%;
+    width: 36%;
+    animation: spin 7s linear infinite paused;
+  }
+  .playing svg {
+    animation-play-state: running;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .arm {
+    position: absolute;
+    top: 15%;
+    right: 8%;
+    width: 1.9cqw;
+    height: 55%;
+    background: linear-gradient(90deg, #5d5b59, #eee3d9, #625b56);
+    transform-origin: 50% 0;
+    rotate: 7deg;
+    filter: drop-shadow(1cqw 1.3cqw 1cqw #0008);
+    transition: rotate 0.8s;
+  }
+  .arm:before,
+  .arm:after,
+  .arm i,
+  .light {
+    position: absolute;
+    content: '';
+    left: 50%;
+    translate: -50% -50%;
+  }
+  .arm:before {
+    width: 12cqw;
+    height: 12cqw;
+    border-radius: 50%;
+    background: radial-gradient(
+      #201d1b 20%,
+      #92897b 23%,
+      #161416 26% 54%,
+      #000 60%,
+      #504844 62%
+    );
+    border: 0.5cqw solid #1d1b1c;
+  }
+  .arm:after {
+    bottom: -18cqw;
+    background: #17151a;
+    width: 5cqw;
+    height: 13cqw;
+    border-bottom: 2cqw solid var(--accent);
+    border-radius: 0.6cqw;
+  }
+  .arm i {
+    top: 17%;
+    width: 3.5cqw;
+    height: 6cqw;
+    background: #252323;
+  }
+  .playing .arm {
+    rotate: 27deg;
+  }
+  .light {
+    left: 92%;
+    top: 91%;
+    width: 3cqw;
+    height: 3cqw;
+    border-radius: 50%;
+    background: #552919;
+    box-shadow: 0 0 0 0.8cqw #2c2323;
+  }
+  .playing .light {
+    background: #f9e39c;
+    box-shadow:
+      0 0 0 0.8cqw #2c2323,
+      0 0 3cqw 1cqw #ffbb44;
+  }
+  .controls {
+    justify-content: center;
+    margin-top: 34px;
+    gap: 16px;
+  }
+  .controls button {
+    justify-content: center;
+    width: 38px;
+    height: 40px;
+  }
+  #play {
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+  }
+  .playing #play :global(svg:first-child),
+  .player:not(.playing) #play :global(svg:last-child) {
+    display: none;
+  }
+  input {
+    width: 23%;
+    accent-color: var(--accent);
+  }
+  h1 {
+    font-size: clamp(52px, 5.7vw, 83px);
+    letter-spacing: -0.08em;
+  }
+  section > p {
+    font-size: 17px;
+    margin: 12px 0 24px;
+  }
+  .tracks {
+    margin: 0 0 22px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tracks button {
+    width: 100%;
+    text-align: left;
+    gap: 18px;
+    font-size: clamp(17px, 1.5vw, 21px);
+    padding: 12px 0;
+    border-top: 1px solid var(--rule);
+    letter-spacing: -0.035em;
+  }
+  .tracks span {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .tracks :global(svg) {
+    margin-left: auto;
+    visibility: hidden;
+  }
+  [aria-pressed='true'] {
+    color: var(--accent);
+  }
+  [aria-pressed='true'] :global(svg) {
+    visibility: visible;
+  }
+  .contact {
+    font-size: 18px;
+  }
+  @media (max-width: 860px) {
+    .album {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      align-items: stretch;
+      margin-top: 28px;
+    }
+    .player {
+      max-width: 420px;
+      width: 100%;
+      margin: 16px auto 32px;
+    }
+    .album section {
+      display: contents;
+    }
+    h1,
+    section > p {
+      order: -1;
+    }
+    section > p {
+      margin-bottom: 12px;
+    }
+    header {
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 18px 0;
+      font-size: 14px;
+    }
+    header b {
+      width: 100%;
+    }
+    .controls {
+      gap: 9px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .record svg {
+      animation: none;
+    }
+    .arm {
+      transition: none;
+    }
+  }
+</style>

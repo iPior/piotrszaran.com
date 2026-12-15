@@ -1,0 +1,80 @@
+---
+import Desk from '@/components/keycaps/Desk.astro';
+import BackKey from './BackKey.astro';
+import './board.css';
+
+interface Props {
+  archive: 'blog' | 'projects';
+  title: string;
+  description: string;
+}
+const { archive, title, description } = Astro.props;
+const back = `/${archive}`;
+---
+<Desk name={title} description={description}>
+  <main>
+    <article>
+      <header>
+        <div class="top">
+          <div class="context"><slot name="context" /></div>
+          <div class="board"><BackKey archive={archive} /></div>
+        </div>
+        <h1>{title}</h1>
+        <p>{description}</p>
+        <slot name="links" />
+      </header>
+      <div class="body">
+        <slot name="sidebar" />
+        <div class="content"><slot /></div>
+      </div>
+    </article>
+    <a class="back" href={back}>← Back to {archive}</a>
+  </main>
+</Desk>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('a.back');
+  // Restore a filtered index when arriving from it, including after a reload.
+  if (document.referrer) {
+    const source = new URL(document.referrer);
+    if (source.origin === location.origin && source.pathname.replace(/\/$/, '') === links[0].pathname) {
+      for (const link of links) link.search = source.search;
+    }
+  }
+</script>
+
+<style>
+  main { width: min(100%, 930px); min-width: 0; margin: 0 auto; padding: 44px 0 65px; }
+  .back, .context, .top { display: flex; align-items: center; gap: 10px; }
+  .back { width: fit-content; color: #55544e; font-size: 13px; min-height: 36px; }
+  .back:hover { color: var(--accent); }
+  header { padding-bottom: 32px; border-bottom: 1px solid #b9b7ae; }
+  .top { justify-content: space-between; margin-bottom: 28px; }
+  .board { --size: 80px; flex-shrink: 0; padding: 4px; border-width: 5px; border-radius: 19px; }
+  .board :global(.cap span) { font-size: 13px; }
+  .context { flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: #595851; }
+  h1 { font: 670 clamp(40px, 6.3vw, 84px)/1.02 var(--sans); letter-spacing: -.065em; margin: 16px 0 20px; text-wrap: balance; }
+  h1::after { content: ''; display: inline-block; width: .068em; height: .8em; margin-left: .095em; background: #f35420; vertical-align: -.055em; }
+  header p { max-width: 70ch; font: 450 clamp(17px, 1.5vw, 21px)/1.55 var(--sans); color: #4d4c46; }
+  .body { display: grid; grid-template-columns: minmax(0,1fr) 225px; align-items: start; gap: 7%; padding: 36px 0; }
+  .content { width: 100%; font: 420 17px/1.72 var(--sans); overflow-wrap: anywhere; }
+  .content :global(:is(h2,h3)) { font: 650 26px/1.2 var(--sans); letter-spacing: -.04em; scroll-margin-top: 32px; margin-bottom: 14px; }
+  .content :global(:is(h2,h3):not(:first-child)) { margin-top: 36px; }
+  .content :global(p) { margin-bottom: 14px; }
+  .content :global(ul) { list-style: disc; padding-left: 1.2em; }
+  .content :global(li) { margin-bottom: 12px; }
+  .content :global(li::marker) { color: var(--accent); }
+  .content :global(a) { text-decoration: underline; text-underline-offset: 3px; color: #a93810; }
+  .content :global(:not(pre) > code) { background: #ebe9e0; font: .85em var(--mono); padding-inline: .2em; }
+  .content :global(pre) { font: 14px/1.6 var(--mono); border-radius: 8px; padding: 18px; margin: 18px 0; overflow-x: auto; }
+  .content :global(blockquote) { border-left: 3px solid #f35420; padding-left: 16px; }
+  @media(max-width: 760px) {
+    main { padding: 25px 0 32px; }
+    header { padding-bottom: 26px; }
+    .board { --size: 68px; border-radius: 16px; }
+    .board :global(.cap span) { font-size: 11px; }
+    .body { display: flex; flex-direction: column; gap: 30px; padding: 24px 0; }
+    .content { font-size: 16px; }
+    .content :global(:is(h2,h3)) { font-size: 23px; }
+  }
+</style>

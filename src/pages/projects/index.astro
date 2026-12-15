@@ -1,0 +1,65 @@
+---
+import Archive from '@/components/keycaps/Archive.astro';
+import ProjectIcon from '@/components/keycaps/ProjectIcon.astro';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import { isPaused, portfolio } from '@/lib/projects';
+
+const { projects, featured, building } = await portfolio();
+const groups = [
+  { id: 'featured', label: 'Featured', items: featured },
+  { id: 'building', label: 'Building', items: building },
+  { id: 'personal', label: 'Personal', items: projects.filter(p => p.category === 'personal') },
+  { id: 'work', label: 'Work', items: projects.filter(p => p.category === 'work') },
+  { id: 'all', label: 'All', items: projects },
+].filter(group => group.items.length || group.id === 'all');
+const month = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<Archive title="Projects" item="project" searchBy="name or tech" groups={groups}>
+  {projects.map(p => {
+    const progress = p.status === 'in-progress' && p.progress;
+    return (
+      <a class="entry" href={`/projects/${p.id}`} data-slug={p.id}
+        data-keywords={[p.title, p.name, p.id, ...p.stack].join(' ').toLowerCase()}>
+        <span class="icon"><ProjectIcon slug={p.id} size={24}/></span>
+        <div>
+          <h2>{p.name}</h2>
+          <p>{progress ? progress.focus : p.summary}</p>
+        </div>
+        <span class="category">
+          {progress && <span class="dot" title={isPaused(progress.updated) ? 'Paused' : 'In progress'}></span>}
+          {p.category === 'work' ? 'Work' : 'Personal'}
+        </span>
+        <time datetime={p.date.toISOString()}>{month.format(p.date)}</time>
+        <ArrowRight size={19} />
+      </a>
+    );
+  })}
+</Archive>
+
+<style>
+  .entry:not([hidden]) {
+    display: grid; grid-template-columns: 32px minmax(0, 1fr) 80px 75px auto; align-items: center;
+    column-gap: 2.5%; padding: clamp(13px,1.9vh,18px) 6px; border-bottom: 1px solid #cccac2;
+  }
+  .icon { display: grid; place-content: center; }
+  h2 { font: 650 21px/1.25 var(--sans); letter-spacing: -.035em; }
+  .entry p {
+    margin-top: 4px; color: #595851; font: 15px/1.45 var(--sans);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  }
+  .category, time { color: #595851; font-size: 13px; }
+  .category { display: flex; align-items: center; gap: 7px; }
+  .dot { width: 6px; height: 6px; background: #f35420; border-radius: 50%; }
+  .entry:is(:hover, :focus-visible) { color: var(--accent); }
+  @media(max-width: 855px) {
+    .entry:not([hidden]) { grid-template-columns: 28px minmax(0,1fr) 75px auto; }
+    .category { display: none; }
+  }
+  @media(max-width: 660px) {
+    .entry:not([hidden]) { grid-template-columns: auto minmax(0,1fr) auto; padding: 16px 0; gap: 12px; align-items: start; }
+    .icon :global(svg), .entry > :global(svg) { width: 18px; height: 24px; }
+    time { display: none; }
+    .entry p { font-size: 14px; -webkit-line-clamp: 3; }
+    h2 { font-size: 18px; }
+  }
+</style>

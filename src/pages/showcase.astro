@@ -1,0 +1,301 @@
+---
+import '@fontsource/anton/latin-400.css'
+import Layout from '../components/Layout.astro'
+import Experience from '../components/Experience.astro'
+import { ArrowUpRight, ArrowRight, ArrowLeft } from '@lucide/astro'
+import { resume, studio, projects, email } from '../data'
+import { Image } from 'astro:assets'
+import cookbook from '../cookbook.png'
+import finances from '../finances.png'
+const gallery = [
+  projects[1],
+  projects[3],
+  projects[0],
+  projects[2],
+  projects[4],
+]
+---
+
+<Layout design={2}>
+  <main class="wrap" id="main">
+    <header>
+      <span>Toronto, Canada</span>
+      <a href="#experience">Experience</a>
+      <a href={resume}>Résumé</a>
+      <a href={studio}>
+        Freelance <ArrowUpRight size={18} />
+      </a>
+    </header>
+    <div class="intro">
+      <h1>Piotr Szaran</h1>
+      <div>
+        <h2>Software engineer</h2>
+        <p>
+          I build web apps, connect them to AI tools and keep them running on my
+          own hardware.
+        </p>
+        <a href={'mailto:' + email}>
+          Get in touch <ArrowUpRight size={17} />
+        </a>
+      </div>
+    </div>
+    <section aria-label="Personal project gallery">
+      <div class="controls">
+        <h2>Personal projects</h2>
+        <span aria-live="polite">01 / 05</span>
+        <button aria-label="Previous project">
+          <ArrowLeft />
+        </button>
+        <button aria-label="Next project">
+          <ArrowRight />
+        </button>
+      </div>
+      {gallery.map((p, i) => (
+        <article class={p.art} hidden={i !== 0}>
+          <div>
+            <small>{p.areas.join(' + ')}</small>
+            <h3>{p.name}</h3>
+            <p>{p.summary}</p>
+            <strong>{p.stack.join(' / ')}</strong>
+            <a href={'/specs/' + p.slug + '/'}>
+              Project spec <ArrowUpRight size={16} />
+            </a>
+            {p.post && (
+              <a href={'/writing/' + p.slug + '/'}>
+                Behind the build <ArrowUpRight size={16} />
+              </a>
+            )}
+          </div>
+          <figure>
+            {i < 2 ? (
+              <Image
+                src={i === 0 ? cookbook : finances}
+                width={1050}
+                alt={p.name + ' dashboard'}
+              />
+            ) : (
+              <img
+                class="pixel"
+                width="700"
+                height="334"
+                src={'/' + p.art + '.png'}
+                alt=""
+              />
+            )}
+          </figure>
+        </article>
+      ))}
+      <nav aria-label="Select project">
+        {gallery.map((p, i) => (
+          <button aria-pressed={i === 0}>{p.name}</button>
+        ))}
+      </nav>
+    </section>
+    <Experience />
+  </main>
+</Layout>
+<script>
+  let current = 0
+  const slides = document.querySelectorAll('article')
+  const options = document.querySelectorAll('main nav button')
+  function show(index: number) {
+    current = (index + slides.length) % slides.length
+    slides.forEach((el, i) => (el.hidden = i !== current))
+    options.forEach((el, i) =>
+      el.setAttribute('aria-pressed', String(i === current)),
+    )
+    document.querySelector('.controls span')!.textContent =
+      '0' + (current + 1) + ' / 0' + slides.length
+  }
+  options.forEach((el, i) => el.addEventListener('click', () => show(i)))
+  document
+    .querySelectorAll('.controls button')
+    .forEach((el, i) =>
+      el.addEventListener('click', () => show(current + (i ? 1 : -1))),
+    )
+</script>
+<style>
+  :global(html:root) {
+    --bg: #191917;
+    --ink: #faf9f2;
+    --muted: #bbbbb3;
+    --accent: #ffda50;
+    --rule: #46463f;
+    --width: 1220px;
+  }
+  header,
+  .intro,
+  .controls,
+  nav {
+    display: flex;
+    align-items: center;
+  }
+  header {
+    gap: 32px;
+    border-bottom: 1px solid var(--rule);
+    padding: 26px 0;
+    font-weight: 600;
+  }
+  header span,
+  .controls h2 {
+    margin-right: auto;
+  }
+  header span:before {
+    display: inline-block;
+    content: '';
+    background: var(--accent);
+    width: 11px;
+    height: 11px;
+    margin-right: 10px;
+    border-radius: 50%;
+  }
+  header a:last-child,
+  .intro a {
+    color: var(--accent);
+  }
+  .intro {
+    padding: 55px 0 64px;
+    justify-content: space-between;
+    gap: 4%;
+  }
+  h1,
+  h3 {
+    font:
+      400 min(12.4vw, 170px)/1 Anton,
+      sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.035em;
+  }
+  h1 {
+    color: var(--accent);
+  }
+  .intro div {
+    width: 27%;
+  }
+  .intro p {
+    margin: 12px 0;
+  }
+  .controls {
+    gap: 10px;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .controls span {
+    margin-right: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .controls button {
+    border-radius: 100%;
+    border: 1px solid var(--rule);
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+  }
+  article:not([hidden]) {
+    display: grid;
+    grid-template-columns: 43% 57%;
+    background: #262622;
+  }
+  article div {
+    padding: clamp(24px, 3.6vw, 56px);
+  }
+  h3 {
+    font-size: clamp(42px, 4.2vw, 64px);
+    margin: 20px 0;
+  }
+  article p {
+    min-height: 5em;
+  }
+  article small {
+    color: var(--accent);
+    font-size: 16px;
+  }
+  strong {
+    display: block;
+    font-size: 14px;
+    margin: 15px 0 35px;
+  }
+  article a {
+    border-bottom: 1px solid var(--accent);
+    margin: 0 18px 8px 0;
+    padding-bottom: 4px;
+    font-weight: 600;
+  }
+  figure {
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  .book figure {
+    background: #f7bf78;
+  }
+  .money figure {
+    background: #caddad;
+  }
+  figure img:not(.pixel) {
+    position: absolute;
+    top: 12%;
+    width: 89%;
+    transform: rotate(-4deg);
+    border-radius: 10px;
+    box-shadow: 0 16px 44px #37230948;
+  }
+  .pixel {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  nav {
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 23px;
+    color: var(--muted);
+  }
+  [aria-pressed='true'] {
+    color: var(--accent);
+  }
+  @media (max-width: 860px) {
+    .intro {
+      display: block;
+      padding: 40px 0;
+    }
+    .intro div {
+      width: auto;
+      margin-top: 28px;
+    }
+    h1 {
+      font-size: 17.5vw;
+    }
+    article:not([hidden]) {
+      grid-template-columns: 1fr;
+    }
+    figure {
+      grid-row: 1;
+      aspect-ratio: 2;
+      width: 100%;
+    }
+    article p {
+      min-height: 0;
+    }
+    header {
+      gap: 14px;
+      font-size: 14px;
+      justify-content: space-between;
+    }
+    header span {
+      display: none;
+    }
+    nav {
+      gap: 14px;
+      font-size: 14px;
+    }
+    .controls h2 {
+      font-size: 19px;
+    }
+    .controls span {
+      display: none;
+    }
+  }
+</style>

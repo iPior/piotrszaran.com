@@ -1,0 +1,14 @@
+---
+import CornerDownLeft from '@lucide/astro/icons/corner-down-left';
+
+interface Props { archive?: 'blog' | 'projects' }
+const { archive } = Astro.props;
+---
+<a class="back" href={archive ? `/${archive}` : '/'} data-key="Escape"
+  aria-keyshortcuts="Escape" aria-label={archive ? `Back to ${archive}` : 'Back'}>
+  <span class="cap">
+    <kbd>Esc</kbd>
+    <CornerDownLeft size={22}/>
+    <span>Back</span>
+  </span>
+</a>

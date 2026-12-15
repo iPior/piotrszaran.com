@@ -1,0 +1,74 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Detail from '@/components/keycaps/Detail.astro';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import { isPaused, milestoneStates, PROJECT_CATEGORY_LABELS } from '@/lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.hidden && data.category !== 'freelance');
+  return projects.map(project => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, description, category, date, status, stack, liveUrl, githubUrl, blogSlug } = project.data;
+const progress = status === 'in-progress' ? project.data.progress : undefined;
+const paused = progress && isPaused(progress.updated);
+const states = progress ? milestoneStates(progress.milestones) : [];
+const blog = blogSlug ? await getEntry('blog', blogSlug) : null;
+const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Detail archive="projects" title={title} description={description}>
+  <Fragment slot="context">
+    <span>{PROJECT_CATEGORY_LABELS[category]}</span>
+    <time datetime={date.toISOString()}>{progress && 'Started '}{readableDate.format(date)}</time>
+    {progress && <span class="state">{paused ? 'Paused' : 'In progress'}</span>}
+  </Fragment>
+  <nav slot="links" aria-label="Project links">
+    {liveUrl && <a href={liveUrl}>Live site <ArrowUpRight size={15}/></a>}
+    {githubUrl && <a href={githubUrl}>GitHub <ArrowUpRight size={15}/></a>}
+    {blog && !blog.data.hidden && !blog.data.draft && <a href={`/blog/${blog.id}`}>Read blog post <ArrowUpRight size={15}/></a>}
+  </nav>
+  <Fragment slot="sidebar">
+    {stack && stack.length > 0 && (
+      <aside>
+        <h2>Tech stack</h2>
+        <ul>{stack.map(tech => <li>{tech}</li>)}</ul>
+      </aside>
+    )}
+  </Fragment>
+  {progress && (
+    <section>
+      <h2>{paused ? 'Last update' : 'Current focus'}</h2>
+      <p>{progress.focus}</p>
+      <time datetime={progress.updated.toISOString()}>Updated {readableDate.format(progress.updated)}</time>
+      <h2>Milestones</h2>
+      <ol>
+        {progress.milestones.map(({ label }, index) => (
+          <li class={states[index]}>
+            <span class="sr-only">{states[index] === 'done' ? 'Complete' : states[index] === 'current' ? 'Next' : 'Planned'}</span>
+            {label}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+  <Content />
+</Detail>
+
+<style>
+  nav, nav a { display: flex; align-items: center; }
+  a:hover { color: var(--accent); }
+  .state { color: #a93810; }
+  nav { flex-wrap: wrap; gap: 24px; }
+  nav:has(a) { margin-top: 24px; }
+  nav a { gap: 4px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+  aside { grid-column: 2; grid-row: 1; }
+  aside h2, section time { font: 13px var(--mono); color: #55544e; }
+  aside ul { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+  aside li { font-size: 12px; border: 1px solid #cdcac2; padding: 4px 8px; background: #efeee8; border-radius: 5px; }
+  ol li { display: flex; gap: 14px; align-items: center; }
+  ol li::before { content: ''; width: 12px; height: 12px; flex-shrink: 0; border: 1px solid #77756d; border-radius: 50%; }
+  ol .done::before { background: #252521; border-color: #252521; }
+  ol .current::before { background: #f35420; border-color: #f35420; }
+</style>

@@ -1,0 +1,335 @@
+---
+import Layout from '../components/Layout.astro'
+import Actions from '../components/Actions.astro'
+import Experience from '../components/Experience.astro'
+import { ArrowUpRight, MapPin, ArrowRight } from '@lucide/astro'
+import { studio, projects, chronological } from '../data'
+---
+
+<Layout>
+  <div class="wrap">
+    <header>
+      <a href="/lakeside/" aria-label="Piotr Szaran">
+        <img src="/mark.svg" width="44" height="25" alt="" />
+      </a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#writing">Writing</a>
+      </nav>
+      <a class="studio" href={studio}>
+        Freelance <ArrowUpRight size={16} />
+      </a>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div>
+          <h1>Piotr Szaran</h1>
+          <div class="role">
+            Software Engineer{' '}
+            <span>
+              <MapPin size={17} />
+              Toronto, Canada
+            </span>
+          </div>
+          <p>
+            I build full-stack apps, integrate AI into everyday tools, and run
+            the infrastructure behind them on my home server.
+          </p>
+          <Actions />
+        </div>
+        <img
+          class="pixel"
+          width="544"
+          height="328"
+          src="/lake.png"
+          alt="Pixel art of a canoeist on a mountain lake at sunset"
+        />
+      </section>
+      <section id="projects">
+        <div class="heading">
+          <h2>Selected projects</h2>
+          <div class="filters" role="group" aria-label="Filter projects">
+            {['All', 'Full-stack', 'AI', 'Infrastructure'].map((label, i) => (
+              <button aria-pressed={i === 0}>{label}</button>
+            ))}
+          </div>
+        </div>
+        <div class="cards">
+          {projects.map((project) => (
+            <a
+              href={'/specs/' + project.slug + '/'}
+              data-areas={project.areas.join(' ')}
+            >
+              <img
+                class="pixel"
+                src={'/' + project.art + '.png'}
+                alt=""
+                width="360"
+                height="172"
+              />
+              <div>
+                <h3>
+                  {project.name}
+                  <ArrowUpRight size={20} />
+                </h3>
+                <p>{project.summary}</p>
+                <small>{project.stack.join('  ·  ')}</small>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+      <Experience />
+      <section id="writing">
+        <h2>Writing</h2>
+        {chronological
+          .filter((p) => p.post)
+          .map((p) => (
+            <a href={'/writing/' + p.slug + '/'}>
+              <small>{p.date}</small>
+              {p.post}
+              <ArrowRight size={19} />
+            </a>
+          ))}
+      </section>
+    </main>
+  </div>
+</Layout>
+<script>
+  const filters = document.querySelectorAll('.filters button')
+  filters.forEach((button) =>
+    button.addEventListener('click', () => {
+      filters.forEach((other) =>
+        other.setAttribute('aria-pressed', String(other === button)),
+      )
+      document.querySelectorAll<HTMLElement>('[data-areas]').forEach((card) => {
+        const filter = button.textContent!.trim()
+        card.hidden =
+          filter !== 'All' && !card.dataset.areas?.split(' ').includes(filter)
+      })
+    }),
+  )
+</script>
+<style>
+  header,
+  nav,
+  .role,
+  .role span,
+  .heading,
+  .filters,
+  h3 {
+    display: flex;
+    align-items: center;
+  }
+  header {
+    padding: 27px 0;
+    font-size: 15px;
+    font-weight: 550;
+  }
+  nav {
+    margin-left: auto;
+    gap: 33px;
+    color: #c9cccf;
+  }
+  .studio {
+    margin-left: 34px;
+    border: 1px solid #404649;
+    border-radius: 8px;
+    padding: 9px 15px;
+  }
+  .studio:hover {
+    border-color: currentColor;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1.06fr;
+    align-items: center;
+    gap: 3%;
+    padding: 58px 0 82px;
+  }
+  .hero img {
+    width: 100%;
+  }
+  h1 {
+    font-size: clamp(48px, 6.1vw, 80px);
+    letter-spacing: -0.065em;
+    font-weight: 700;
+  }
+  .role {
+    color: var(--accent);
+    font-size: clamp(18px, 1.7vw, 23px);
+    font-weight: 550;
+    gap: 18px;
+    margin-top: 9px;
+    letter-spacing: -0.025em;
+  }
+  .role span {
+    gap: 5px;
+    border-left: 1px solid #45484a;
+    padding-left: 17px;
+    font-size: 16px;
+    letter-spacing: 0;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .hero p {
+    max-width: 435px;
+    font-size: 18px;
+    margin: 22px 0 26px;
+    color: #b8bec3;
+  }
+  .heading,
+  h3 {
+    justify-content: space-between;
+  }
+  .heading {
+    margin-bottom: 24px;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  h2 {
+    font-size: 30px;
+  }
+  .filters {
+    gap: 4px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  button {
+    padding: 8px 14px;
+    font-weight: 550;
+    border-radius: 30px;
+  }
+  [aria-pressed='true'] {
+    background: #20362f;
+    color: var(--accent);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .cards a {
+    display: block;
+    background: #171a1d;
+    border: 1px solid #2d3134;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .cards a[hidden] {
+    display: none;
+  }
+  .cards a:hover {
+    border-color: var(--accent);
+  }
+  .cards img {
+    width: 100%;
+    aspect-ratio: 2.38;
+    object-fit: cover;
+  }
+  .cards div {
+    padding: 22px;
+  }
+  h3 {
+    font-size: 21px;
+    gap: 6px;
+  }
+  h3 :global(svg) {
+    flex-shrink: 0;
+  }
+  .cards p {
+    font-size: 15px;
+    margin: 12px 0;
+  }
+  .cards small {
+    color: var(--accent);
+  }
+  #writing {
+    margin-bottom: 64px;
+  }
+  #writing h2 {
+    margin-bottom: 22px;
+  }
+  #writing a {
+    display: flex;
+    gap: 20px;
+    border-top: 1px solid var(--rule);
+    padding: 21px 0;
+    font-size: 18px;
+  }
+  #writing small {
+    color: var(--muted);
+    flex: none;
+    width: 80px;
+  }
+  #writing :global(svg) {
+    margin-left: auto;
+    flex: none;
+  }
+  @media (max-width: 1000px) {
+    .hero {
+      padding: 40px 0 65px;
+    }
+    .role {
+      gap: 10px;
+    }
+    .role span {
+      padding-left: 10px;
+      font-size: 14px;
+    }
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 780px) {
+    header {
+      padding: 20px 0;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    nav {
+      order: 3;
+      width: 100%;
+      justify-content: space-between;
+      margin-top: 20px;
+      gap: 10px;
+    }
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 24px 0 44px;
+      gap: 20px;
+    }
+    .hero p {
+      font-size: 16px;
+      margin: 16px 0 20px;
+    }
+    .hero img {
+      max-width: 490px;
+      margin: auto;
+    }
+    .role {
+      flex-wrap: wrap;
+      font-size: 17px;
+    }
+    .role span {
+      font-size: 13px;
+    }
+    h1 {
+      font-size: clamp(42px, 12vw, 66px);
+    }
+    button {
+      padding: 8px 10px;
+    }
+    .filters {
+      gap: 0;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+  }
+  @media (max-width: 610px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

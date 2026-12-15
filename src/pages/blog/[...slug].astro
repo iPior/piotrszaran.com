@@ -1,0 +1,113 @@
+---
+import { getEntry, render } from 'astro:content';
+import { Image as Cover } from 'astro:assets';
+import Detail from '@/components/keycaps/Detail.astro';
+import { studio } from '@/data';
+import { calculateReadingTime, publishedPosts } from '@/lib/blog';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const sections = headings.filter(({ depth }) => depth === 2 || depth === 3);
+const { title, description, date, readingTime, projectSlug, coverImage, tags } = post.data;
+const project = projectSlug ? await getEntry('projects', projectSlug) : null;
+const freelance = project?.data.category === 'freelance';
+const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Detail archive="blog" title={title} description={description}>
+  <Fragment slot="context">
+    <time datetime={date.toISOString()}>{readableDate.format(date)}</time>
+    <span>{readingTime ?? calculateReadingTime(post.body ?? '')} min read</span>
+  </Fragment>
+  <Fragment slot="links">
+    {project && !project.data.hidden && (
+      <a class="related" href={freelance ? studio : `/projects/${project.id}`}>
+        {freelance ? 'Visit Pior Studio' : 'View project'} <ArrowUpRight size={15}/>
+      </a>
+    )}
+  </Fragment>
+  <Fragment slot="sidebar">
+    {sections.length > 0 && (
+      <nav class="outline-nav" aria-label="Table of contents">
+        <p>In this post</p>
+        <button type="button" aria-expanded="false" aria-controls="sections" hidden>In this post <ChevronDown size={16}/></button>
+        <ol id="sections">
+          {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+        </ol>
+      </nav>
+    )}
+  </Fragment>
+
+  {coverImage && (
+    <Cover src={coverImage} class="cover" alt={`${title} cover`} width={Math.min(coverImage.width, 1280)}
+      loading="eager" format="webp" quality={80}/>
+  )}
+  <Content />
+  {tags && tags.length > 0 && (
+    <nav class="tags" aria-label="Find more posts by tag">
+      {tags.map(tag => <a href={`/blog?q=%23${encodeURIComponent(tag)}`}>#{tag}</a>)}
+    </nav>
+  )}
+</Detail>
+
+<script>
+  const outline = document.querySelector<HTMLElement>('.outline-nav');
+  if (outline) {
+    const toggle = outline.querySelector('button')!;
+    toggle.hidden = false;
+    toggle.onclick = () => toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+
+    const links = [...outline.querySelectorAll('a')];
+    const sections = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
+    let current = -1;
+    const highlight = () => {
+      const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+      let index = sections.length - 1;
+      while (!atEnd && index > 0 && sections[index].getBoundingClientRect().top > 72) index--;
+      if (index === current) return;
+      links[current]?.removeAttribute('aria-current');
+      const active = links[index];
+      active.setAttribute('aria-current', 'location');
+      if (outline.scrollHeight > outline.clientHeight) {
+        const top = active.offsetTop;
+        const bottom = top + active.offsetHeight;
+        if (top < outline.scrollTop) outline.scrollTop = top;
+        else if (bottom > outline.scrollTop + outline.clientHeight) outline.scrollTop = bottom - outline.clientHeight;
+      }
+      current = index;
+    };
+    highlight();
+    window.addEventListener('scroll', highlight, { passive: true });
+    window.addEventListener('resize', highlight);
+  }
+</script>
+
+<style>
+  .related { display: flex; align-items: center; width: fit-content; gap: 4px; margin-top: 24px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+  .related:hover, .outline-nav a:hover, button:hover { color: var(--accent); }
+  .cover { width: auto; max-height: 480px; border-radius: 9px; margin: 0 auto 28px; }
+  .outline-nav { grid-column: 2; grid-row: 1; position: sticky; top: 32px; max-height: calc(100svh - 64px); overflow: auto; }
+  .outline-nav p, button { font: 13px var(--mono); }
+  button { display: none; }
+  ol { margin-top: 14px; }
+  .outline-nav a {
+    display: block; padding: 6px 12px; border-left: 2px solid #d4d2c9;
+    color: #595851; font: 500 15px/1.35 var(--sans); letter-spacing: -.015em;
+  }
+  .outline-nav a:focus-visible { outline-offset: -2px; }
+  .outline-nav a[aria-current] { border-color: #f35420; color: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 36px; padding-top: 20px; border-top: 1px solid #b9b7ae; font: 13px/1.5 var(--mono); }
+  .tags a:hover { color: #21211f; }
+  @media(max-width: 760px) {
+    .outline-nav { width: 100%; position: static; max-height: none; }
+    button:not([hidden]) { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 32px; }
+    .outline-nav:has(button:not([hidden])) p, button:not([hidden])[aria-expanded=false] + ol { display: none; }
+    button[aria-expanded=true] :global(svg) { transform: rotate(180deg); }
+  }
+</style>

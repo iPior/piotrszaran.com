@@ -1,0 +1,453 @@
+---
+import '@fontsource/pixelify-sans/latin-500.css'
+import { Image } from 'astro:assets'
+import photo from '../pior.jpeg'
+import {
+  ArrowUpRight,
+  FileText,
+  Minus,
+  Square,
+  Mail,
+  Monitor,
+} from '@lucide/astro'
+import Layout from '../components/Layout.astro'
+import Experience from '../components/Experience.astro'
+import { projects, studio, resume, email, github } from '../data'
+const tabs = ['About me', 'Projects', 'Writing', 'Experience']
+---
+
+<Layout design={6}>
+  <main id="main">
+    <header>
+      <b>
+        <Monitor size={20} /> Piotr OS
+      </b>
+      <a href={resume}>Résumé</a>
+      <a href={studio}>
+        Freelance <ArrowUpRight size={15} />
+      </a>
+      <time aria-label="Time in Toronto"></time>
+    </header>
+    <div class="screen">
+      <nav aria-label="Desktop">
+        {tabs.map((name, i) => (
+          <button aria-pressed={i === 0}>
+            <svg
+              width="56"
+              height="48"
+              viewBox="0 0 28 24"
+              aria-hidden="true"
+              shape-rendering="crispEdges"
+              fill={['#ffbd61', '#8ed6fa', '#ff97be', '#9bdfad'][i]}
+            >
+              <path stroke="#24173c" d="M1 21V3H11L14 6H26V21Z" />
+              <path fill="white" stroke="#24173c" d="M4 7H24V19H4Z" />
+              <path stroke="#24173c" d="M1 21L3 10H27L25 21Z" />
+              <path d="M4 11H26" stroke="#fff9dc" />
+              <path d="M5 19H24" stroke="#271234" opacity=".16" />
+            </svg>
+            <span>{name}</span>
+          </button>
+        ))}
+      </nav>
+      <section class="window">
+        <div class="bar">
+          <FileText size={17} />
+          <span>About me</span>
+          <button aria-label="Maximize window">
+            <Square size={13} />
+          </button>
+          <button aria-label="Minimize window">
+            <Minus size={15} />
+          </button>
+        </div>
+        <div class="pane">
+          <article class="about">
+            <Image
+              src={photo}
+              width={200}
+              height={220}
+              fit="cover"
+              alt="Piotr canoeing"
+            />
+            <div>
+              <h1>Piotr Szaran</h1>
+              <h2>Software Engineer</h2>
+              <p>
+                I build tools for Ontario’s courts by day. At home in Toronto, I
+                run a server for everything from our family cookbook to a
+                distributed systems lab.
+              </p>
+            </div>
+            <div class="actions">
+              <a href={resume}>
+                <FileText size={17} /> Résumé
+              </a>
+              <a href={'mailto:' + email}>
+                <Mail size={17} /> Email
+              </a>
+              <a href={github}>GitHub</a>
+            </div>
+          </article>
+          <article hidden>
+            {projects.map((p) => (
+              <a class="row" href={'/specs/' + p.slug + '/'}>
+                <b>{p.name}</b>
+                {p.summary}
+              </a>
+            ))}
+          </article>
+          <article hidden>
+            {projects
+              .filter((p) => p.post)
+              .map((p) => (
+                <a class="row" href={'/writing/' + p.slug + '/'}>
+                  <b>{p.post}</b>
+                  {p.name} · {p.date}
+                </a>
+              ))}
+          </article>
+          <article hidden>
+            <Experience />
+          </article>
+        </div>
+      </section>
+      <button class="restore" hidden>
+        Restore window
+      </button>
+    </div>
+  </main>
+</Layout>
+<script>
+  const time = document.querySelector('time')!
+  const tick = () =>
+    (time.textContent = new Date().toLocaleTimeString('en-CA', {
+      timeZone: 'America/Toronto',
+      hour: 'numeric',
+      minute: '2-digit',
+    }))
+  tick()
+  setInterval(tick, 30000)
+  const panel = document.querySelector<HTMLElement>('.window')!
+  const restore = document.querySelector<HTMLButtonElement>('.restore')!
+  const folders =
+    document.querySelectorAll<HTMLButtonElement>('.screen nav button')
+  const pane = panel.querySelector('.pane')!
+  const bar = panel.querySelector<HTMLElement>('.bar')!
+  function toggle(minimized: boolean) {
+    panel.hidden = minimized
+    restore.hidden = !minimized
+    if (minimized) restore.focus()
+  }
+  restore.onclick = () => {
+    toggle(false)
+    minimize.focus()
+  }
+  folders.forEach(
+    (folder, i) =>
+      (folder.onclick = () => {
+        toggle(false)
+        folders.forEach((other) =>
+          other.setAttribute('aria-pressed', String(other === folder)),
+        )
+        bar.querySelector('span')!.textContent = folder.textContent
+        panel
+          .querySelectorAll('article')
+          .forEach((el, j) => (el.hidden = i !== j))
+        pane.scrollTop = 0
+      }),
+  )
+  const [maximize, minimize] = bar.querySelectorAll('button')
+  minimize.onclick = () => toggle(true)
+  maximize.onclick = () => {
+    panel.style.translate = ''
+    const large = panel.classList.toggle('large')
+    maximize.setAttribute(
+      'aria-label',
+      large ? 'Restore size' : 'Maximize window',
+    )
+  }
+  let offsetX = 0,
+    offsetY = 0
+  bar.onpointerdown = (e) => {
+    if (
+      (e.target as Element).closest('button') ||
+      panel.classList.contains('large') ||
+      innerWidth < 900
+    )
+      return
+    const rect = panel.getBoundingClientRect()
+    offsetX = e.clientX - rect.left
+    offsetY = e.clientY - rect.top
+    bar.setPointerCapture(e.pointerId)
+  }
+  bar.onpointermove = (e) => {
+    if (!bar.hasPointerCapture(e.pointerId)) return
+    const screen = panel.parentElement!.getBoundingClientRect()
+    const x = Math.max(
+      145,
+      Math.min(screen.width - panel.offsetWidth - 12, e.clientX - offsetX),
+    )
+    const y = Math.max(
+      10,
+      Math.min(
+        screen.height - panel.offsetHeight - 10,
+        e.clientY - offsetY - screen.top,
+      ),
+    )
+    panel.style.translate =
+      x - panel.offsetLeft + 'px ' + (y - panel.offsetTop) + 'px'
+  }
+  window.addEventListener('resize', () => (panel.style.translate = ''))
+</script>
+<style>
+  :global(html:root) {
+    --bg: #241e4d;
+    --muted: #e5dafa;
+    --rule: #605281;
+    --accent: #ffc99a;
+  }
+  main {
+    --accent: #5639bc;
+    --ink: #221d3b;
+    --muted: #453d60;
+    --rule: #b2a9c1;
+    color: var(--ink);
+  }
+  header,
+  .bar,
+  .actions,
+  header b {
+    display: flex;
+    align-items: center;
+  }
+  header {
+    background: #fff5dc;
+    gap: 28px;
+    padding: 11px 3%;
+    border-bottom: 3px solid;
+    font-weight: 650;
+  }
+  header b {
+    gap: 10px;
+    margin-right: 12px;
+    font: 500 22px 'Pixelify Sans';
+  }
+  time {
+    margin-left: auto;
+    font-size: 14px;
+  }
+  .screen {
+    min-height: calc(100dvh - 108px);
+    background: url(/toronto.png) center / cover;
+    image-rendering: pixelated;
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 40px 0;
+  }
+  nav {
+    position: absolute;
+    left: 2%;
+    top: 30px;
+    display: grid;
+    gap: 24px;
+  }
+  nav button {
+    flex-direction: column;
+    width: 105px;
+    color: white;
+    font-weight: 600;
+    text-shadow: 1px 1px #261e4d;
+  }
+  nav button span {
+    background: #2b194c9e;
+    padding: 2px 6px;
+  }
+  nav button:hover span,
+  nav [aria-pressed='true'] span {
+    background: #433797;
+    outline: 1px dashed white;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .window,
+  .restore,
+  .bar button,
+  .actions a {
+    background: #fff9e9;
+    box-shadow:
+      inset 2px 2px white,
+      inset -3px -3px #aea3b3;
+    border: 2px solid #251a41;
+  }
+  .window {
+    width: min(648px, 68%);
+    padding: 5px;
+    box-shadow:
+      6px 6px #23183b,
+      inset 2px 2px white,
+      inset -3px -3px #aea3b3;
+    image-rendering: auto;
+  }
+  .bar {
+    padding: 6px 7px;
+    background: #42358b;
+    color: white;
+    gap: 6px;
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+  }
+  .bar span {
+    margin-right: auto;
+    font: 500 18px 'Pixelify Sans';
+  }
+  .bar button {
+    justify-content: center;
+    width: 26px;
+    height: 25px;
+    color: #211b35;
+  }
+  .pane {
+    height: 365px;
+    overflow: auto;
+    padding: 34px;
+    overscroll-behavior: contain;
+  }
+  .large {
+    width: 80%;
+    margin-left: 9%;
+  }
+  .large .pane {
+    height: max(400px, 65dvh);
+  }
+  .about:not([hidden]) {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    align-items: start;
+    gap: 25px;
+  }
+  .about img {
+    border: 2px solid;
+    box-shadow: 4px 4px #d1bdef;
+  }
+  h1 {
+    font: 500 46px/1 'Pixelify Sans';
+    letter-spacing: -0.055em;
+  }
+  h2 {
+    font-size: 21px;
+    margin: 10px 0 15px;
+    color: var(--accent);
+  }
+  .actions {
+    grid-column: 1/-1;
+    gap: 14px;
+  }
+  .actions a,
+  .restore {
+    padding: 10px 18px;
+    font-weight: 650;
+    background: #e7def7;
+  }
+  .actions a:hover,
+  .bar button:hover,
+  .restore:hover {
+    background: #ffdf9e;
+  }
+  .row {
+    display: grid;
+    gap: 6px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .row b {
+    font-size: 19px;
+  }
+  .pane :global(#experience) {
+    margin: 0;
+  }
+  @media (max-width: 899px) {
+    header {
+      gap: 15px;
+      font-size: 14px;
+    }
+    header b {
+      font-size: 18px;
+      margin-right: auto;
+    }
+    time {
+      display: none;
+    }
+    .screen {
+      padding: 15px 4% 90px;
+      align-content: start;
+      gap: 34px;
+      background-position: 66% center;
+    }
+    nav {
+      display: flex;
+      position: static;
+      width: 100%;
+      justify-content: space-between;
+      gap: 0;
+    }
+    nav button {
+      width: auto;
+      font-size: 13px;
+    }
+    .window,
+    .large {
+      width: 100%;
+      max-width: 600px;
+      margin: 0;
+    }
+    .pane {
+      height: 430px;
+      padding: 23px;
+    }
+    .about:not([hidden]) {
+      display: block;
+    }
+    .about img {
+      width: 80px;
+      float: right;
+      margin: 0 0 12px 9px;
+    }
+    h1 {
+      font-size: 34px;
+    }
+    .actions {
+      gap: 7px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+    .actions a {
+      padding: 9px;
+      font-size: 14px;
+    }
+    .bar {
+      cursor: default;
+      touch-action: auto;
+    }
+  }
+  @media (max-width: 410px) {
+    .about img {
+      width: 54px;
+    }
+    .pane {
+      padding: 16px;
+    }
+    h1 {
+      font-size: 29px;
+    }
+    nav button span {
+      padding: 2px;
+    }
+    header {
+      gap: 8px;
+    }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import Desk from '@/components/keycaps/Desk.astro';
+import Navigation from '@/components/keycaps/Navigation.astro';
+import { role } from '@/data';
+---
+<Desk name="Keycaps" home>
+  <main>
+    <h1>Piotr Szaran</h1>
+    <p>{role}</p>
+    <Navigation home />
+  </main>
+</Desk>
+
+<style>
+  main { text-align: center; margin: auto; padding: 48px 0; }
+  h1 { font: 670 clamp(46px,min(11.75vw,19vh),195px)/1 var(--sans); letter-spacing: -.069em; word-spacing: .07em; }
+  h1::after { content:''; display:inline-block; background:#f35420; width:.068em; height:.8em; margin-left:.095em; vertical-align:-.055em; }
+  p { margin-top: 20px; font-size: clamp(14px,1.33vw,20px); letter-spacing: -.04em; }
+  @media(max-width: 740px) {
+    main { padding: 32px 0; }
+    h1 { font-size: 15vw; }
+    p { font-size: clamp(11px,3.1vw,16px); margin-top: 14px; }
+  }
+</style>

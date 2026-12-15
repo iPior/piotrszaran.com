@@ -1,0 +1,146 @@
+---
+import { email, github, linkedin, jobs, education } from '../data'
+import '@fontsource-variable/dm-sans'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Piotr Szaran | Software Engineer</title>
+  </head>
+  <body>
+    <h1>Piotr Szaran</h1>
+    <div>
+      Software Engineer · Toronto, Canada ·{' '}
+      <a href={'mailto:' + email}>{email}</a> · <a href={github}>GitHub</a> ·{' '}
+      <a href={linkedin}>LinkedIn</a>
+    </div>
+    <h2>Experience</h2>
+    {jobs.map((job) => (
+      <section>
+        <h3>
+          <span>{job.dates}</span>
+          {job.role}
+        </h3>
+        <strong>{job.org}</strong>
+        <ul>
+          {job.details.map((detail) => (
+            <li>{detail}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <h2>Personal projects</h2>
+    <h3>Pior Labs</h3>
+    <ul>
+      <li>
+        Built a self-hosted platform for independently deployed household apps
+        with shared sign-in through OAuth and OpenID Connect, private Tailscale
+        access and TLS routing through Caddy.
+      </li>
+      <li>
+        Automated PostgreSQL provisioning, DNS management and deployments using
+        Terraform, Docker Compose and GitHub Actions.
+      </li>
+    </ul>
+    <h3>Family Cookbook</h3>
+    <ul>
+      <li>
+        Built a React and Hono app that imports recipes with AI, scales
+        ingredient quantities and generates grocery lists from meal plans.
+      </li>
+      <li>
+        Integrated an MCP server so assistants can query and update recipes and
+        meal plans.
+      </li>
+    </ul>
+    <h3>FinLens</h3>
+    <ul>
+      <li>
+        Built a household finance app with PDF statement import, transaction
+        review and spending dashboards. Exposed seven read-only MCP tools for
+        conversational queries.
+      </li>
+    </ul>
+    <h2>Technical skills</h2>
+    <p>
+      <b>Languages</b> &nbsp; TypeScript, JavaScript, Python, Go, SQL, PHP,
+      PowerShell
+    </p>
+    <p>
+      <b>Applications</b> &nbsp; React, Astro, Next.js, Node.js, Hono, REST
+      APIs, PostgreSQL, MCP, LLM integration
+    </p>
+    <p>
+      <b>Infrastructure</b> &nbsp; Linux, Docker, GitHub Actions, Terraform,
+      Ansible, Caddy, Tailscale
+    </p>
+    <h2>Education</h2>
+    <h3>
+      <span>2023</span>University of Toronto
+    </h3>
+    <p>{education}</p>
+  </body>
+</html>
+<style>
+  @page {
+    size: letter;
+    margin: 0.48in 0.6in;
+  }
+  body {
+    max-width: 7.3in;
+    margin: 0 auto;
+    color: #142130;
+    font:
+      10.5pt/1.35 'DM Sans Variable',
+      sans-serif;
+  }
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  h1 {
+    font-size: 26pt;
+    letter-spacing: -0.04em;
+  }
+  h2 {
+    margin: 13pt 0 6pt;
+    font-size: 13pt;
+    border-bottom: 1px solid #aec3bf;
+    padding-bottom: 2pt;
+  }
+  h2,
+  a {
+    color: #115c56;
+  }
+  h3 {
+    font-size: 11.5pt;
+    margin-top: 6pt;
+  }
+  strong,
+  span {
+    font-weight: 500;
+  }
+  span {
+    float: right;
+    font-size: 10pt;
+  }
+  ul {
+    margin: 3pt 0 7pt;
+    padding-left: 15pt;
+  }
+  li,
+  p {
+    margin: 2pt 0;
+  }
+  @media screen {
+    body {
+      padding: 24px;
+    }
+  }
+</style>
