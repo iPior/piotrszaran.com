@@ -82,5 +82,5 @@ export function archiveIndex() {
     search.focus();
   };
   render();
-  document.querySelectorAll<HTMLElement>('[data-group], .tools, .options').forEach(el => el.hidden = false);
+  document.querySelectorAll<HTMLElement>('.filters, .tools, .options').forEach(el => el.hidden = false);
 }

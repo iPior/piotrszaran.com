@@ -6,19 +6,21 @@ import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
+const currentPage = Astro.url.pathname.replace(/\/$/, '');
 const keys = [
   { key: 'P', label: 'Projects', href: '/projects' },
   { key: 'B', label: 'Blog', href: '/blog' },
   { key: 'A', label: 'About', href: '/about' },
   { key: 'R', label: 'Resume', href: resume },
   { key: 'F', label: 'Freelance', href: studio },
-  { key: 'O', label: 'Overview', href: '/recruiter-overview' },
-].filter(({ key }) => home || ['P', 'B', 'R'].includes(key));
+  { key: 'O', label: 'Recruiter Overview', href: '/recruiter-overview' },
+].filter(({ key }) => home ? key !== 'R' : ['P', 'B', 'A', 'R'].includes(key));
 ---
 <div class:list={['navigation', { compact: !home }]}>
   <nav class="board" aria-label="Keyboard navigation">
     {keys.map(({ key, label, href }) => (
-      <a href={href} data-key={key} class:list={{ orange: home && key === 'O', subtle: home && key === 'F' }} aria-keyshortcuts={key} aria-label={label}>
+      <a href={href} data-key={key} class:list={{ orange: home && key === 'O', subtle: home && key === 'F' }}
+        aria-current={currentPage === href ? 'page' : undefined} aria-keyshortcuts={key} aria-label={label}>
         <span class="cap">
           <kbd>{key}</kbd>
           {key === 'O' && <ArrowUpRight size={18}/>}
@@ -35,21 +37,30 @@ const keys = [
   .navigation { width: fit-content; margin: clamp(38px,7vh,92px) auto 0; }
   .board { --size: clamp(100px,8.8vw,141px); }
   .cap span { font-size: clamp(12px,1.07vw,16px); }
+  .orange .cap span { text-align: left; line-height: 1.08; }
   .shortcuts { display: flex; align-items: center; color: var(--faint); margin: 26px auto 0; padding: 10px; font-size: 12px; gap: 8px; }
   .shortcuts span { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .shortcuts:hover span { color: var(--accent); }
-  .compact { margin: 28px 0 0; }
-  .compact .board { --size: clamp(82px,8vw,98px); padding: 6px; border-width: 6px; border-radius: 21px; }
+  .compact { width: min(100%, 530px); container-type: inline-size; margin: 28px 0 0; }
+  .compact .board { --size: calc((100cqw - 40px)/5); padding: 6px; border-width: 6px; border-radius: 21px; }
   .compact :global(.cap span) { font-size: clamp(12px,1.13vw,14px); }
   .compact .shortcuts { margin-top: 16px; }
   @media(max-width: 740px) {
     .navigation:not(.compact) .board { --size: min(26vw,120px); display: grid; grid-template-columns: repeat(3,1fr); padding: 5px; border-width: 6px; border-radius: 20px; }
+    .board a.orange { grid-column: span 2; width: 100%; aspect-ratio: auto; align-self: stretch; }
+    .orange .cap { inset-inline: 3.25%; padding: 4% 4.5%; }
+    .orange .cap > :global(svg) { width: 8.5%; right: 6%; }
     .board :global(a) { aspect-ratio: 1; border-radius: 9px; }
     .board :global(.cap) { border-radius: 7px; }
     .cap span { font-size: clamp(11px,3vw,14px); }
     .compact { margin-inline: auto; }
-    .compact .board { --size: min(calc((90vw - 36px)/4),96px); border-radius: 16px; }
+    .compact .board { border-radius: 16px; }
     .compact :global(.cap span) { font-size: clamp(11px,3vw,14px); }
+  }
+  @container (max-width: 400px) {
+    .compact .board { --size: calc((100cqw - 24px)/5); gap: 2px; padding: 4px; border-width: 4px; }
+    .compact .board :global(.cap) { padding-inline: 4%; }
+    .compact .board :global(.cap span) { font-size: min(11px, 3cqw); }
   }
   @media(max-width: 375px) {
     .cap span :global(svg) { display: none; }

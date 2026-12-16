@@ -25,7 +25,7 @@
   border-radius: 10px; box-shadow: inset 0 2px 2px var(--key-glint), 0 2px 2px #0002, 0 -1px 1px var(--key-glint);
   transition: transform .08s ease-out;
 }
-.board [aria-pressed=true], .board .back {
+.board [aria-current=page] {
   --top: #a6cef2; --base: #82afe0; --front: #4976a6; --shade: #34547a; --side: #6595c7; color: #102642;
 }
 .board .orange {
