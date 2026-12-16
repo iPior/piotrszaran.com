@@ -1,0 +1,80 @@
+---
+import Desk from '@/components/keycaps/Desk.astro';
+import BackKey from '@/components/keycaps/BackKey.astro';
+import '@/components/keycaps/board.css';
+import { github, linkedin, resume } from '@/data';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+
+const highlights = [
+  'Built a hardware purchasing and returns platform with React, TypeScript and role based permissions.',
+  'Deployed a help desk app to 2,600+ computers, guiding staff through diagnostics and ticket filing.',
+  'Replaced manual network access requests with a searchable workflow and audit exports.',
+];
+const skills = ['TypeScript', 'React', 'Node.js', 'Go', 'PostgreSQL', 'Docker', 'Linux', 'Terraform'];
+---
+
+<Desk name="Recruiter overview" description="A quick overview of Piotr Szaran's software engineering experience, selected work and skills.">
+  <main>
+    <div class="eyebrow">SOFTWARE ENGINEER · TORONTO, CANADA</div>
+    <div class="identity">
+      <h1>Piotr Szaran</h1>
+      <div class="back"><div class="board"><BackKey /></div></div>
+    </div>
+    <p class="summary">Full stack developer building practical software for Ontario’s courts and independent tools at home.</p>
+
+    <section>
+      <h2>Selected work</h2>
+      <ul>{highlights.map((item) => <li>{item}</li>)}</ul>
+      <p class="role">Judicial IT Officer · Ontario Ministry of the Attorney General <span>2025–present</span></p>
+      <p class="previous">Previously: Asset and Fleet Coordinator, Ontario Ministry of the Solicitor General · 2023–2025</p>
+    </section>
+
+    <section>
+      <h2>Tools I use</h2>
+      <p class="skills">{skills.join(' · ')}</p>
+    </section>
+
+    <section class="education">
+      <h2>Education</h2>
+      <p>Honours BSc in Statistics, with minors in Computer Science and Mathematics · University of Toronto, 2023</p>
+    </section>
+
+    <nav aria-label="Contact and profiles">
+      <a class="primary" href={resume} target="_blank">View resume <ArrowUpRight size={15}/></a>
+      <a href={linkedin} target="_blank">LinkedIn <ArrowUpRight size={14}/></a>
+      <a href={github} target="_blank">GitHub <ArrowUpRight size={14}/></a>
+    </nav>
+  </main>
+</Desk>
+
+<style>
+  main { width: min(100%, 760px); margin: auto; padding: clamp(34px,6vh,70px) 0 46px; }
+  .identity { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 10px; }
+  .back { flex: 0 0 auto; }
+  .board { --size: 80px; padding: 4px; border-width: 5px; border-radius: 19px; }
+  .board :global(.cap span) { font-size: 13px; }
+  .eyebrow { color: var(--muted); font: 12px/1.5 var(--mono); letter-spacing: .04em; }
+  h1 { font: 670 clamp(54px,8vw,84px)/1 var(--sans); letter-spacing: -.069em; }
+  .summary { max-width: 620px; margin-top: 18px; color: var(--ink-soft); font: 440 clamp(19px,2.5vw,25px)/1.45 var(--sans); letter-spacing: -.025em; }
+  section { margin-top: 34px; }
+  h2 { padding-bottom: 10px; border-bottom: 1px solid var(--line); font: 650 20px/1.2 var(--sans); letter-spacing: -.04em; }
+  ul { margin: 13px 0 0; padding-left: 19px; }
+  li { padding-left: 4px; margin: 8px 0; color: var(--ink-soft); font: 16px/1.5 var(--sans); }
+  li::marker { color: var(--accent); }
+  .role { margin-top: 18px; font: 630 15px/1.5 var(--sans); }
+  .role span { color: var(--muted); font: 12px var(--mono); }
+  .previous, .education p { margin-top: 6px; color: var(--muted); font: 14px/1.5 var(--sans); }
+  .skills { margin-top: 13px; color: var(--ink-soft); font: 16px/1.8 var(--sans); }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 34px; font: 14px var(--sans); }
+  nav a { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; }
+  nav a:hover { color: var(--accent); }
+  nav .primary { padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-weight: 620; }
+  @media(max-width: 600px) {
+    main { padding-top: 28px; }
+    .identity { gap: 14px; }
+    .board { --size: 68px; }
+    .identity h1 { font-size: clamp(42px,11vw,64px); }
+    .role span { display: block; }
+    section { margin-top: 28px; }
+  }
+</style>

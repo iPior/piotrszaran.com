@@ -1,9 +1,8 @@
 ---
 import './board.css';
 import BackKey from './BackKey.astro';
-import { email, resume, studio } from '@/data';
+import { resume, studio } from '@/data';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
-import CornerDownLeft from '@lucide/astro/icons/corner-down-left';
 
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
@@ -11,18 +10,18 @@ const keys = [
   { key: 'P', label: 'Projects', href: '/projects' },
   { key: 'B', label: 'Blog', href: '/blog' },
   { key: 'A', label: 'About', href: '/about' },
-  { key: 'F', label: 'Freelance', href: studio },
   { key: 'R', label: 'Resume', href: resume },
-  { key: 'E', label: 'Email', href: `mailto:${email}` },
+  { key: 'F', label: 'Freelance', href: studio },
+  { key: 'O', label: 'Overview', href: '/recruiter-overview' },
 ].filter(({ key }) => home || ['P', 'B', 'R'].includes(key));
 ---
 <div class:list={['navigation', { compact: !home }]}>
   <nav class="board" aria-label="Keyboard navigation">
     {keys.map(({ key, label, href }) => (
-      <a href={href} data-key={key} class:list={{ orange: key === 'E' }} aria-keyshortcuts={key} aria-label={label}>
+      <a href={href} data-key={key} class:list={{ orange: home && key === 'O', subtle: home && key === 'F' }} aria-keyshortcuts={key} aria-label={label}>
         <span class="cap">
           <kbd>{key}</kbd>
-          {key === 'E' && <CornerDownLeft size={22}/>}
+          {key === 'O' && <ArrowUpRight size={18}/>}
           <span>{label}{key === 'F' && <ArrowUpRight size={14}/>}</span>
         </span>
       </a>
