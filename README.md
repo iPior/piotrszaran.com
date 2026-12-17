@@ -10,7 +10,7 @@ Run `bunx astro check` and `bun run build` before previewing the static output w
 
 ## Curating projects
 
-The homepage and Selected view share the same `featured: true` entries, sorted by `featuredOrder`. A project can also appear in Building with `status: "in-progress"` and a dated progress block. All projects includes the current selection and other visible work.
+The Selected view lists `featured: true` entries, sorted by `featuredOrder`. A project can also appear in Building with `status: "in-progress"` and a dated progress block. All projects includes the current selection and other visible work.
 
 Use `archived: true` for older projects. Remove featured and progress settings first. The project keeps its slug and links from blog posts, and moves to `/projects/archive`. Use `hidden: true` to exclude a page entirely. Keep private career notes outside the build.
 
