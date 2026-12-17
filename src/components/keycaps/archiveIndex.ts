@@ -5,7 +5,7 @@ export function archiveIndex() {
   const search = document.querySelector<HTMLInputElement>('input[type=search]')!;
   const count = document.querySelector('[role=status]')!;
   const empty = document.querySelector<HTMLElement>('.empty')!;
-  const pager = document.querySelector<HTMLElement>('.options nav')!;
+  const pager = document.querySelector<HTMLElement>('.pager')!;
   const [prev, next] = pager.querySelectorAll('button');
 
 
@@ -83,5 +83,5 @@ export function archiveIndex() {
     search.focus();
   };
   render();
-  document.querySelectorAll<HTMLElement>('.filters, .tools, .options').forEach(el => el.hidden = false);
+  document.querySelectorAll<HTMLElement>('.filters, .tools').forEach(el => el.hidden = false);
 }

@@ -90,29 +90,8 @@ const { name, home = false } = Astro.props;
   };
 
   const keys = [...document.querySelectorAll<HTMLElement>('[data-key]')];
-  const toggle = document.querySelector<HTMLButtonElement>('[data-shortcuts]');
-  let enabled = true;
-  try { enabled = sessionStorage.getItem('keycaps-shortcuts') !== 'false'; }
-  catch { /* Private browsing may disable storage. */ }
-  function applyShortcuts() {
-    if (toggle) {
-      toggle.setAttribute('aria-pressed', String(enabled));
-      toggle.querySelector('span')!.textContent = enabled ? 'on' : 'off';
-    }
-    for (const key of keys) {
-      if (enabled || key.dataset.key === 'Escape') key.setAttribute('aria-keyshortcuts', key.dataset.key!);
-      else key.removeAttribute('aria-keyshortcuts');
-    }
-  }
-  if (toggle) toggle.onclick = () => {
-    enabled = !enabled;
-    try { sessionStorage.setItem('keycaps-shortcuts', String(enabled)); }
-    catch { /* The toggle still works on this page. */ }
-    applyShortcuts();
-  };
-  applyShortcuts();
-
   for (const key of keys) {
+    key.setAttribute("aria-keyshortcuts", key.dataset.key!);
     key.onpointerdown = clickSound;
     key.onkeydown = event => {
       if (event.key === 'Enter' || (event.key === ' ' && key instanceof HTMLButtonElement)) clickSound();

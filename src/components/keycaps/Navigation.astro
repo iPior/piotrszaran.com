@@ -30,7 +30,6 @@ const keys = [
     ))}
     {!home && <BackKey />}
   </nav>
-  <button type="button" class="shortcuts" data-shortcuts aria-pressed="true">Letter shortcuts <span>on</span></button>
 </div>
 
 <style>
@@ -38,13 +37,9 @@ const keys = [
   .board { --size: clamp(100px,8.8vw,141px); }
   .cap span { font-size: clamp(12px,1.07vw,16px); }
   .orange .cap span { text-align: left; line-height: 1.08; }
-  .shortcuts { display: flex; align-items: center; color: var(--faint); margin: 26px auto 0; padding: 10px; font-size: 12px; gap: 8px; }
-  .shortcuts span { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-  .shortcuts:hover span { color: var(--accent); }
   .compact { width: min(100%, 530px); container-type: inline-size; margin: 28px 0 0; }
   .compact .board { --size: calc((100cqw - 40px)/5); padding: 6px; border-width: 6px; border-radius: 21px; }
   .compact :global(.cap span) { font-size: clamp(12px,1.13vw,14px); }
-  .compact .shortcuts { margin-top: 16px; }
   @media(max-width: 740px) {
     .navigation:not(.compact) .board { --size: min(26vw,120px); display: grid; grid-template-columns: repeat(3,1fr); padding: 5px; border-width: 6px; border-radius: 20px; }
     .board a.orange { grid-column: span 2; width: 100%; aspect-ratio: auto; align-self: stretch; }
