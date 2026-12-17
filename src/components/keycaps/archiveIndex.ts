@@ -7,7 +7,7 @@ export function archiveIndex() {
   const empty = document.querySelector<HTMLElement>('.empty')!;
   const pager = document.querySelector<HTMLElement>('.options nav')!;
   const [prev, next] = pager.querySelectorAll('button');
-  const pageSize = 5;
+
 
   const url = new URL(location.href);
   let group = filters.find(button => button.dataset.group === url.searchParams.get('group')) ?? filters[0];
@@ -22,6 +22,7 @@ export function archiveIndex() {
         !!row && terms.every(term => term.startsWith('#') && row.dataset.tags
           ? row.dataset.tags.split(' ').includes(term.slice(1))
           : row.dataset.keywords!.includes(term)));
+    const pageSize = group.dataset.group === 'featured' ? Math.max(1, matches.length) : 5;
     const pages = Math.max(1, Math.ceil(matches.length / pageSize));
     page = Math.min(pages, Math.max(1, page));
     const offset = (page - 1) * pageSize;

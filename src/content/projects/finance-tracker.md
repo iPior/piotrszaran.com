@@ -2,7 +2,7 @@
 title: "FinLens"
 date: 2026-07-02
 category: "personal"
-description: "A deployed, self-hosted household finance tracker with PDF statement imports, manual transaction review, spending dashboards, central SSO, and a read-only MCP server."
+description: "A household finance tracker with PDF imports, transaction review and spending dashboards."
 stack: ["TypeScript", "React", "Vite", "Tailwind CSS", "Hono", "PostgreSQL", "Drizzle", "Better Auth", "MCP", "Docker", "GitHub Actions", "Caddy"]
 githubUrl: "https://github.com/pior-labs/app-finance-tracker"
 blogSlug: "finance-tracker"
@@ -12,7 +12,7 @@ hidden: false
 
 ## Overview
 
-FinLens is a deployed, self-hosted personal finance tracker built for household use as a private alternative to managing financial data in Excel. It combines a React dashboard, PDF statement imports, manual transaction review, category management, a Postgres-backed API, central Pior Labs authentication, and an internal read-only MCP server for conversational finance queries.
+FinLens is a deployed, self-hosted personal finance tracker built for household use as a private alternative to managing financial data in Excel. It combines a React dashboard, PDF statement imports, manual transaction review, category management, a Postgres-backed API, central [Pior Labs](/projects/pior-labs) authentication, and an internal read-only MCP server for conversational finance queries.
 
 ## What I Built
 

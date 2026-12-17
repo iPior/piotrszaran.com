@@ -4,26 +4,24 @@ import ProjectIcon from '@/components/keycaps/ProjectIcon.astro';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import { isPaused, portfolio } from '@/lib/projects';
 
-const { projects, featured, building } = await portfolio();
+const { projects, featured, building, archived } = await portfolio();
 const groups = [
-  { id: 'featured', label: 'Featured', items: featured },
+  { id: 'featured', label: 'Selected', items: featured },
   { id: 'building', label: 'Building', items: building },
-  { id: 'personal', label: 'Personal', items: projects.filter(p => p.category === 'personal') },
-  { id: 'work', label: 'Work', items: projects.filter(p => p.category === 'work') },
-  { id: 'all', label: 'All', items: projects },
+  { id: 'all', label: 'All projects', items: projects },
 ].filter(group => group.items.length || group.id === 'all');
 const month = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 <Archive title="Projects" item="project" searchBy="name or tech" groups={groups}>
-  {projects.map(p => {
+  {[...featured, ...projects.filter(p => !p.featured)].map(p => {
     const progress = p.status === 'in-progress' && p.progress;
     return (
       <a class="entry" href={`/projects/${p.id}`} data-slug={p.id}
-        data-keywords={[p.title, p.name, p.id, ...p.stack].join(' ').toLowerCase()}>
+        data-keywords={[p.title, p.description, p.category, p.id, ...p.stack].join(' ').toLowerCase()}>
         <span class="icon"><ProjectIcon slug={p.id} size={24}/></span>
         <div>
-          <h2>{p.name}</h2>
-          <p>{progress ? progress.focus : p.summary}</p>
+          <h2>{p.title}</h2>
+          <p>{progress && <strong>{isPaused(progress.updated) ? "Paused" : "In progress"} · </strong>}{p.description}</p>
         </div>
         <span class="category">
           {progress && <span class="dot" title={isPaused(progress.updated) ? 'Paused' : 'In progress'}></span>}
@@ -34,9 +32,15 @@ const month = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric'
       </a>
     );
   })}
+  <Fragment slot="after">
+    {archived.length > 0 && <a class="history" href="/projects/archive">Project archive ({archived.length}) <ArrowRight size={15}/></a>}
+  </Fragment>
 </Archive>
 
 <style>
+  .history { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+  .history:hover { color: var(--accent); }
+  strong { color: var(--accent-ink); font-weight: 550; }
   .entry:not([hidden]) {
     display: grid; grid-template-columns: 32px minmax(0, 1fr) 80px 75px auto; align-items: center;
     column-gap: 2.5%; padding: clamp(13px,1.9vh,18px) 6px; border-bottom: 1px solid var(--line-soft);

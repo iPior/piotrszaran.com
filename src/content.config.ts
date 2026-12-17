@@ -17,6 +17,7 @@ const projects = defineCollection({
     liveUrl: z.url().optional(),
     githubUrl: z.url().optional(),
     blogSlug: z.string().optional(),
+    archived: z.boolean().default(false),
     featured: z.boolean().default(false),
     // Position in the Featured work section (1 = first). Unordered entries follow, newest first.
     featuredOrder: z.number().int().positive().optional(),
@@ -46,8 +47,8 @@ const projects = defineCollection({
     (data) => data.status !== 'in-progress' || data.progress !== undefined,
     { message: 'status: in-progress needs a progress block', path: ['progress'] },
   ).refine(
-    (data) => data.status !== 'in-progress' || !data.featured,
-    { message: 'in-progress projects show in Currently building, not Featured work', path: ['featured'] },
+    (data) => !data.archived || (!data.featured && data.status !== 'in-progress'),
+    { message: 'Archived projects cannot be featured or in progress', path: ['featured'] },
   ),
 });
 

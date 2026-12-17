@@ -20,6 +20,7 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
 ---
 <Detail archive="projects" title={title} description={description}>
   <Fragment slot="context">
+    {project.data.archived && <a href="/projects/archive">Archive</a>}
     <span>{PROJECT_CATEGORY_LABELS[category]}</span>
     <time datetime={date.toISOString()}>{progress && 'Started '}{readableDate.format(date)}</time>
     {progress && <span class="state">{paused ? 'Paused' : 'In progress'}</span>}

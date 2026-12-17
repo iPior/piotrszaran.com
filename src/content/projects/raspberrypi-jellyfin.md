@@ -6,6 +6,7 @@ description: "What began as a cost-saving hobby turned into one of my most pract
 stack: ["Raspberry Pi", "Docker", "Cloudflare", "Nginx", "Tailscale"]
 blogSlug: "jellyfin"
 featured: false
+archived: true
 hidden: false
 ---
 

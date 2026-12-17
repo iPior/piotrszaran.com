@@ -8,6 +8,7 @@ liveUrl: "https://piotrszaran.com"
 githubUrl: "https://github.com/iPior/piotrszaran.com"
 blogSlug: "why-i-rebuilt-my-portfolio"
 featured: false
+archived: true
 hidden: false
 ---
 
