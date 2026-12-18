@@ -6,7 +6,6 @@ projectSlug: "cleanyourtv"
 tags: ["android-tv", "java", "adb", "claude-code", "ai"]
 coverImage: "../../assets/images/blog/cleanyourtv.jpg"
 hidden: false
-archived: true
 ---
 
 > **Source Code:** [Github - iPior/cleanyourtv](https://github.com/iPior/cleanyourtv)
