@@ -2,7 +2,7 @@
 title: "Self-Hosted Family Cookbook"
 date: 2026-10-04
 category: "personal"
-description: "A shared household cookbook that scales recipes, plans meals and combines ingredients into a grocery list."
+description: "A self-hosted household recipe manager with serving scaling, meal planning, grocery lists, AI recipe import, and MCP access, built quickly on top of the Pior Labs platform."
 stack: ["TypeScript", "React", "Vite", "Hono", "PostgreSQL", "Drizzle", "Better Auth", "OpenAI", "MCP", "Playwright", "Docker", "GitHub Actions", "Caddy"]
 githubUrl: "https://github.com/pior-labs/app-cookbook"
 blogSlug: "piorlabs-cookbook"
