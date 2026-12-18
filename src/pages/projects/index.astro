@@ -8,8 +8,8 @@ const { projects, featured, building, archived } = await portfolio();
 const groups = [
   { id: 'featured', label: 'Selected', items: featured },
   { id: 'building', label: 'Building', items: building },
-  { id: 'work', label: 'Work', items: projects.filter(p => p.category === 'work') },
-  { id: 'freelance', label: 'Freelance', items: projects.filter(p => p.category === 'freelance') },
+  // Employer and client work share a tab; each row still shows its own category.
+  { id: 'work', label: 'Work', items: projects.filter(p => p.category !== 'personal') },
   { id: 'all', label: 'All projects', items: projects },
 ].filter(group => group.items.length || group.id === 'all');
 const month = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
