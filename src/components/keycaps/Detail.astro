@@ -39,10 +39,11 @@ const back = `/${archive}`;
     const source = new URL(document.referrer);
     if (source.origin === location.origin && source.pathname.replace(/\/$/, '') === links[0].pathname) {
       for (const link of links) link.search = source.search;
-    } else if (source.origin === location.origin && source.pathname.replace(/\/$/, '') === '/projects/archive' && links[0].pathname === '/projects') {
+    } else if (source.origin === location.origin && source.pathname.replace(/\/$/, '') === `${links[0].pathname}/archive`) {
+      const label = links[0].pathname === '/blog' ? 'blog archive' : 'project archive';
       for (const link of links) link.href = source.href;
-      document.querySelector("a.back[data-key]")?.setAttribute("aria-label", "Back to project archive");
-      document.querySelector('main > a.back')!.textContent = '← Back to project archive';
+      document.querySelector("a.back[data-key]")?.setAttribute("aria-label", `Back to ${label}`);
+      document.querySelector('main > a.back')!.textContent = `← Back to ${label}`;
     }
   }
 </script>

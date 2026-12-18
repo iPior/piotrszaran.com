@@ -6,7 +6,8 @@ description: "A household finance tracker with PDF imports, transaction review a
 stack: ["TypeScript", "React", "Vite", "Tailwind CSS", "Hono", "PostgreSQL", "Drizzle", "Better Auth", "MCP", "Docker", "GitHub Actions", "Caddy"]
 githubUrl: "https://github.com/pior-labs/app-finance-tracker"
 blogSlug: "finance-tracker"
-featured: false
+featured: true
+featuredOrder: 4
 hidden: false
 ---
 

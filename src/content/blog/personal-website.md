@@ -7,6 +7,7 @@ tags: ["nextjs", "payloadcms", "tailwindcss", "portfolio", "webdev"]
 coverImage: "../../assets/images/blog/personal-website-v1.PNG"
 draft: false
 hidden: false
+archived: true
 ---
 
 My personal website started as a place to collect my projects and share a bit about my work. Over time, though, it became something more important to me. I wanted it to feel like a real reflection of how I think as a developer - not just what I build, but how I present it, document it, and maintain it.

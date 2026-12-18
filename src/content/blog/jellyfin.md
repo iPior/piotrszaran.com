@@ -7,6 +7,7 @@ tags: ["self-hosting", "raspberry-pi", "jellyfin", "cloudflare", "homelab"]
 coverImage: "../../assets/images/blog/raspberrypi.png"
 draft: false
 hidden: false
+archived: true
 ---
 
 ## Overview

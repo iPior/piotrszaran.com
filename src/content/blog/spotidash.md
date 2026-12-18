@@ -7,6 +7,7 @@ tags: ["nextjs", "typescript", "spotify-api", "tailwind", "auth"]
 coverImage: "../../assets/images/blog/spotidash.PNG"
 draft: false
 hidden: false
+archived: true
 ---
 
 > **Source Code:** https://github.com/iPior/nextjs-spotify-dashboard

@@ -6,7 +6,7 @@ description: "A coding workflow that takes an agreed plan through implementation
 stack: ["Git", "GitHub Actions", "Node.js", "Git worktrees", "Agent skills"]
 githubUrl: "https://github.com/iPior/my-agent-context"
 featured: true
-featuredOrder: 4
+featuredOrder: 3
 ---
 
 ## The handoffs I kept doing myself

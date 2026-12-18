@@ -1,42 +1,9 @@
 ---
-import Desk from '@/components/keycaps/Desk.astro';
-import BackKey from '@/components/keycaps/BackKey.astro';
-import '@/components/keycaps/board.css';
+import ArchiveList from '@/components/keycaps/ArchiveList.astro';
 import { portfolio } from '@/lib/projects';
 
 const { archived } = await portfolio();
-const month = new Intl.DateTimeFormat('en-CA', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const items = archived.map(p => ({ href: `/projects/${p.id}`, date: p.date, title: p.title }));
 ---
-<Desk name="Project archive">
-  <main>
-    <header>
-      <h1>Project archive</h1>
-      <div class="board"><BackKey archive="projects" /></div>
-    </header>
-    <p>Earlier builds, weekend experiments and the first versions of this site.</p>
-    <ul>
-      {archived.map(p => (
-        <li>
-          <a href={`/projects/${p.id}`}>
-            <time datetime={p.date.toISOString()}>{month.format(p.date)}</time>
-            {p.title}
-          </a>
-        </li>
-      ))}
-    </ul>
-    <a href="/projects">← Back to projects</a>
-  </main>
-</Desk>
-
-<style>
-  main { width: min(100%, 800px); margin: 0 auto; padding: 48px 0; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-  h1 { font: 670 clamp(40px,7vw,78px)/1 var(--sans); letter-spacing: -.06em; }
-  .board { --size: 70px; padding: 4px; border-width: 5px; border-radius: 18px; }
-  .board :global(.cap span) { font-size: 12px; }
-  p { margin-top: 22px; font: 16px/1.5 var(--sans); color: var(--muted); }
-  ul { margin: 32px 0; border-top: 1px solid var(--line); }
-  li a { display: grid; grid-template-columns: 90px 1fr; padding: 15px 0; border-bottom: 1px solid var(--line-soft); font: 550 17px/1.4 var(--sans); }
-  time, main > a { font: 13px/1.8 var(--mono); color: var(--muted); }
-  a:hover { color: var(--accent); }
-</style>
+<ArchiveList archive="projects" title="Project archive"
+  intro="Earlier builds, weekend experiments and the first versions of this site." items={items} />

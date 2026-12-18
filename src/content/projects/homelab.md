@@ -1,8 +1,10 @@
 ---
 title: "Homelab"
-date: 2025-12-14
+date: 2026-10-02
 category: "personal"
 description: "How a Raspberry Pi running Jellyfin grew into two Debian servers for household apps, media and virtual machines."
+featured: true
+featuredOrder: 5
 stack: ["Raspberry Pi", "Debian", "Docker", "Tailscale", "Caddy", "KVM", "Jellyfin", "Grafana"]
 ---
 

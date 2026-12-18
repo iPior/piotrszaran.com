@@ -7,6 +7,7 @@ tags: ["javascript", "html", "css", "learning"]
 coverImage: "../../assets/images/blog/calendar.PNG"
 draft: false
 hidden: false
+archived: true
 ---
 
 > **Source Code:** https://github.com/iPior/teams-calendar

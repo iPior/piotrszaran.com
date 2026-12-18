@@ -6,7 +6,7 @@ description: "One persistent Debian workspace across devices, with a disposable 
 stack: ["Debian", "KVM/QEMU", "libvirt", "Tailscale", "Cloudflare", "code-server", "ttyd", "Bash", "Terraform", "Ansible"]
 hidden: false
 featured: true
-featuredOrder: 5
+featuredOrder: 6
 ---
 
 ## Picking up where I left off

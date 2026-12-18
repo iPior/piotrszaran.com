@@ -7,6 +7,7 @@ tags: ["react", "javascript", "tailwind", "anthropic", "ai"]
 coverImage: "../../assets/images/blog/tictactoe.PNG"
 draft: false
 hidden: false
+archived: true
 ---
 
 > **Source Code:** [GitHub - iPior/react-tictactoe-game](https://github.com/iPior/react-tictactoe-game)

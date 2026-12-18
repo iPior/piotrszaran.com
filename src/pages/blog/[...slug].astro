@@ -22,6 +22,7 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
 ---
 <Detail archive="blog" title={title} description={description}>
   <Fragment slot="context">
+    {post.data.archived && <a href="/blog/archive">Archive</a>}
     <time datetime={date.toISOString()}>{readableDate.format(date)}</time>
     <span>{readingTime ?? calculateReadingTime(post.body ?? '')} min read</span>
   </Fragment>

@@ -7,7 +7,7 @@ stack: ["Next.js", "TypeScript", "Supabase", "Prisma", "Resend", "i18n"]
 blogSlug: "wedding-website"
 hidden: false
 featured: true
-featuredOrder: 6
+featuredOrder: 7
 ---
 
 ## One invitation, several answers

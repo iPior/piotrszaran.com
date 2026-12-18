@@ -17,8 +17,7 @@ progress:
     - {label: "Staging deployment", done: true}
     - {label: "Evaluating retrieval and unanswered questions", done: false}
     - {label: "Production deployment", done: false}
-featured: true
-featuredOrder: 3
+featured: false
 ---
 
 ## A search problem I could measure
