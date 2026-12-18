@@ -1,7 +1,7 @@
 ---
 import './board.css';
 import BackKey from './BackKey.astro';
-import { resume, studio } from '@/data';
+import { studio } from '@/data';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
 interface Props { home?: boolean }
@@ -11,10 +11,9 @@ const keys = [
   { key: 'P', label: 'Projects', href: '/projects' },
   { key: 'B', label: 'Blog', href: '/blog' },
   { key: 'A', label: 'About', href: '/about' },
-  { key: 'R', label: 'Resume', href: resume },
   { key: 'F', label: 'Freelance', href: studio },
   { key: 'O', label: 'Recruiter Overview', href: '/recruiter-overview' },
-].filter(({ key }) => home ? key !== 'R' : ['P', 'B', 'A', 'R'].includes(key));
+].filter(({ key }) => home || ['P', 'B', 'A'].includes(key));
 ---
 <div class:list={['navigation', { compact: !home }]}>
   <nav class="board" aria-label="Keyboard navigation">
@@ -37,8 +36,8 @@ const keys = [
   .board { --size: clamp(100px,8.8vw,141px); }
   .cap span { font-size: clamp(12px,1.07vw,16px); }
   .orange .cap span { text-align: left; line-height: 1.08; }
-  .compact { width: min(100%, 530px); container-type: inline-size; margin: 28px 0 0; }
-  .compact .board { --size: calc((100cqw - 40px)/5); padding: 6px; border-width: 6px; border-radius: 21px; }
+  .compact { width: min(100%, 428px); container-type: inline-size; margin: 28px 0 0; }
+  .compact .board { --size: calc((100cqw - 36px)/4); padding: 6px; border-width: 6px; border-radius: 21px; }
   .compact :global(.cap span) { font-size: clamp(12px,1.13vw,14px); }
   @media(max-width: 740px) {
     .navigation:not(.compact) .board { --size: min(26vw,120px); display: grid; grid-template-columns: repeat(3,1fr); padding: 5px; border-width: 6px; border-radius: 20px; }
@@ -53,7 +52,7 @@ const keys = [
     .compact :global(.cap span) { font-size: clamp(11px,3vw,14px); }
   }
   @container (max-width: 400px) {
-    .compact .board { --size: calc((100cqw - 24px)/5); gap: 2px; padding: 4px; border-width: 4px; }
+    .compact .board { --size: calc((100cqw - 22px)/4); gap: 2px; padding: 4px; border-width: 4px; }
     .compact .board :global(.cap) { padding-inline: 4%; }
     .compact .board :global(.cap span) { font-size: min(11px, 3cqw); }
   }
