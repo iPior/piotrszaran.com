@@ -7,7 +7,7 @@ stack: ["TypeScript", "React", "Vite", "Tailwind CSS", "Hono", "PostgreSQL", "Dr
 githubUrl: "https://github.com/pior-labs/app-finance-tracker"
 blogSlug: "finance-tracker"
 featured: true
-featuredOrder: 4
+featuredOrder: 5
 hidden: false
 ---
 
