@@ -32,16 +32,20 @@ export const defaultFrontend = [
   "React",
   "Next.js",
   "Astro",
+  "Vite",
   "Tailwind CSS",
 ];
 
-export const defaultBackend = ["Node.js", "Go", "Hono", "Drizzle"];
+export const defaultBackend = ["Node.js", "Hono", "Express", "PHP", "Drizzle"];
+
+export const defaultData = ["PostgreSQL", "MariaDB", "SQLite"];
 
 export const defaultPlatformInfrastructure = [
   "Docker",
-  "PostgreSQL",
   "Linux",
   "GitHub Actions",
   "Caddy",
+  "Terraform",
+  "Tailscale",
 ];
 
