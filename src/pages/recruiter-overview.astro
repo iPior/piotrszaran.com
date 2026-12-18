@@ -6,15 +6,41 @@ import { email, github, linkedin, resume, studioLink, defaultFrontend, defaultBa
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
 // Highlights are trusted HTML so project names can link to their write-ups.
+// Jobs are sorted by end date, newest first, so current roles lead.
+// Each highlight: what was built, one <strong> result, and the stack on its own line.
 const jobs = [
   {
     title: 'Judicial IT Support Officer (Software\u00a0Developer)',
     org: 'Ministry of the Attorney General, Judicial Information Technology Office',
     dates: 'May 2026 - present',
     highlights: [
-      'Launched <a href="/projects/jito-enarf-form">eNARF</a>, a guided online form for court network access requests that replaced emailed Word documents.',
-      'Built <a href="/projects/jito-jbot">J-Bot</a>, an intranet search assistant measured against a 155-question evaluation suite.',
-      'Led two summer student developers.',
+      {
+        text: 'Launched <a href="/projects/jito-enarf-form">eNARF</a>, a guided form for court network access requests that <strong>replaced ad-hoc emails and Word documents</strong> with structured requests for the service desk.',
+        stack: ['PHP', 'WordPress', 'MariaDB', 'Microsoft 365'],
+      },
+      {
+        text: 'Building <a href="/projects/jito-jbot">J-Bot</a>, a staff help assistant on the staging intranet that finds pages with keyword and semantic search, measured against a <strong>155-question evaluation suite</strong>.',
+        stack: ['TypeScript', 'Hono', 'SQLite FTS5', 'Ollama'],
+      },
+      {
+        text: 'Technical lead for <strong>two summer student developers</strong>, who added features and tests to the order platform and built a hardware renewal tracker for three Toronto courthouses.',
+      },
+    ],
+  },
+  {
+    title: 'Freelance Software Developer',
+    org: 'Pior Studio',
+    href: studioLink.href,
+    dates: 'Jan 2025 - present',
+    highlights: [
+      {
+        text: 'Moved <a href="/projects/next-level-therapy">Next Level Therapy</a> off Squarespace to Next.js, then built on-site booking and a <strong>waitlist that texts and emails clients when a slot opens</strong>, on the Setmore API.',
+        stack: ['Next.js', 'Supabase', 'Twilio', 'Resend'],
+      },
+      {
+        text: 'Built and maintain sites for <a href="/projects/njtec-systems">NJ TEC Systems</a> and the <a href="/projects/council-polish-studies">Council of Support for Polish Studies</a>, whose <strong>bilingual content the council edits itself</strong>.',
+        stack: ['Astro', 'Next.js', 'Sanity', 'Vercel'],
+      },
     ],
   },
   {
@@ -22,17 +48,14 @@ const jobs = [
     org: 'Ministry of the Attorney General, Judicial Information Technology Office',
     dates: 'May 2025 - May 2026',
     highlights: [
-      'Built an <a href="/projects/jito-order-management">order management platform</a> for hardware purchasing and returns with React, TypeScript and role-based permissions.',
-      'Deployed a <a href="/projects/judicial-help-desk-email">help desk app</a> to 2,600+ judicial computers.',
-    ],
-  },
-  {
-    title: 'Freelance Web Developer',
-    org: 'Pior Studio',
-    href: studioLink.href,
-    dates: 'Jan 2025 - present',
-    highlights: [
-      'Built websites for <a href="/projects/next-level-therapy">Next Level Therapy</a>, <a href="/projects/njtec-systems">NJ TEC Systems</a> and the <a href="/projects/council-polish-studies">Council of Support for Polish Studies</a>.',
+      {
+        text: 'Built an <a href="/projects/jito-order-management">order management platform</a> for hardware purchasing, receiving and deployment that <strong>replaced the team\'s Excel tracking</strong>, with role-based access and transaction checks.',
+        stack: ['React', 'TypeScript', 'Node.js', 'Express', 'MariaDB', 'GitHub Actions'],
+      },
+      {
+        text: 'Replaced the judiciary\'s static support email with a guided <a href="/projects/judicial-help-desk-email">help desk app</a> that attaches system diagnostics, <strong>deployed to 2,600+ judicial computers</strong>.',
+        stack: ['PowerShell', 'WPF'],
+      },
     ],
   },
   {
@@ -40,7 +63,10 @@ const jobs = [
     org: 'Ministry of the Solicitor General, Animal Welfare Services',
     dates: 'Jan 2023 - May 2025',
     highlights: [
-      'Led the rollout of an asset management system and migrated 3,000+ assets from Excel, using Python for bulk updates.',
+      {
+        text: 'Led the rollout of an asset management system, from user testing to staff training, and <strong>migrated 3,000+ assets from Excel</strong> with Python.',
+        stack: ['Python'],
+      },
     ],
   },
 ];
@@ -52,7 +78,7 @@ const skills = [
 ];
 ---
 
-<Desk name="Recruiter Overview" description="A quick overview of Piotr Szaran's software development experience, skills and education.">
+<Desk>
   <main>
     <div class="identity">
       <div>
@@ -81,7 +107,11 @@ const skills = [
             <div>
               <h3>{job.title}</h3>
               <p class="org">{job.href ? <a href={job.href} target="_blank" rel="noopener">{job.org}</a> : job.org}</p>
-              <ul>{job.highlights.map((item) => <li set:html={item} />)}</ul>
+              <ul>
+                {job.highlights.map(({ text, stack }) => (
+                  <li><Fragment set:html={text} />{stack && <span class="stack">{stack.join(', ')}</span>}</li>
+                ))}
+              </ul>
             </div>
           </li>
         ))}
@@ -147,6 +177,8 @@ const skills = [
   ul li::marker { color: var(--accent); }
   ul li :global(a) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--dot); text-underline-offset: 3px; }
   ul li :global(a:hover) { color: var(--accent); }
+  ul li :global(strong) { color: var(--ink); font-weight: 620; }
+  .stack { display: block; margin-top: 1px; color: var(--muted); font: 12px/1.5 var(--mono); }
   dl.rows > div { align-items: baseline; }
   dl .when { padding-top: 0; }
   dd { font: 490 16.5px/1.5 var(--sans); letter-spacing: -.015em; }

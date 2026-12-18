@@ -1,25 +1,26 @@
 ---
 import Page from './Page.astro';
+import { BUDDY_BODY, BUDDY_DOT_MARK, BUDDY_EYES, BUDDY_SMILE } from '@/lib/buddy';
 import { studioLink, github, linkedin, email } from '@/data';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
-interface Props { name: string; home?: boolean; description?: string }
-const { name, home = false } = Astro.props;
+type PageProps = Parameters<typeof Page>[0];
+interface Props extends PageProps { home?: boolean }
+const { home = false, ...page } = Astro.props;
 ---
-<Page title={home ? 'Piotr Szaran' : `${name} | Piotr Szaran`} description={Astro.props.description}>
+<Page {...page}>
   <div class:list={["desk", { archive: !home }]}>
     <header>
       <div class="logo">
         <button type="button" class="buddy" data-theme-toggle aria-label="Dark theme" aria-pressed="false">
           <svg viewBox="0 0 42 38" width="42" height="38" aria-hidden="true">
-            <rect x="2" y="1" width="38" height="30" rx="5" fill="currentColor" />
-            <path d="M16 30h10v5h7v3H9v-3h7z" fill="currentColor" />
+            <g fill="currentColor" set:html={BUDDY_BODY} />
             <g fill="none" stroke="var(--bg)" stroke-width="3">
-              <path class="awake" d="M13 10v6m16-6v6" />
+              <path class="awake" d={BUDDY_EYES} />
               <path class="asleep" d="M10.5 13q2.5 2.5 5 0m10 0q2.5 2.5 5 0" />
-              <path d="M16 21q5 5 10 0" />
+              <path d={BUDDY_SMILE} />
             </g>
-            <circle cx="35" cy="26" r="1.8" fill="#ff5a14" />
+            <Fragment set:html={BUDDY_DOT_MARK} />
           </svg>
         </button>
         {!home && <a href="/">Piotr Szaran</a>}
@@ -73,7 +74,12 @@ const { name, home = false } = Astro.props;
 
   const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
   const root = document.documentElement;
-  const syncTheme = () => themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name=theme-color]');
+  const syncTheme = () => {
+    const dark = root.dataset.theme === 'dark';
+    themeToggle.setAttribute('aria-pressed', String(dark));
+    themeColor?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
+  };
   syncTheme();
   themeToggle.onclick = () => {
     clickSound();

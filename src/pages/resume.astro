@@ -1,11 +1,13 @@
 ---
+import Icons from '@/components/keycaps/Icons.astro'
+import { SITE_URL } from '@/lib/seo'
 import '@fontsource/carlito/400.css'
 import '@fontsource/carlito/400-italic.css'
 import '@fontsource/carlito/700.css'
 import '@fontsource/carlito/700-italic.css'
 import { email, github } from '../data'
 
-const site = 'https://www.piotrszaran.com'
+const site = SITE_URL
 const skills = [
   { title: 'Languages & Application Development', lines: ['TypeScript, JavaScript, Python, PHP, SQL, PowerShell', 'React, Astro, Next.js, Node.js, Express, Hono, Tailwind CSS'] },
   { title: 'DevOps & Infrastructure', lines: ['Git, GitHub, GitHub Actions, Docker, Docker Compose, PM2', 'Linux/Debian, Caddy, Cloudflare, Tailscale, CI/CD, Vercel'] },
@@ -23,6 +25,13 @@ const jobs = [
     ],
   },
   {
+    role: 'Freelance Software Developer', org: 'Self-Employed', dates: 'January 2025 - Present',
+    details: [
+      { name: 'Next Level Therapy', href: `${site}/projects/next-level-therapy`, text: 'Migrated a clinic website from Squarespace to a code-owned Next.js application, then built on-site booking and a waitlist on the Setmore API (Supabase, Twilio, Resend) that texts and emails clients when a slot opens.' },
+      { name: 'Council of Support for Polish Studies for the University of Toronto', href: `${site}/projects/council-polish-studies`, text: 'Delivered a responsive bilingual platform using Next.js, TypeScript, Sanity CMS, and i18n, enabling client-managed English and Polish content after handover.' },
+    ],
+  },
+  {
     role: 'Regional Systems Officer', org: jito, ministry: mag, dates: 'May 2025 - May 2026',
     details: [
       'Architected a full-stack hardware asset management platform (React, TypeScript) managing end-to-end purchasing and return workflows, featuring role-based access control, transactional integrity, automated database backups, and CI/CD pipelines.',
@@ -30,16 +39,9 @@ const jobs = [
     ],
   },
   {
-    role: 'Freelance Web Developer', org: 'Self-Employed', dates: 'January 2025 - Present',
-    details: [
-      { name: 'Next Level Therapy', href: `${site}/projects/next-level-therapy`, text: 'Migrated a clinic website from Squarespace to a code-owned Next.js application, reducing recurring platform costs and integrating Resend, Google Places reviews, and Setmore/Square booking workflows.' },
-      { name: 'Council of Support for Polish Studies for the University of Toronto', href: `${site}/projects/council-polish-studies`, text: 'Delivered a responsive bilingual platform using Next.js, TypeScript, Sanity CMS, and i18n, enabling client-managed English and Polish content after handover.' },
-    ],
-  },
-  {
     role: 'Asset and Fleet Coordinator', org: 'Animal Welfare Services', ministry: 'Ministry of the Solicitor General', dates: 'January 2023 - May 2025',
     details: [
-      'Supported the rollout of an enterprise asset-management platform and developed Python automation for data migration and inventory workflows.',
+      'Led the rollout of an enterprise asset-management platform, from user acceptance testing to staff training, and migrated 3,000+ assets from Excel with Python automation.',
     ],
   },
 ]
@@ -78,6 +80,7 @@ const projects = [
     <meta name="robots" content="noindex" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Piotr Szaran | Software Developer</title>
+    <Icons />
   </head>
   <body>
     <header>

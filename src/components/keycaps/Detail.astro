@@ -3,15 +3,16 @@ import Desk from '@/components/keycaps/Desk.astro';
 import BackKey from './BackKey.astro';
 import './board.css';
 
-interface Props {
+type DeskProps = Omit<Parameters<typeof Desk>[0], 'heading' | 'description'>;
+interface Props extends DeskProps {
   archive: 'blog' | 'projects';
   title: string;
   description: string;
 }
-const { archive, title, description } = Astro.props;
+const { archive, title, description, ...meta } = Astro.props;
 const back = `/${archive}`;
 ---
-<Desk name={title} description={description}>
+<Desk heading={title} description={description} {...meta}>
   <main>
     <article>
       <header>

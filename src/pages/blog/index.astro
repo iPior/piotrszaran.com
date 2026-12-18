@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Archive from '@/components/keycaps/Archive.astro';
-import { calculateReadingTime, publishedPosts } from '@/lib/blog';
+import { publishedPosts, readingMinutes } from '@/lib/blog';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import FileCode from '@lucide/astro/icons/file-code';
 
@@ -21,7 +21,7 @@ const dateLabel = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numer
 <Archive title="Blog" item="post" searchBy="title or tag" groups={groups}>
   {posts.map(({ id: slug, data, body }) => {
     const { title, date, tags = [], coverImage, description, projectSlug } = data;
-    const minutes = data.readingTime ?? calculateReadingTime(body ?? '');
+    const minutes = readingMinutes({ data, body });
     return (
       <a class="entry" href={`/blog/${slug}`} data-slug={slug} data-tags={tags.join(' ').toLowerCase()}
         data-keywords={[title, slug, projectSlug, description, ...tags].join(' ').toLowerCase()}>

@@ -12,7 +12,7 @@ interface Props {
 const { archive, title, intro, items } = Astro.props;
 const month = new Intl.DateTimeFormat('en-CA', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
-<Desk name={title}>
+<Desk>
   <main>
     <header>
       <h1>{title}</h1>

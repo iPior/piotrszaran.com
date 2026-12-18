@@ -1,15 +1,17 @@
 ---
+import { canonicalUrl, person } from '@/lib/seo';
 import { Image } from 'astro:assets';
-import photo from '@/pior.jpeg';
+import photo from '@/assets/images/pior.jpeg';
 import Desk from '@/components/keycaps/Desk.astro';
 import Navigation from '@/components/keycaps/Navigation.astro';
 import { defaultFrontend, defaultBackend, defaultData, defaultPlatformInfrastructure, studioLink } from '@/data';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
+// Sorted by end date, newest first, so current roles lead.
 const background = [
   { title: 'Judicial IT Support Officer (Software\u00a0Developer)', detail: 'Judicial Information Technology Office', dates: 'May 2026 - present', href: '/projects?group=work' },
+  { title: 'Freelance Software Developer', detail: 'Pior Studio', dates: 'Jan 2025 - present', ...studioLink },
   { title: 'Regional Systems Officer', detail: 'Judicial Information Technology Office', dates: 'May 2025 - May 2026' },
-  { title: 'Freelance Web Developer', detail: 'Pior Studio', dates: 'Jan 2025 - present', ...studioLink },
   { title: 'Asset and Fleet Coordinator', detail: 'Animal Welfare Services', dates: 'Jan 2023 - May 2025' },
   { title: 'Honours Bachelor of Science', detail: 'University of Toronto', dates: '2023' },
 ];
@@ -19,8 +21,10 @@ const stack = [
   { label: 'Data', tools: defaultData },
   { label: 'Infrastructure', tools: defaultPlatformInfrastructure },
 ];
+const url = canonicalUrl('/about');
+const profile = { '@type': 'ProfilePage', '@id': `${url}#page`, url, mainEntity: { '@id': person['@id'] } };
 ---
-<Desk name="About">
+<Desk schema={[profile]}>
   <main>
     <div class="intro">
       <h1>Hi, I’m Piotr</h1>
