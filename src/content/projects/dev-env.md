@@ -5,8 +5,9 @@ category: "personal"
 description: "A persistent, self-hosted development environment with secure browser-based IDE and terminal access, on-demand VM management, and reproducible infrastructure."
 stack: ["Debian", "KVM/QEMU", "libvirt", "Tailscale", "Cloudflare", "code-server", "ttyd", "Bash", "Terraform", "Ansible"]
 githubUrl: "https://github.com/iPior/devbox-infrastructure"
-featured: false
 hidden: false
+featured: true
+featuredOrder: 6
 ---
 
 ## Overview

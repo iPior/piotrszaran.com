@@ -1,4 +1,4 @@
-export const studio = 'https://studio.pior.ca/'
+export const studioLink = { href: 'https://studio.pior.ca/', target: '_blank', rel: 'noopener' }
 export const email = 'szaranpiotr@gmail.com'
 export const github = 'https://github.com/ipior'
 export const linkedin = 'https://www.linkedin.com/in/piotrszaran'

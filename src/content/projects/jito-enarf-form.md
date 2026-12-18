@@ -1,11 +1,17 @@
 ---
-title: "Network Access Request Management System"
-date: 2026-10-25
+title: "eNARF: Network Access Requests"
+date: 2026-10-30
 category: "work"
-description: "Custom WordPress plugin for network access requests, employee profiles, and access lifecycle tracking, with server-verified review, retry-safe submissions, and administrative reporting."
-stack: ["HTML", "CSS", "JavaScript", "PHP", "MariaDB", "WordPress"]
-featured: true
+description: "A WordPress plugin for the Judiciary of Ontario that turns a manager's network access request into a structured, verified service desk ticket."
+stack: ["PHP", "WordPress", "MariaDB", "JavaScript", "HTML", "CSS", "Microsoft 365 MSAL", "TCPDF", "Playwright"]
+glance:
+  role: "Solo: requirements, design, code, database, deployment and support"
+  users: "Court managers, IT support officers and the service desk"
+  timeline: "Started February 2026, live since October 30, 2026"
+  outcome: "In use by a first group of managers, with a Judiciary-wide rollout underway"
 hidden: false
+featured: true
+featuredOrder: 2
 ---
 
 ## Overview

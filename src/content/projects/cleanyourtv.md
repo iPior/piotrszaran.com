@@ -7,6 +7,7 @@ stack: ["Java", "Android TV", "ADB", "Claude Code"]
 githubUrl: "https://github.com/iPior/cleanyourtv"
 blogSlug: "cleanyourtv"
 featured: false
+archived: true
 hidden: false
 ---
 

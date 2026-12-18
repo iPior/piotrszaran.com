@@ -1,4 +1,5 @@
 ---
+import archiveScript from './archiveIndex.js?raw';
 import Desk from '@/components/keycaps/Desk.astro';
 import BackKey from './BackKey.astro';
 import '@/components/keycaps/board.css';
@@ -14,6 +15,10 @@ interface Props {
 }
 const { title, item, searchBy, groups } = Astro.props;
 const listId = item + 's';
+const first = groups[0];
+const pageSize = 5;
+const firstCount = first.items.length;
+const initialPages = first.id === 'featured' ? 1 : Math.ceil(firstCount / pageSize);
 ---
 <Desk name={title}>
   <main>
@@ -30,7 +35,7 @@ const listId = item + 's';
       </nav>
     </div>
 
-    <div class="filters" role="group" aria-label={`Filter ${listId}`} hidden>
+    <div class="filters" role="group" aria-label={`Filter ${listId}`}>
       {groups.map(({ id, label, items }, i) => (
         <button type="button" data-group={id} data-key={i + 1} data-items={items.map(p => p.id).join(' ')}
           aria-controls={listId} aria-pressed={i === 0 ? 'true' : 'false'}>
@@ -39,41 +44,44 @@ const listId = item + 's';
       ))}
     </div>
 
-    <div class="tools" hidden>
+    <div class="tools">
       <label>
         <Search size={18}/>
         <input aria-label={`Search ${listId} by ${searchBy}`} placeholder={`Search by ${searchBy}`} type="search" autocomplete="off" spellcheck="false" />
       </label>
-      <span role="status" aria-live="polite"></span>
+      <span role="status" aria-live="polite">{firstCount} {firstCount === 1 ? item : listId}</span>
     </div>
 
-    <div id={listId} data-archive={item}>
+    <!-- During a streamed response only lay out the initial page. The slot
+         starts with the default group in display order. -->
+    <style is:inline set:html={`@media (scripting: enabled) {
+      [data-initial] > a:nth-child(n+${(first.id === 'featured' ? firstCount : pageSize) + 1}) { display: none !important; }
+    }`}></style>
+    <div data-initial id={listId} data-archive={item} data-page-size={pageSize}>
       <slot />
     </div>
     <div class="empty" hidden>
       <p>No matching {listId}.</p>
       <button type="button">Reset filters</button>
     </div>
-    <div class="options" hidden>
-      <button type="button" data-shortcuts aria-pressed="true">Keyboard shortcuts <span>on</span></button>
-      <nav aria-label={`${title} pages`} hidden>
-        <button type="button" aria-label="Previous page"><ChevronLeft size={18}/></button>
-        <span></span>
-        <button type="button" aria-label="Next page"><ChevronRight size={18}/></button>
-      </nav>
-    </div>
+    <nav class="pager" aria-label={`${title} pages`} hidden={initialPages <= 1}>
+      <button type="button" aria-label="Previous page" disabled><ChevronLeft size={18}/></button>
+      <span>1 / {initialPages}</span>
+      <button type="button" aria-label="Next page"><ChevronRight size={18}/></button>
+    </nav>
+    <!-- Apply URL filters in the parser, before deferred modules and first paint. -->
+    <script is:inline set:html={archiveScript}></script>
+    <slot name="after" />
   </main>
 </Desk>
 
-<script>
-  import { archiveIndex } from '@/components/keycaps/archiveIndex';
-  archiveIndex();
-</script>
-
 <style>
+  @media (scripting: none) {
+    main .filters, main .tools, main .pager { display: none; }
+  }
   main { width: min(100%, 990px); min-width: 0; margin: 0 auto; padding: clamp(30px,5vh,68px) 0 32px; }
-  .heading, .tools, .options, nav, label, button { display: flex; align-items: center; }
-  .heading, .tools, .options { justify-content: space-between; }
+  .heading, .tools, nav, label, button { display: flex; align-items: center; }
+  .heading, .tools { justify-content: space-between; }
   .heading { gap: 20px; margin-bottom: clamp(22px,4vh,42px); }
   h1 { font: 670 clamp(64px,7.6vw,96px)/1 var(--sans); letter-spacing: -.069em; }
   h1::after { content: ''; display: inline-block; background: var(--dot); width: .068em; height: .8em; margin-left: .095em; vertical-align: -.055em; }
@@ -93,12 +101,12 @@ const listId = item + 's';
   label { gap: 12px; flex: 1; min-width: 0; }
   input { width: 100%; max-width: 450px; color: var(--ink); font-size: 14px; }
   input::placeholder { color: var(--faint); opacity: 1; }
-  .tools span, .options { font-size: 12px; }
-  .options { margin-top: 16px; min-height: 38px; color: var(--muted); }
-  .options button, .empty button { gap: 8px; min-height: 36px; }
-  .options button span, .empty button { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-  .options button:hover span, button:not(:disabled):hover, label:focus-within { color: var(--accent); }
-  .options nav { gap: 14px; }
+  .tools span, .pager { font-size: 12px; }
+  .pager { justify-content: flex-end; margin-top: 16px; color: var(--muted); }
+  .empty button { gap: 8px; min-height: 36px; }
+  .empty button { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  button:not(:disabled):hover, label:focus-within { color: var(--accent); }
+  .pager { gap: 14px; }
   nav button { width: 36px; justify-content: center; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 2px var(--line-soft); }
   nav button:disabled { opacity: .45; cursor: default; }
   .empty { padding: 56px 0; text-align: center; }
@@ -119,8 +127,8 @@ const listId = item + 's';
     .tools span { font-size: 11px; }
     input { font-size: 16px; min-width: 0; }
     input::placeholder { font-size: 12px; }
-    .options { font-size: 11px; }
-    .options nav { gap: 8px; }
+    .pager { font-size: 11px; }
+    .pager { gap: 8px; }
   }
   @media(max-width: 540px) {
     .filters { gap: 4px 14px; margin-bottom: 12px; }

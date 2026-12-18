@@ -1,0 +1,9 @@
+---
+import ArchiveList from '@/components/keycaps/ArchiveList.astro';
+import { publishedPosts } from '@/lib/blog';
+
+const posts = (await publishedPosts()).filter(post => post.data.archived);
+const items = posts.map(({ id, data }) => ({ href: `/blog/${id}`, date: data.date, title: data.title }));
+---
+<ArchiveList archive="blog" title="Blog archive"
+  intro="Posts about earlier builds, weekend experiments and the first versions of this site." items={items} />

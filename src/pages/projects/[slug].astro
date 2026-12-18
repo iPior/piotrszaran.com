@@ -2,16 +2,18 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import Detail from '@/components/keycaps/Detail.astro';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import { studioLink } from '@/data';
 import { isPaused, milestoneStates, PROJECT_CATEGORY_LABELS } from '@/lib/projects';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects', ({ data }) => !data.hidden && data.category !== 'freelance');
+  const projects = await getCollection('projects', ({ data }) => !data.hidden);
   return projects.map(project => ({ params: { slug: project.id }, props: { project } }));
 }
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, description, category, date, status, stack, liveUrl, githubUrl, blogSlug } = project.data;
+const { title, description, category, date, status, stack, glance, liveUrl, githubUrl, blogSlug } = project.data;
+const facts = glance ? ([['Role', glance.role], ['Users', glance.users], ['Timeline', glance.timeline], ['Outcome', glance.outcome]] as const).filter(([, value]) => value) : [];
 const progress = status === 'in-progress' ? project.data.progress : undefined;
 const paused = progress && isPaused(progress.updated);
 const states = progress ? milestoneStates(progress.milestones) : [];
@@ -20,6 +22,7 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
 ---
 <Detail archive="projects" title={title} description={description}>
   <Fragment slot="context">
+    {project.data.archived && <a href="/projects/archive">Archive</a>}
     <span>{PROJECT_CATEGORY_LABELS[category]}</span>
     <time datetime={date.toISOString()}>{progress && 'Started '}{readableDate.format(date)}</time>
     {progress && <span class="state">{paused ? 'Paused' : 'In progress'}</span>}
@@ -27,13 +30,23 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
   <nav slot="links" aria-label="Project links">
     {liveUrl && <a href={liveUrl}>Live site <ArrowUpRight size={15}/></a>}
     {githubUrl && <a href={githubUrl}>GitHub <ArrowUpRight size={15}/></a>}
+    {category === 'freelance' && <a {...studioLink}>Pior Studio <ArrowUpRight size={15}/></a>}
     {blog && !blog.data.hidden && !blog.data.draft && <a href={`/blog/${blog.id}`}>Read blog post <ArrowUpRight size={15}/></a>}
   </nav>
   <Fragment slot="sidebar">
-    {stack && stack.length > 0 && (
+    {(facts.length > 0 || (stack && stack.length > 0)) && (
       <aside>
-        <h2>Tech stack</h2>
-        <ul>{stack.map(tech => <li>{tech}</li>)}</ul>
+        {facts.length > 0 && (
+          <dl>
+            {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
+        )}
+        {stack && stack.length > 0 && (
+          <>
+            <h2>Tech stack</h2>
+            <ul>{stack.map(tech => <li>{tech}</li>)}</ul>
+          </>
+        )}
       </aside>
     )}
   </Fragment>
@@ -64,7 +77,9 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
   nav:has(a) { margin-top: 24px; }
   nav a { gap: 4px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
   aside { grid-column: 2; grid-row: 1; }
-  aside h2, section time { font: 13px var(--mono); color: var(--muted); }
+  aside h2, section time, dt { font: 13px var(--mono); color: var(--muted); }
+  dl { display: grid; gap: 16px; margin-bottom: 28px; }
+  dd { margin-top: 4px; font-size: 14px; line-height: 1.5; }
   aside ul { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
   aside li { font-size: 12px; border: 1px solid var(--line-soft); padding: 4px 8px; background: var(--chip); border-radius: 5px; }
   ol li { display: flex; gap: 14px; align-items: center; }

@@ -6,10 +6,9 @@ description: "A private, self-hosted household platform with shared authenticati
 stack: ["TypeScript", "React", "Hono", "PostgreSQL", "Drizzle", "Better Auth", "Docker", "Caddy", "Tailscale"]
 githubUrl: "https://github.com/pior-labs"
 blogSlug: "pior-labs"
+hidden: false
 featured: true
 featuredOrder: 1
-featuredSize: large
-hidden: false
 ---
 
 ## Overview

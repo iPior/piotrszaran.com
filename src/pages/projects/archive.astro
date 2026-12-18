@@ -1,0 +1,9 @@
+---
+import ArchiveList from '@/components/keycaps/ArchiveList.astro';
+import { portfolio } from '@/lib/projects';
+
+const { archived } = await portfolio();
+const items = archived.map(p => ({ href: `/projects/${p.id}`, date: p.date, title: p.title }));
+---
+<ArchiveList archive="projects" title="Project archive"
+  intro="Earlier builds, weekend experiments and the first versions of this site." items={items} />

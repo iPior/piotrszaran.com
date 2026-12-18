@@ -7,8 +7,21 @@ import Package from '@lucide/astro/icons/package';
 import Server from '@lucide/astro/icons/server';
 import Bot from '@lucide/astro/icons/bot';
 import Network from '@lucide/astro/icons/network';
+import Terminal from '@lucide/astro/icons/terminal';
+import Workflow from '@lucide/astro/icons/workflow';
+import Chart from '@lucide/astro/icons/chart-pie';
+import Mail from '@lucide/astro/icons/mail';
+import Globe from '@lucide/astro/icons/globe';
 interface Props { slug: string; size?: number }
 const icons: Record<string, typeof Boxes> = {
+  'dev-env': Terminal,
+  'agentic-software-factory': Workflow,
+  'finance-tracker': Chart,
+  'judicial-help-desk-email': Mail,
+  homelab: Server,
+  'council-polish-studies': Globe,
+  'next-level-therapy': Globe,
+  'njtec-systems': Globe,
   'pior-labs': Boxes,
   'jito-enarf-form': KeyRound,
   'piorlabs-cookbook': ChefHat,

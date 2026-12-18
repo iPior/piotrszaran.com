@@ -40,7 +40,7 @@ const skills = ['TypeScript', 'React', 'Node.js', 'Go', 'PostgreSQL', 'Docker', 
     </section>
 
     <nav aria-label="Contact and profiles">
-      <a class="primary" href={resume} data-key="R" target="_blank"><kbd aria-hidden="true">R</kbd> View resume <ArrowUpRight size={15}/></a>
+      <a class="primary" href={resume} data-key="R" aria-keyshortcuts="R" target="_blank"><kbd aria-hidden="true">R</kbd> View resume <ArrowUpRight size={15}/></a>
       <a href={linkedin} target="_blank">LinkedIn <ArrowUpRight size={14}/></a>
       <a href={github} target="_blank">GitHub <ArrowUpRight size={14}/></a>
     </nav>
@@ -70,7 +70,6 @@ const skills = ['TypeScript', 'React', 'Node.js', 'Go', 'PostgreSQL', 'Docker', 
   nav a:hover { color: var(--accent); }
   nav .primary { padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-weight: 620; }
   .primary kbd { padding: 3px 6px; margin-right: 4px; border: 1px solid var(--line); border-radius: 5px; font: 600 12px var(--mono); }
-  .primary:not([aria-keyshortcuts]) kbd { display: none; }
   .primary.pressed { color: var(--accent); }
   @media(max-width: 600px) {
     main { padding-top: 28px; }

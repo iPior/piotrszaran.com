@@ -64,25 +64,17 @@ export function inProgressProjects<T extends ProgressFields>(projects: T[]): T[]
 }
 type Project = CollectionEntry<'projects'>;
 
-// Short captions for narrow panes. The Markdown description is the default for new work.
-const captions: Record<string, [string, string]> = {
-  'pior-labs': ['Pior Labs', 'One login and a shared home server for the apps my wife and I use every day.'],
-  'jito-enarf-form': ['Network Access Requests', 'A WordPress plugin for requesting, reviewing and tracking employee network access.'],
-  'piorlabs-cookbook': ['Family Cookbook', 'A recipe manager that scales servings and turns meal plans into grocery lists.'],
-  'optiplex-home-server': ['OptiPlex Home Server', 'A decade-old Dell desktop repurposed as a headless Debian server.'],
-  'wedding-website': ['Wedding Website', 'A wedding site with RSVPs and guest management for around 200 guests.'],
-};
-
 function summarize({ id, data }: Project) {
-  const [name, summary] = captions[id] ?? [data.title, data.description];
-  return { ...data, name, summary, id, stack: data.stack ?? [] };
+  return { ...data, id, stack: data.stack ?? [] };
 }
 
 export async function portfolio() {
-  const visible = await getCollection('projects', ({ data }) => !data.hidden && data.category !== 'freelance');
+  const visible = await getCollection('projects', ({ data }) => !data.hidden);
   visible.sort((a, b) => +b.data.date - +a.data.date);
-  const projects = visible.map(summarize);
-  const featured = orderFeatured(visible.filter(p => p.data.featured)).map(summarize);
-  const building = inProgressProjects(visible).map(summarize);
-  return { projects, featured, building };
+  const current = visible.filter(p => !p.data.archived);
+  const archived = visible.filter(p => p.data.archived).map(summarize);
+  const projects = current.map(summarize);
+  const featured = orderFeatured(current.filter(p => p.data.featured)).map(summarize);
+  const building = inProgressProjects(current).map(summarize);
+  return { projects, featured, building, archived };
 }

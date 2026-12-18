@@ -3,12 +3,12 @@ import { Image } from 'astro:assets';
 import photo from '@/pior.jpeg';
 import Desk from '@/components/keycaps/Desk.astro';
 import Navigation from '@/components/keycaps/Navigation.astro';
-import { defaultFrontend, defaultBackend, defaultPlatformInfrastructure, studio } from '@/data';
+import { defaultFrontend, defaultBackend, defaultPlatformInfrastructure, studioLink } from '@/data';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
 const background = [
   { title: 'Judicial IT Officer', detail: 'Judicial Information Technology Office', dates: '2025 - present', href: '/projects?group=work' },
-  { title: 'Freelance Web Developer', detail: 'Pior Studio', dates: '2025 - present', href: studio },
+  { title: 'Freelance Web Developer', detail: 'Pior Studio', dates: '2025 - present', ...studioLink },
   { title: 'Asset and Fleet Coordinator', detail: 'Animal Welfare Services', dates: '2023 - 2025' },
   { title: 'Honours BSc in Statistics', detail: 'University of Toronto', dates: '2023' },
 ];
@@ -35,10 +35,10 @@ const stack = [
       <section>
         <h2>Work &amp; education</h2>
         <ul>
-          {background.map(({ title, detail, dates, href }) => (
+          {background.map(({ title, detail, dates, href, ...attrs }) => (
             <li>
               <div>
-                {href ? <a href={href}>{title}&nbsp;<ArrowUpRight size={14}/></a> : <strong>{title}</strong>}
+                {href ? <a href={href} {...attrs}>{title}&nbsp;<ArrowUpRight size={14}/></a> : <strong>{title}</strong>}
                 <p>{detail}</p>
               </div>
               <span>{dates}</span>

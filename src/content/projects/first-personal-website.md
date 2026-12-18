@@ -7,6 +7,7 @@ stack: ["Next.js", "TypeScript", "Payload", "Tailwind CSS", "Shadcn/ui", "Vercel
 githubUrl: "https://github.com/iPior/portfolio-website/"
 blogSlug: "personal-website"
 featured: false
+archived: true
 hidden: false
 ---
 

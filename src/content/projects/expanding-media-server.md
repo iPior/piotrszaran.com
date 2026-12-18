@@ -7,6 +7,7 @@ stack: ["Debian", "Docker", "Nginx", "Tailscale", "Cloudflare"]
 githubUrl: "https://github.com/iPior/media-stack"
 blogSlug: "expanding-media-server"
 featured: false
+archived: true
 hidden: false
 ---
 

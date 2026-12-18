@@ -5,7 +5,8 @@ category: "personal"
 description: "Converting a decade-old Dell OptiPlex into a headless home server for self-hosting on hardware I already owned."
 stack: ["Debian", "Caddy", "Cloudflare", "Tailscale", "Docker"]
 blogSlug: "optiplex-home-server"
-featured: true
+featured: false
+archived: true
 hidden: false
 ---
 

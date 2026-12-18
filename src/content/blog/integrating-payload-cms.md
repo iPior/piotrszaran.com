@@ -7,6 +7,7 @@ tags: ["nextjs", "payloadcms", "sanity", "vercel", "cms"]
 coverImage: "../../assets/images/blog/payload.png"
 draft: false
 hidden: false
+archived: true
 ---
 
 ### From Idea to Blog

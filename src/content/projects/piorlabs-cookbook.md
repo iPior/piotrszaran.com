@@ -6,7 +6,7 @@ description: "A self-hosted household recipe manager with serving scaling, meal 
 stack: ["TypeScript", "React", "Vite", "Hono", "PostgreSQL", "Drizzle", "Better Auth", "OpenAI", "MCP", "Playwright", "Docker", "GitHub Actions", "Caddy"]
 githubUrl: "https://github.com/pior-labs/app-cookbook"
 blogSlug: "piorlabs-cookbook"
-featured: true
+featured: false
 hidden: false
 ---
 
@@ -14,7 +14,7 @@ hidden: false
 
 Pior Labs Cookbook is a private, self-hosted recipe manager for my household. It's a mobile-first place to save recipes, scale them while cooking, plan meals with optional AI help, and shop from a generated grocery list. It also has AI recipe import and an MCP server so assistants can use the same data.
 
-The project was also a test of how well my Pior Labs platform works. Cookbook didn't start from scratch: it reused the shared design system, central auth, platform deploy, and automatic database provisioning. Coding agents did most of the low-level implementation, so I could focus on tying the pieces together.
+The project was also a test of how well my [Pior Labs](/projects/pior-labs) platform works. Cookbook didn't start from scratch: it reused the shared design system, central auth, platform deploy, and automatic database provisioning. Coding agents did most of the low-level implementation, so I could focus on tying the pieces together.
 
 ## What I Built
 

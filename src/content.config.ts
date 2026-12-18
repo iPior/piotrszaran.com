@@ -13,10 +13,18 @@ const projects = defineCollection({
 
     // === OPTIONAL ===
     stack: z.array(z.string()).optional(),
+    // Facts shown the same way on every project page, whatever shape the write-up takes.
+    glance: z.object({
+      role: z.string(),
+      users: z.string().optional(),
+      timeline: z.string().optional(),
+      outcome: z.string().optional(),
+    }).optional(),
     thumbnail: z.string().optional(),
     liveUrl: z.url().optional(),
     githubUrl: z.url().optional(),
     blogSlug: z.string().optional(),
+    archived: z.boolean().default(false),
     featured: z.boolean().default(false),
     // Position in the Featured work section (1 = first). Unordered entries follow, newest first.
     featuredOrder: z.number().int().positive().optional(),
@@ -47,7 +55,10 @@ const projects = defineCollection({
     { message: 'status: in-progress needs a progress block', path: ['progress'] },
   ).refine(
     (data) => data.status !== 'in-progress' || !data.featured,
-    { message: 'in-progress projects show in Currently building, not Featured work', path: ['featured'] },
+    { message: 'in-progress projects show in Building, not Selected', path: ['featured'] },
+  ).refine(
+    (data) => !data.archived || (!data.featured && data.status !== 'in-progress'),
+    { message: 'Archived projects cannot be featured or in progress', path: ['featured'] },
   ),
 });
 
@@ -65,6 +76,8 @@ const blog = defineCollection({
     tags: z.array(z.string()).optional(),
     coverImage: image().optional(),
     draft: z.boolean().default(false),
+    // Keeps the page but moves it from the blog index to /blog/archive.
+    archived: z.boolean().default(false),
     hidden: z.boolean().default(false),
   }),
 });

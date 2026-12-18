@@ -1,7 +1,5 @@
 ---
-import '@fontsource/ibm-plex-mono/latin-400.css'
-import '@fontsource/ibm-plex-mono/latin-600.css'
-import '@fontsource-variable/dm-sans'
+import './fonts.css'
 
 interface Props { title: string; description?: string }
 const {
@@ -60,7 +58,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
   html { background: var(--bg); }
   *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
   body {
-    --mono: 'IBM Plex Mono', monospace;
+    --mono: 'IBM Plex Mono', 'Courier New', monospace;
     --sans: 'DM Sans Variable', sans-serif;
     font: 14px/1.5 var(--mono);
     -webkit-font-smoothing: antialiased;

@@ -5,8 +5,9 @@ category: "personal"
 description: "I built my wedding website as both a personal project and a serious test of agentic coding. Designed for around 200 guests, it included custom RSVP flows, an admin dashboard, guest management tools, and a strong focus on mobile performance and reliability."
 stack: ["Next.js", "TypeScript", "Supabase", "Prisma", "Resend", "i18n"]
 blogSlug: "wedding-website"
-featured: true
 hidden: false
+featured: true
+featuredOrder: 7
 ---
 
 ## Overview

@@ -6,6 +6,7 @@ projectSlug: "personal-website-number-2"
 tags: ["astro", "mdx", "portfolio", "cms"]
 draft: false
 hidden: false
+archived: true
 ---
 
 ## The Problem With My Old Setup

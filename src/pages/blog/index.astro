@@ -5,7 +5,9 @@ import { calculateReadingTime, publishedPosts } from '@/lib/blog';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import FileCode from '@lucide/astro/icons/file-code';
 
-const posts = await publishedPosts();
+const published = await publishedPosts();
+const posts = published.filter(post => !post.data.archived);
+const archivedCount = published.length - posts.length;
 const tagged = (...tags: string[]) => posts.filter(post => post.data.tags?.some(tag => tags.includes(tag)));
 const groups = [
   { id: 'all', label: 'All', items: posts },
@@ -38,9 +40,14 @@ const dateLabel = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numer
       </a>
     );
   })}
+  <Fragment slot="after">
+    {archivedCount > 0 && <a class="history" href="/blog/archive">Blog archive ({archivedCount}) <ArrowRight size={15}/></a>}
+  </Fragment>
 </Archive>
 
 <style>
+  .history { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+  .history:hover { color: var(--accent); }
   .entry:not([hidden]) {
     display: grid; align-items: center; column-gap: 2.5%; row-gap: 5px;
     grid-template-columns: 94px minmax(0, 1fr) auto auto;
