@@ -3,17 +3,14 @@ import { email, github, linkedin } from '@/data';
 /** Production origin, from `site` in astro.config.mjs. Canonical URLs, the sitemap and JSON-LD use it. */
 export const SITE_URL = import.meta.env.SITE.replace(/\/$/, '');
 
-/**
- * Search engines may index the site. Keep it false while this site is a preview
- * at v3.piotrszaran.com; set it to true when it replaces www.piotrszaran.com.
- */
-export const INDEXABLE = false;
+/** Search engines may index the site. Set it to false to hide a preview deployment. */
+export const INDEXABLE = true;
 
 export const SITE_NAME = 'Piotr Szaran';
 
 /**
  * Social cards must be fetched from a domain that serves them. On Vercel this is the
- * project's production domain (v3.piotrszaran.com today), so previews work before the
+ * project's production domain (www.piotrszaran.com), so previews work before the
  * switch. Elsewhere it falls back to the canonical origin.
  */
 export const ASSET_ORIGIN = process.env.VERCEL_PROJECT_PRODUCTION_URL
