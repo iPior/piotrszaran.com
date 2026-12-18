@@ -4,7 +4,7 @@ date: 2025-05-05
 category: "personal"
 description: "I built my personal website to be more than a static portfolio - a place to showcase projects, freelance work, and my growth as a developer."
 stack: ["Next.js", "TypeScript", "Payload", "Tailwind CSS", "Shadcn/ui", "Vercel"]
-githubUrl: "https://github.com/iPior/portfolio-website/"
+githubUrl: "https://github.com/iPior/v1.piotrszaran.com"
 blogSlug: "personal-website"
 featured: false
 archived: true

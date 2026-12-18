@@ -4,8 +4,8 @@ date: 2026-04-15
 category: "personal"
 description: "A rebuilt personal portfolio using Astro, MDX, and Tailwind."
 stack: ["Astro", "MDX", "Tailwind CSS", "Preact", "Vercel"]
-liveUrl: "https://piotrszaran.com"
-githubUrl: "https://github.com/iPior/piotrszaran.com"
+liveUrl: "https://v2.piotrszaran.com"
+githubUrl: "https://github.com/iPior/v2.piotrszaran.com"
 blogSlug: "why-i-rebuilt-my-portfolio"
 featured: false
 archived: true
