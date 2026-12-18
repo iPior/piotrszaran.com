@@ -13,6 +13,13 @@ const projects = defineCollection({
 
     // === OPTIONAL ===
     stack: z.array(z.string()).optional(),
+    // Facts shown the same way on every project page, whatever shape the write-up takes.
+    glance: z.object({
+      role: z.string(),
+      users: z.string().optional(),
+      timeline: z.string().optional(),
+      outcome: z.string().optional(),
+    }).optional(),
     thumbnail: z.string().optional(),
     liveUrl: z.url().optional(),
     githubUrl: z.url().optional(),

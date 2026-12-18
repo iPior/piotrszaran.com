@@ -11,7 +11,8 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, description, category, date, status, stack, liveUrl, githubUrl, blogSlug } = project.data;
+const { title, description, category, date, status, stack, glance, liveUrl, githubUrl, blogSlug } = project.data;
+const facts = glance ? ([['Role', glance.role], ['Users', glance.users], ['Timeline', glance.timeline], ['Outcome', glance.outcome]] as const).filter(([, value]) => value) : [];
 const progress = status === 'in-progress' ? project.data.progress : undefined;
 const paused = progress && isPaused(progress.updated);
 const states = progress ? milestoneStates(progress.milestones) : [];
@@ -31,10 +32,19 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
     {blog && !blog.data.hidden && !blog.data.draft && <a href={`/blog/${blog.id}`}>Read blog post <ArrowUpRight size={15}/></a>}
   </nav>
   <Fragment slot="sidebar">
-    {stack && stack.length > 0 && (
+    {(facts.length > 0 || (stack && stack.length > 0)) && (
       <aside>
-        <h2>Tech stack</h2>
-        <ul>{stack.map(tech => <li>{tech}</li>)}</ul>
+        {facts.length > 0 && (
+          <dl>
+            {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
+        )}
+        {stack && stack.length > 0 && (
+          <>
+            <h2>Tech stack</h2>
+            <ul>{stack.map(tech => <li>{tech}</li>)}</ul>
+          </>
+        )}
       </aside>
     )}
   </Fragment>
@@ -65,7 +75,9 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
   nav:has(a) { margin-top: 24px; }
   nav a { gap: 4px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
   aside { grid-column: 2; grid-row: 1; }
-  aside h2, section time { font: 13px var(--mono); color: var(--muted); }
+  aside h2, section time, dt { font: 13px var(--mono); color: var(--muted); }
+  dl { display: grid; gap: 16px; margin-bottom: 28px; }
+  dd { margin-top: 4px; font-size: 14px; line-height: 1.5; }
   aside ul { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
   aside li { font-size: 12px; border: 1px solid var(--line-soft); padding: 4px 8px; background: var(--chip); border-radius: 5px; }
   ol li { display: flex; gap: 14px; align-items: center; }
