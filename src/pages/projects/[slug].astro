@@ -2,10 +2,11 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import Detail from '@/components/keycaps/Detail.astro';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import { studioLink } from '@/data';
 import { isPaused, milestoneStates, PROJECT_CATEGORY_LABELS } from '@/lib/projects';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects', ({ data }) => !data.hidden && data.category !== 'freelance');
+  const projects = await getCollection('projects', ({ data }) => !data.hidden);
   return projects.map(project => ({ params: { slug: project.id }, props: { project } }));
 }
 
@@ -29,6 +30,7 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
   <nav slot="links" aria-label="Project links">
     {liveUrl && <a href={liveUrl}>Live site <ArrowUpRight size={15}/></a>}
     {githubUrl && <a href={githubUrl}>GitHub <ArrowUpRight size={15}/></a>}
+    {category === 'freelance' && <a {...studioLink}>Pior Studio <ArrowUpRight size={15}/></a>}
     {blog && !blog.data.hidden && !blog.data.draft && <a href={`/blog/${blog.id}`}>Read blog post <ArrowUpRight size={15}/></a>}
   </nav>
   <Fragment slot="sidebar">

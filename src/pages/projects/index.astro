@@ -9,6 +9,7 @@ const groups = [
   { id: 'featured', label: 'Selected', items: featured },
   { id: 'building', label: 'Building', items: building },
   { id: 'work', label: 'Work', items: projects.filter(p => p.category === 'work') },
+  { id: 'freelance', label: 'Freelance', items: projects.filter(p => p.category === 'freelance') },
   { id: 'all', label: 'All projects', items: projects },
 ].filter(group => group.items.length || group.id === 'all');
 const month = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });

@@ -69,7 +69,7 @@ function summarize({ id, data }: Project) {
 }
 
 export async function portfolio() {
-  const visible = await getCollection('projects', ({ data }) => !data.hidden && data.category !== 'freelance');
+  const visible = await getCollection('projects', ({ data }) => !data.hidden);
   visible.sort((a, b) => +b.data.date - +a.data.date);
   const current = visible.filter(p => !p.data.archived);
   const archived = visible.filter(p => p.data.archived).map(summarize);

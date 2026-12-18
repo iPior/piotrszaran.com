@@ -2,7 +2,6 @@
 import { getEntry, render } from 'astro:content';
 import { Image as Cover } from 'astro:assets';
 import Detail from '@/components/keycaps/Detail.astro';
-import { studioLink } from '@/data';
 import { calculateReadingTime, publishedPosts } from '@/lib/blog';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import ChevronDown from '@lucide/astro/icons/chevron-down';
@@ -17,7 +16,6 @@ const { Content, headings } = await render(post);
 const sections = headings.filter(({ depth }) => depth === 2 || depth === 3);
 const { title, description, date, readingTime, projectSlug, coverImage, tags } = post.data;
 const project = projectSlug ? await getEntry('projects', projectSlug) : null;
-const freelance = project?.data.category === 'freelance';
 const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 <Detail archive="blog" title={title} description={description}>
@@ -28,8 +26,8 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
   </Fragment>
   <Fragment slot="links">
     {project && !project.data.hidden && (
-      <a class="related" {...(freelance ? studioLink : { href: `/projects/${project.id}` })}>
-        {freelance ? 'Visit Pior Studio' : 'View project'} <ArrowUpRight size={15}/>
+      <a class="related" href={`/projects/${project.id}`}>
+        View project <ArrowUpRight size={15}/>
       </a>
     )}
   </Fragment>
