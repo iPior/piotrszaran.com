@@ -1,6 +1,74 @@
 ---
-import { email, github, linkedin, jobs, education } from '../data'
-import '@/components/keycaps/fonts.css'
+import '@fontsource/carlito/400.css'
+import '@fontsource/carlito/400-italic.css'
+import '@fontsource/carlito/700.css'
+import '@fontsource/carlito/700-italic.css'
+import { email, github } from '../data'
+
+const site = 'https://www.piotrszaran.com'
+const skills = [
+  { title: 'Languages & Application Development', lines: ['TypeScript, JavaScript, Python, PHP, SQL, PowerShell', 'React, Astro, Next.js, Node.js, Express, Hono, Tailwind CSS'] },
+  { title: 'DevOps & Infrastructure', lines: ['Git, GitHub, GitHub Actions, Docker, Docker Compose, PM2', 'Linux/Debian, Caddy, Cloudflare, Tailscale, CI/CD, Vercel'] },
+  { title: 'Backend, Data & Integration', lines: ['REST APIs, OAuth 2.0/OIDC, JWT, MCP', 'PostgreSQL, MariaDB, MySQL, SQLite, Prisma, Drizzle ORM'] },
+  { title: 'AI & Agentic Development', lines: ['MCP, LLM integration, agentic workflows, prompt engineering, human-in-the-loop validation'] },
+]
+const jito = 'Judicial Information Technology Office'
+const mag = 'Ministry of the Attorney General'
+const jobs = [
+  {
+    role: 'Judicial IT Support Officer (Software Developer)', org: jito, ministry: mag, dates: 'May 2026 - Present',
+    details: [
+      'Digitized the Network Access Request process through a custom WordPress plugin featuring conditional forms, Microsoft 365 autofill, notifications, searchable records, and audit-ready exports.',
+      'Built a staff help assistant that finds intranet pages with hybrid keyword and semantic search (Hono, SQLite FTS5, Ollama embeddings), measured against a 155-question evaluation suite.',
+    ],
+  },
+  {
+    role: 'Regional Systems Officer', org: jito, ministry: mag, dates: 'May 2025 - May 2026',
+    details: [
+      'Architected a full-stack hardware asset management platform (React, TypeScript) managing end-to-end purchasing and return workflows, featuring role-based access control, transactional integrity, automated database backups, and CI/CD pipelines.',
+      'Engineered and deployed a help-desk intake application (PowerShell, WPF) across 2,600+ endpoint computers, replacing static email reporting with automated system diagnostics, input validation, file attachments, and guided ticket creation.',
+    ],
+  },
+  {
+    role: 'Freelance Web Developer', org: 'Self-Employed', dates: 'January 2025 - Present',
+    details: [
+      { name: 'Next Level Therapy', href: `${site}/projects/next-level-therapy`, text: 'Migrated a clinic website from Squarespace to a code-owned Next.js application, reducing recurring platform costs and integrating Resend, Google Places reviews, and Setmore/Square booking workflows.' },
+      { name: 'Council of Support for Polish Studies for the University of Toronto', href: `${site}/projects/council-polish-studies`, text: 'Delivered a responsive bilingual platform using Next.js, TypeScript, Sanity CMS, and i18n, enabling client-managed English and Polish content after handover.' },
+    ],
+  },
+  {
+    role: 'Asset and Fleet Coordinator', org: 'Animal Welfare Services', ministry: 'Ministry of the Solicitor General', dates: 'January 2023 - May 2025',
+    details: [
+      'Supported the rollout of an enterprise asset-management platform and developed Python automation for data migration and inventory workflows.',
+    ],
+  },
+]
+const projects = [
+  {
+    name: 'Pior Labs - Developer Platform', href: `${site}/projects/pior-labs`,
+    stack: 'Docker, PostgreSQL, OAuth 2.0/OIDC, Caddy, Terraform, GitHub Actions',
+    details: [
+      'Architected and operate a self-hosted Internal Developer Platform (IDP) for independently deployed applications and shared services, centralizing OIDC SSO and OAuth 2.0 authorization, private Tailscale access, Docker networking, shared PostgreSQL infrastructure, and Caddy reverse-proxy routing and TLS.',
+      'Standardized application bootstrapping and reduced configuration drift through a reusable React/Hono/Drizzle template, versioned design system, idempotent PostgreSQL database and role provisioning, Terraform-managed Cloudflare DNS, Docker Compose, and GitHub Actions CI/CD with repository-scoped self-hosted runners.',
+    ],
+  },
+  {
+    name: 'Pior Labs - Cookbook Recipe Tracker', href: `${site}/projects/piorlabs-cookbook`,
+    stack: 'React/TypeScript, Hono/Node.js, PostgreSQL/Drizzle, MCP, LLM Integration',
+    details: [
+      'Built and deployed a self-hosted recipe and meal-planning application on the Pior Labs platform, reusing centralized OIDC SSO, shared PostgreSQL infrastructure, containerized deployment, and reusable application tooling.',
+      'Integrated AI-assisted recipe workflows and MCP-based tools, allowing external AI assistants to create, query, and manage recipes and meal plans through structured application interfaces.',
+    ],
+  },
+  {
+    name: 'Personal Wedding Website', href: `${site}/projects/wedding-website`,
+    stack: 'Next.js, Supabase, Resend, Sentry, i18n',
+    details: [
+      'Designed, launched, and operated a guest-management application for more than 200 guests, including custom RSVP, guest administration, bilingual support, and email broadcasting workflows.',
+      'Maintained 100% uptime with zero recorded production errors throughout the event using Vercel serverless deployment and real-time monitoring with Sentry.',
+    ],
+  },
+]
 ---
 
 <!doctype html>
@@ -9,138 +77,111 @@ import '@/components/keycaps/fonts.css'
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Piotr Szaran | Software Engineer</title>
+    <title>Piotr Szaran | Software Developer</title>
   </head>
   <body>
-    <h1>Piotr Szaran</h1>
-    <div>
-      Software Engineer · Toronto, Canada ·{' '}
-      <a href={'mailto:' + email}>{email}</a> · <a href={github}>GitHub</a> ·{' '}
-      <a href={linkedin}>LinkedIn</a>
+    <header>
+      <h1>Piotr Szaran</h1>
+      <p class="contact">
+        <a href={'mailto:' + email}>Email</a> | <a href={github}>GitHub</a> | <a href={site}>Portfolio Website</a>
+      </p>
+    </header>
+
+    <p class="summary">Software Developer with experience building production applications and <b>AI</b>-enabled systems across the <b>TypeScript</b>, <b>React</b>, and <b>Node.js</b> ecosystems. Experienced with <b>REST APIs</b>, <b>relational databases</b>, <b>Docker</b>, <b>CI/CD</b>, observability, <b>infrastructure</b>, and <b>MCP</b>-based integrations.</p>
+
+    <h2>Technical skills</h2>
+    <div class="skills">
+      {skills.map(({ title, lines }) => (
+        <div>
+          <h3>{title}</h3>
+          <ul>{lines.map((line) => <li>{line}</li>)}</ul>
+        </div>
+      ))}
     </div>
-    <h2>Experience</h2>
+
+    <h2>Work experience</h2>
     {jobs.map((job) => (
       <section>
-        <h3>
-          <span>{job.dates}</span>
-          {job.role}
-        </h3>
-        <strong>{job.org}</strong>
+        <h3>{job.role}</h3>
+        <p class="org">
+          <b><i>{job.org}</i>{job.ministry && `, ${job.ministry}`},</b> {job.dates}
+        </p>
         <ul>
-          {job.details.map((detail) => (
-            <li>{detail}</li>
-          ))}
+          {job.details.map((detail) =>
+            typeof detail === 'string'
+              ? <li>{detail}</li>
+              : <li><a href={detail.href}>{detail.name}</a>: {detail.text}</li>
+          )}
         </ul>
       </section>
     ))}
-    <h2>Personal projects</h2>
-    <h3>Pior Labs</h3>
-    <ul>
-      <li>
-        Built a self-hosted platform for independently deployed household apps
-        with shared sign-in through OAuth and OpenID Connect, private Tailscale
-        access and TLS routing through Caddy.
-      </li>
-      <li>
-        Automated PostgreSQL provisioning, DNS management and deployments using
-        Terraform, Docker Compose and GitHub Actions.
-      </li>
-    </ul>
-    <h3>Family Cookbook</h3>
-    <ul>
-      <li>
-        Built a React and Hono app that imports recipes with AI, scales
-        ingredient quantities and generates grocery lists from meal plans.
-      </li>
-      <li>
-        Integrated an MCP server so assistants can query and update recipes and
-        meal plans.
-      </li>
-    </ul>
-    <h3>FinLens</h3>
-    <ul>
-      <li>
-        Built a household finance app with PDF statement import, transaction
-        review and spending dashboards. Exposed seven read-only MCP tools for
-        conversational queries.
-      </li>
-    </ul>
-    <h2>Technical skills</h2>
-    <p>
-      <b>Languages</b> &nbsp; TypeScript, JavaScript, Python, Go, SQL, PHP,
-      PowerShell
-    </p>
-    <p>
-      <b>Applications</b> &nbsp; React, Astro, Next.js, Node.js, Hono, REST
-      APIs, PostgreSQL, MCP, LLM integration
-    </p>
-    <p>
-      <b>Infrastructure</b> &nbsp; Linux, Docker, GitHub Actions, Terraform,
-      Ansible, Caddy, Tailscale
-    </p>
+
+    <h2>Projects</h2>
+    {projects.map((project) => (
+      <section>
+        <h3><a href={project.href}>{project.name}</a> <span>| {project.stack}</span></h3>
+        <ul>{project.details.map((detail) => <li>{detail}</li>)}</ul>
+      </section>
+    ))}
+
     <h2>Education</h2>
-    <h3>
-      <span>2023</span>University of Toronto
-    </h3>
-    <p>{education}</p>
+    <h3>University of Toronto - <i>Honours Bachelor of Science,</i> <span>2023</span></h3>
+    <ul><li>Major in Statistics, Minors in Computer Science and Mathematics</li></ul>
   </body>
 </html>
+
 <style>
   @page {
     size: letter;
-    margin: 0.48in 0.6in;
+    margin: 0.35in 0.5in;
   }
   body {
-    max-width: 7.3in;
+    max-width: 7.5in;
     margin: 0 auto;
-    color: #142130;
-    font:
-      10.5pt/1.35 'DM Sans Variable',
-      sans-serif;
+    color: #000;
+    font: 10pt/1.15 'Carlito', 'Calibri', sans-serif;
   }
-  h1,
-  h2,
-  h3,
-  p {
-    margin: 0;
+  h1, h2, h3, p, ul { margin: 0; }
+  a { color: #00a3e0; font-weight: 700; }
+  header {
+    padding: 2pt 6pt 3pt;
+    border: 1px solid #000;
   }
   h1 {
     font-size: 26pt;
-    letter-spacing: -0.04em;
+    line-height: 1.1;
+    text-transform: uppercase;
   }
+  .contact { font-size: 9.5pt; font-weight: 700; }
+  .summary { margin-top: 6pt; }
   h2 {
-    margin: 13pt 0 6pt;
-    font-size: 13pt;
-    border-bottom: 1px solid #aec3bf;
-    padding-bottom: 2pt;
+    margin: 7pt 0 2pt;
+    border-bottom: 1px solid #000;
+    font-size: 12pt;
+    text-transform: uppercase;
   }
-  h2,
-  a {
-    color: #115c56;
+  h3 { font-size: 10pt; }
+  h3 span { font-weight: 400; }
+  section + section { margin-top: 1pt; }
+  .skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1pt 12pt;
   }
-  h3 {
-    font-size: 11.5pt;
-    margin-top: 6pt;
-  }
-  strong,
-  span {
-    font-weight: 500;
-  }
-  span {
-    float: right;
-    font-size: 10pt;
-  }
+  .skills ul { padding-left: 18pt; }
+  .skills li::before { left: -12pt; }
+  .org { font-weight: 400; }
   ul {
-    margin: 3pt 0 7pt;
-    padding-left: 15pt;
+    padding-left: 22pt;
+    list-style: none;
   }
-  li,
-  p {
-    margin: 2pt 0;
+  li { position: relative; }
+  li::before {
+    content: '-';
+    position: absolute;
+    left: -14pt;
   }
   @media screen {
-    body {
-      padding: 24px;
-    }
+    body { padding: 24px; }
   }
 </style>

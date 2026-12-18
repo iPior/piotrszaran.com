@@ -6,27 +6,34 @@ import { github, linkedin, resume } from '@/data';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
 const highlights = [
-  'Built a hardware purchasing and returns platform with React, TypeScript and role based permissions.',
+  'Built a hardware purchasing and returns platform with React, TypeScript and role-based permissions.',
   'Deployed a help desk app to 2,600+ computers, guiding staff through diagnostics and ticket filing.',
   'Replaced manual network access requests with a searchable workflow and audit exports.',
 ];
-const skills = ['TypeScript', 'React', 'Node.js', 'Go', 'PostgreSQL', 'Docker', 'Linux', 'Terraform'];
+const skills = ['TypeScript', 'React', 'Node.js', 'PHP', 'PostgreSQL', 'MariaDB', 'Docker', 'Terraform'];
 ---
 
-<Desk name="Recruiter Overview" description="A quick overview of Piotr Szaran's software engineering experience, selected work and skills.">
+<Desk name="Recruiter Overview" description="A quick overview of Piotr Szaran's software development experience, selected work and skills.">
   <main>
-    <div class="eyebrow">SOFTWARE ENGINEER · TORONTO, CANADA</div>
+    <div class="eyebrow">SOFTWARE DEVELOPER · TORONTO, CANADA</div>
     <div class="identity">
       <h1>Piotr Szaran</h1>
-      <div class="back"><div class="board"><BackKey /></div></div>
+      <nav class="keys" aria-label="Keyboard navigation"><div class="board">
+        <a href={resume} target="_blank" data-key="R" aria-keyshortcuts="R" aria-label="Resume (opens PDF)">
+          <span class="cap"><kbd>R</kbd><ArrowUpRight size={18}/><span>Resume</span></span>
+        </a>
+        <BackKey />
+      </div></nav>
     </div>
-    <p class="summary">Full stack developer building practical software for Ontario’s courts and independent tools at home.</p>
+    <p class="summary">Software developer building internal tools for Ontario’s judiciary, websites for small businesses and nonprofits, and a self-hosted platform at home.</p>
 
     <section>
       <h2>Selected work</h2>
       <ul>{highlights.map((item) => <li>{item}</li>)}</ul>
-      <p class="role">Judicial IT Officer · Ontario Ministry of the Attorney General <span>2025–present</span></p>
-      <p class="previous">Previously: Asset and Fleet Coordinator, Ontario Ministry of the Solicitor General · 2023–2025</p>
+      <p class="role">Judicial IT Support Officer (Software&nbsp;Developer) · Ontario Ministry of the Attorney General <span>May 2026 - present</span></p>
+      <p class="previous">Previously: Regional Systems Officer, Ontario Ministry of the Attorney General · May 2025 - May 2026</p>
+      <p class="previous">Also: Freelance Web Developer, Pior Studio · Jan 2025 - present</p>
+      <p class="previous">Before that: Asset and Fleet Coordinator, Ontario Ministry of the Solicitor General · Jan 2023 - May 2025</p>
     </section>
 
     <section>
@@ -36,11 +43,10 @@ const skills = ['TypeScript', 'React', 'Node.js', 'Go', 'PostgreSQL', 'Docker', 
 
     <section class="education">
       <h2>Education</h2>
-      <p>Honours BSc in Statistics, with minors in Computer Science and Mathematics · University of Toronto, 2023</p>
+      <p>Honours Bachelor of Science, major in Statistics, minors in Computer Science and Mathematics · University of Toronto, 2023</p>
     </section>
 
-    <nav aria-label="Contact and profiles">
-      <a class="primary" href={resume} data-key="R" aria-keyshortcuts="R" target="_blank"><kbd aria-hidden="true">R</kbd> View resume <ArrowUpRight size={15}/></a>
+    <nav class="links" aria-label="Contact and profiles">
       <a href={linkedin} target="_blank">LinkedIn <ArrowUpRight size={14}/></a>
       <a href={github} target="_blank">GitHub <ArrowUpRight size={14}/></a>
     </nav>
@@ -50,7 +56,7 @@ const skills = ['TypeScript', 'React', 'Node.js', 'Go', 'PostgreSQL', 'Docker', 
 <style>
   main { width: min(100%, 760px); margin: auto; padding: clamp(34px,6vh,70px) 0 46px; }
   .identity { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 10px; }
-  .back { flex: 0 0 auto; }
+  .keys { flex: 0 0 auto; }
   .board { --size: 80px; padding: 4px; border-width: 5px; border-radius: 19px; }
   .board :global(.cap span) { font-size: 13px; }
   .eyebrow { color: var(--muted); font: 12px/1.5 var(--mono); letter-spacing: .04em; }
@@ -62,15 +68,12 @@ const skills = ['TypeScript', 'React', 'Node.js', 'Go', 'PostgreSQL', 'Docker', 
   li { padding-left: 4px; margin: 8px 0; color: var(--ink-soft); font: 16px/1.5 var(--sans); }
   li::marker { color: var(--accent); }
   .role { margin-top: 18px; font: 630 15px/1.5 var(--sans); }
-  .role span { color: var(--muted); font: 12px var(--mono); }
+  .role span { color: var(--muted); font: 12px var(--mono); white-space: nowrap; }
   .previous, .education p { margin-top: 6px; color: var(--muted); font: 14px/1.5 var(--sans); }
   .skills { margin-top: 13px; color: var(--ink-soft); font: 16px/1.8 var(--sans); }
-  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 34px; font: 14px var(--sans); }
-  nav a { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; }
-  nav a:hover { color: var(--accent); }
-  nav .primary { padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-weight: 620; }
-  .primary kbd { padding: 3px 6px; margin-right: 4px; border: 1px solid var(--line); border-radius: 5px; font: 600 12px var(--mono); }
-  .primary.pressed { color: var(--accent); }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 34px; font: 14px var(--sans); }
+  .links a { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; }
+  .links a:hover { color: var(--accent); }
   @media(max-width: 600px) {
     main { padding-top: 28px; }
     .identity { gap: 14px; }
