@@ -1,12 +1,20 @@
 # Piotr Szaran portfolio v3
 
-This site uses Astro 7. Run `bun install` and `bun run dev` here. The Keycaps homepage is at `/`. It links to `/projects/`, `/blog/`, and `/about/`. The site keeps the preview noindex setting.
+This site uses Astro 7. Run `bun install` and `bun run dev` here. The Keycaps homepage is at `/`. It links to `/projects/`, `/blog/`, and `/about/`.
 
 Keycaps uses local Markdown snapshots in `src/content/projects/` and `src/content/blog/`. Cover images live in `src/assets/images/blog/`. Filenames become URL slugs. Use `projectSlug` and `blogSlug` to connect entries. The RSS feed at `/rss.xml` includes published posts. Freelance projects have their own pages under the Freelance filter, with a link to Pior Studio.
 
 The résumé PDF in `public/` is a snapshot of `/resume/`. To refresh it, print that route to a Letter PDF with browser headers and footers off.
 
 Run `bunx astro check` and `bun run build` before previewing the static output with `bun run preview`.
+
+## Search and sharing
+
+Page titles, descriptions and the indexing switch live in `src/lib/seo.ts`. Every page is `noindex` while `INDEXABLE` is false. Set it to true when this site replaces www.piotrszaran.com. Canonical URLs, the sitemap and JSON-LD always use the production origin, `https://www.piotrszaran.com`.
+
+Each page gets a 1200x630 social card at `/og/<path>.png`. The build renders the cards from `src/lib/og-card.ts`, using each page's title and description. Social cards load from the Vercel production domain, so link previews work before the domain switch.
+
+The favicon and app icons in `public/` are drawn from the header buddy in `src/lib/buddy.ts`. Run `bun scripts/icons.ts` after changing it.
 
 ## Curating projects
 

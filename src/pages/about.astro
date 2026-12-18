@@ -1,4 +1,5 @@
 ---
+import { canonicalUrl, person } from '@/lib/seo';
 import { Image } from 'astro:assets';
 import photo from '@/pior.jpeg';
 import Desk from '@/components/keycaps/Desk.astro';
@@ -20,7 +21,7 @@ const stack = [
   { label: 'Infrastructure', tools: defaultPlatformInfrastructure },
 ];
 ---
-<Desk name="About">
+<Desk name="About" schema={[{ '@type': 'ProfilePage', '@id': `${canonicalUrl('/about')}#page`, url: canonicalUrl('/about'), mainEntity: { '@id': person['@id'] } }]}>
   <main>
     <div class="intro">
       <h1>Hi, I’m Piotr</h1>

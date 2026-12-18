@@ -3,10 +3,11 @@ import Page from './Page.astro';
 import { studioLink, github, linkedin, email } from '@/data';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
-interface Props { name: string; home?: boolean; description?: string }
-const { name, home = false } = Astro.props;
+type PageProps = Omit<Parameters<typeof Page>[0], 'title'>;
+interface Props extends PageProps { name: string; home?: boolean }
+const { name, home = false, ...page } = Astro.props;
 ---
-<Page title={home ? 'Piotr Szaran' : `${name} | Piotr Szaran`} description={Astro.props.description}>
+<Page title={home ? undefined : `${name} | Piotr Szaran`} {...page}>
   <div class:list={["desk", { archive: !home }]}>
     <header>
       <div class="logo">
@@ -73,7 +74,12 @@ const { name, home = false } = Astro.props;
 
   const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
   const root = document.documentElement;
-  const syncTheme = () => themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  const themeColor = document.querySelector<HTMLMetaElement>('meta[name=theme-color]');
+  const syncTheme = () => {
+    const dark = root.dataset.theme === 'dark';
+    themeToggle.setAttribute('aria-pressed', String(dark));
+    themeColor?.setAttribute('content', dark ? '#171715' : '#f4f3ee');
+  };
   syncTheme();
   themeToggle.onclick = () => {
     clickSound();

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 43.750 43.750"><style>.ink{fill:#21211f}@media (prefers-color-scheme:dark){.ink{fill:#ecebe4}}</style>
+  <defs><mask id="face" maskUnits="userSpaceOnUse" x="-10" y="-10" width="70" height="70">
+    <rect x="-10" y="-10" width="70" height="70" fill="#fff" />
+    <g fill="none" stroke="#000" stroke-width="3"><path d="M13 10v6m16-6v6" /><path d="M16 21q5 5 10 0" /></g>
+  </mask></defs>
+  
+  <g transform="translate(0.875 2.875)">
+    <g class="ink" fill="#21211f" mask="url(#face)">
+  <rect x="2" y="1" width="38" height="30" rx="5" />
+  <path d="M16 30h10v5h7v3H9v-3h7z" /></g>
+    <circle cx="35" cy="26" r="1.8" fill="#ff5a14" />
+  </g>
+</svg>

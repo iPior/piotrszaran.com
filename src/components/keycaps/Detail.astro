@@ -7,11 +7,14 @@ interface Props {
   archive: 'blog' | 'projects';
   title: string;
   description: string;
+  type?: 'website' | 'article';
+  published?: Date;
+  schema?: Record<string, unknown>[];
 }
-const { archive, title, description } = Astro.props;
+const { archive, title, description, ...meta } = Astro.props;
 const back = `/${archive}`;
 ---
-<Desk name={title} description={description}>
+<Desk name={title} description={description} {...meta}>
   <main>
     <article>
       <header>
