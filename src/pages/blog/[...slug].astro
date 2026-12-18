@@ -36,7 +36,7 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
     {sections.length > 0 && (
       <nav class="outline-nav" aria-label="Table of contents">
         <p>In this post</p>
-        <button type="button" aria-expanded="false" aria-controls="sections" hidden>In this post <ChevronDown size={16}/></button>
+        <button type="button" aria-expanded="false" aria-controls="sections">In this post <ChevronDown size={16}/></button>
         <ol id="sections">
           {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
         </ol>
@@ -46,6 +46,7 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
 
   {coverImage && (
     <Cover src={coverImage} class="cover" alt={`${title} cover`} width={Math.min(coverImage.width, 1280)}
+      style={{ width: `${Math.min(coverImage.width, 1280, 480 * coverImage.width / coverImage.height)}px` }}
       loading="eager" format="webp" quality={80}/>
   )}
   <Content />
@@ -60,7 +61,6 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
   const outline = document.querySelector<HTMLElement>('.outline-nav');
   if (outline) {
     const toggle = outline.querySelector('button')!;
-    toggle.hidden = false;
     toggle.onclick = () => toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
 
     const links = [...outline.querySelectorAll('a')];
@@ -91,7 +91,7 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
 <style>
   .related { display: flex; align-items: center; width: fit-content; gap: 4px; margin-top: 24px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
   .related:hover, .outline-nav a:hover, button:hover { color: var(--accent); }
-  .cover { width: auto; max-height: 480px; border-radius: 9px; margin: 0 auto 28px; }
+  .cover { border-radius: 9px; margin: 0 auto 28px; }
   .outline-nav { grid-column: 2; grid-row: 1; position: sticky; top: 32px; max-height: calc(100svh - 64px); overflow: auto; }
   .outline-nav p, button { font: 13px var(--mono); }
   button { display: none; }
@@ -106,8 +106,10 @@ const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'num
   .tags a:hover { color: var(--ink); }
   @media(max-width: 760px) {
     .outline-nav { width: 100%; position: static; max-height: none; }
-    button:not([hidden]) { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 32px; }
-    .outline-nav:has(button:not([hidden])) p, button:not([hidden])[aria-expanded=false] + ol { display: none; }
+    @media (scripting: enabled) {
+      button { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 32px; }
+      .outline-nav p, button[aria-expanded=false] + ol { display: none; }
+    }
     button[aria-expanded=true] :global(svg) { transform: rotate(180deg); }
   }
 </style>
