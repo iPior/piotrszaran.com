@@ -7,7 +7,7 @@ stack: ["Next.js", "TypeScript", "Supabase", "Prisma", "Resend", "i18n"]
 blogSlug: "wedding-website"
 hidden: false
 featured: true
-featuredOrder: 7
+featuredOrder: 8
 ---
 
 ## Overview

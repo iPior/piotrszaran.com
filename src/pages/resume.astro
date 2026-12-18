@@ -5,7 +5,7 @@ import '@fontsource/carlito/400.css'
 import '@fontsource/carlito/400-italic.css'
 import '@fontsource/carlito/700.css'
 import '@fontsource/carlito/700-italic.css'
-import { email, github } from '../data'
+import { email, github, linkedin } from '../data'
 
 const site = SITE_URL
 const skills = [
@@ -21,14 +21,14 @@ const jobs = [
     role: 'Judicial IT Support Officer (Software Developer)', org: jito, ministry: mag, dates: 'May 2026 - Present',
     details: [
       'Digitized the Network Access Request process through a custom WordPress plugin featuring conditional forms, Microsoft 365 autofill, notifications, searchable records, and audit-ready exports.',
-      'Built a staff help assistant that finds intranet pages with hybrid keyword and semantic search (Hono, SQLite FTS5, Ollama embeddings), measured against a 155-question evaluation suite.',
+      'Building a staff help assistant that finds intranet pages with hybrid keyword and semantic search (Hono, SQLite FTS5, Ollama embeddings), measured against a 155-question evaluation suite.',
     ],
   },
   {
-    role: 'Freelance Software Developer', org: 'Self-Employed', dates: 'January 2025 - Present',
+    role: 'Freelance Software Developer', org: 'Pior Studio', dates: 'January 2025 - Present',
     details: [
-      { name: 'Next Level Therapy', href: `${site}/projects/next-level-therapy`, text: 'Migrated a clinic website from Squarespace to a code-owned Next.js application, then built on-site booking and a waitlist on the Setmore API (Supabase, Twilio, Resend) that texts and emails clients when a slot opens.' },
-      { name: 'Council of Support for Polish Studies for the University of Toronto', href: `${site}/projects/council-polish-studies`, text: 'Delivered a responsive bilingual platform using Next.js, TypeScript, Sanity CMS, and i18n, enabling client-managed English and Polish content after handover.' },
+      { name: 'Next Level Therapy', href: `${site}/projects/next-level-therapy-booking`, text: 'Migrated a clinic website from Squarespace to a code-owned Next.js application, then built on-site booking and a waitlist on the Setmore API (Supabase, Twilio, Resend) that texts and emails clients when a slot opens.' },
+      { name: 'Council of Support for Polish Studies for the University of Toronto', href: `${site}/projects/council-polish-studies`, text: 'Built a bilingual Next.js and Sanity platform the council runs without a developer, with English and Polish fields on all 8 content types and localized URLs.' },
     ],
   },
   {
@@ -41,7 +41,8 @@ const jobs = [
   {
     role: 'Asset and Fleet Coordinator', org: 'Animal Welfare Services', ministry: 'Ministry of the Solicitor General', dates: 'January 2023 - May 2025',
     details: [
-      'Led the rollout of an enterprise asset-management platform, from user acceptance testing to staff training, and migrated 3,000+ assets from Excel with Python automation.',
+      'Led an asset-management platform rollout, from user testing to staff training, and migrated 3,000+ assets from Excel.',
+      'Wrote Python scripts on its REST API for bulk inventory updates and bi-weekly supply day packing lists, saving the team an estimated 4-6 hours a week.',
     ],
   },
 ]
@@ -67,7 +68,7 @@ const projects = [
     stack: 'Next.js, Supabase, Resend, Sentry, i18n',
     details: [
       'Designed, launched, and operated a guest-management application for more than 200 guests, including custom RSVP, guest administration, bilingual support, and email broadcasting workflows.',
-      'Maintained 100% uptime with zero recorded production errors throughout the event using Vercel serverless deployment and real-time monitoring with Sentry.',
+      'Ran the RSVP period with Sentry monitoring and no reported incidents, and every invited guest RSVPed.',
     ],
   },
 ]
@@ -86,7 +87,7 @@ const projects = [
     <header>
       <h1>Piotr Szaran</h1>
       <p class="contact">
-        <a href={'mailto:' + email}>Email</a> | <a href={github}>GitHub</a> | <a href={site}>Portfolio Website</a>
+        <a href={'mailto:' + email}>Email</a> | <a href={linkedin}>LinkedIn</a> | <a href={github}>GitHub</a> | <a href={site}>Portfolio Website</a>
       </p>
     </header>
 

@@ -7,7 +7,7 @@ stack: ["Debian", "KVM/QEMU", "libvirt", "Tailscale", "Cloudflare", "code-server
 githubUrl: "https://github.com/iPior/devbox-infrastructure"
 hidden: false
 featured: true
-featuredOrder: 6
+featuredOrder: 7
 ---
 
 ## Overview

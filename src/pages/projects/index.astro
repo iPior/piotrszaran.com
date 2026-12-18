@@ -2,14 +2,14 @@
 import Archive from '@/components/keycaps/Archive.astro';
 import ProjectIcon from '@/components/keycaps/ProjectIcon.astro';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
-import { isPaused, portfolio } from '@/lib/projects';
+import { PROJECT_CATEGORY_LABELS, isPaused, portfolio } from '@/lib/projects';
 
 const { projects, featured, building, archived } = await portfolio();
 const groups = [
   { id: 'featured', label: 'Selected', items: featured },
   { id: 'building', label: 'Building', items: building },
-  { id: 'work', label: 'Work', items: projects.filter(p => p.category === 'work') },
-  { id: 'freelance', label: 'Freelance', items: projects.filter(p => p.category === 'freelance') },
+  // Employer and client work share a tab; each row still shows its own category.
+  { id: 'work', label: 'Work', items: projects.filter(p => p.category !== 'personal') },
   { id: 'all', label: 'All projects', items: projects },
 ].filter(group => group.items.length || group.id === 'all');
 const month = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -27,7 +27,7 @@ const month = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric'
         </div>
         <span class="category">
           {progress && <span class="dot" title={isPaused(progress.updated) ? 'Paused' : 'In progress'}></span>}
-          {p.category === 'work' ? 'Work' : 'Personal'}
+          {PROJECT_CATEGORY_LABELS[p.category]}
         </span>
         <time datetime={p.date.toISOString()}>{month.format(p.date)}</time>
         <ArrowRight size={19} />
