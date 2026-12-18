@@ -2,11 +2,12 @@
 import './board.css';
 import BackKey from './BackKey.astro';
 import { studioLink } from '@/data';
+import { normalizePath } from '@/lib/seo';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
-const currentPage = Astro.url.pathname.replace(/\/$/, '');
+const currentPage = normalizePath(Astro.url.pathname);
 const keys = [
   { key: 'P', label: 'Projects', href: '/projects' },
   { key: 'B', label: 'Blog', href: '/blog' },

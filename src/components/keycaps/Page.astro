@@ -1,12 +1,14 @@
 ---
 import './fonts.css'
-import { ASSET_ORIGIN, INDEXABLE, OG_HEIGHT, OG_WIDTH, SITE_NAME, STATIC_PAGES, canonicalUrl, normalizePath, ogImagePath, person, website } from '@/lib/seo'
+import Icons from './Icons.astro'
+import { HOME_TITLE, INDEXABLE, OG_HEIGHT, OG_WIDTH, SITE_NAME, STATIC_PAGES, canonicalUrl, normalizePath, ogImageUrl, person, website } from '@/lib/seo'
+import { PAPER, PAPER_DARK } from '@/lib/theme'
 
 interface Props {
-  title?: string
+  /** The page's heading; titles become "<heading> | Piotr Szaran". Static pages get it from STATIC_PAGES. */
+  heading?: string
   description?: string
-  /** Blog posts are articles; everything else is a website page. */
-  type?: 'website' | 'article'
+  /** Set for blog posts, which makes the page an article. */
   published?: Date
   /** Extra JSON-LD objects for this page, joined with the site-wide graph. */
   schema?: Record<string, unknown>[]
@@ -14,15 +16,16 @@ interface Props {
 const path = normalizePath(Astro.url.pathname)
 const known = STATIC_PAGES[path]
 const {
-  title = known?.title ?? SITE_NAME,
+  heading = known?.heading ?? SITE_NAME,
   description = known?.description ?? STATIC_PAGES['/'].description,
-  type = 'website',
   published,
   schema = [],
 } = Astro.props
+const title = path === '/' ? HOME_TITLE : `${heading} | ${SITE_NAME}`
+const type = published ? 'article' : 'website'
 const canonical = canonicalUrl(path)
-const image = new URL(ogImagePath(path), ASSET_ORIGIN).href
-const imageAlt = `${title.split(' | ')[0]} - ${SITE_NAME}`
+const image = ogImageUrl(path)
+const imageAlt = path === '/' ? title : `${heading} - ${SITE_NAME}`
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [website, person, ...schema],
@@ -38,12 +41,10 @@ const graph = {
     <meta name="description" content={description} />
     <meta name="author" content={SITE_NAME} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Icons />
     <link rel="manifest" href="/manifest.webmanifest" />
     <!-- The site follows its own theme toggle, not the system theme; Desk.astro updates this. -->
-    <meta name="theme-color" content="#f4f3ee" />
+    <meta name="theme-color" content={PAPER} />
     <link rel="alternate" type="application/rss+xml" title="Piotr Szaran - Blog" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
@@ -58,16 +59,21 @@ const graph = {
     <meta property="og:image:width" content={String(OG_WIDTH)} />
     <meta property="og:image:height" content={String(OG_HEIGHT)} />
     <meta property="og:image:alt" content={imageAlt} />
-    {type === 'article' && published && <meta property="article:published_time" content={published.toISOString()} />}
-    {type === 'article' && <meta property="article:author" content={canonicalUrl('/about')} />}
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {published && <meta property="article:author" content={canonicalUrl('/about')} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <meta name="twitter:image:alt" content={imageAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
-    <script is:inline>
-      try { if (localStorage.getItem('keycaps-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; }
+    <script is:inline define:vars={{ darkPaper: PAPER_DARK }}>
+      try {
+        if (localStorage.getItem('keycaps-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name=theme-color]').content = darkPaper;
+        }
+      }
       catch { /* Storage may be blocked; stay light. */ }
     </script>
   </head>

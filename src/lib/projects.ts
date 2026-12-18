@@ -68,8 +68,13 @@ function summarize({ id, data }: Project) {
   return { ...data, id, stack: data.stack ?? [] };
 }
 
+/** Every project with a page, archived projects included. */
+export function visibleProjects() {
+  return getCollection('projects', ({ data }) => !data.hidden);
+}
+
 export async function portfolio() {
-  const visible = await getCollection('projects', ({ data }) => !data.hidden);
+  const visible = await visibleProjects();
   visible.sort((a, b) => +b.data.date - +a.data.date);
   const current = visible.filter(p => !p.data.archived);
   const archived = visible.filter(p => p.data.archived).map(summarize);

@@ -1,12 +1,12 @@
 ---
-import { getCollection, getEntry, render } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import Detail from '@/components/keycaps/Detail.astro';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import { studioLink } from '@/data';
-import { isPaused, milestoneStates, PROJECT_CATEGORY_LABELS } from '@/lib/projects';
+import { isPaused, milestoneStates, PROJECT_CATEGORY_LABELS, visibleProjects } from '@/lib/projects';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects', ({ data }) => !data.hidden);
+  const projects = await visibleProjects();
   return projects.map(project => ({ params: { slug: project.id }, props: { project } }));
 }
 

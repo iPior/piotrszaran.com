@@ -3,11 +3,11 @@ import Page from './Page.astro';
 import { studioLink, github, linkedin, email } from '@/data';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
-type PageProps = Omit<Parameters<typeof Page>[0], 'title'>;
-interface Props extends PageProps { name: string; home?: boolean }
-const { name, home = false, ...page } = Astro.props;
+type PageProps = Parameters<typeof Page>[0];
+interface Props extends PageProps { home?: boolean }
+const { home = false, ...page } = Astro.props;
 ---
-<Page title={home ? undefined : `${name} | Piotr Szaran`} {...page}>
+<Page {...page}>
   <div class:list={["desk", { archive: !home }]}>
     <header>
       <div class="logo">
@@ -78,7 +78,7 @@ const { name, home = false, ...page } = Astro.props;
   const syncTheme = () => {
     const dark = root.dataset.theme === 'dark';
     themeToggle.setAttribute('aria-pressed', String(dark));
-    themeColor?.setAttribute('content', dark ? '#171715' : '#f4f3ee');
+    themeColor?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
   };
   syncTheme();
   themeToggle.onclick = () => {

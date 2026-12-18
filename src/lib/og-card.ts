@@ -7,9 +7,8 @@ import { createRequire } from 'node:module';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { buddySvg } from './buddy';
-import { OG_HEIGHT, OG_WIDTH, type SectionKey } from './seo';
-
-export { OG_HEIGHT, OG_WIDTH };
+import { OG_HEIGHT, OG_WIDTH, SITE_URL, type SectionKey } from './seo';
+import { INK, PAPER } from './theme';
 
 const require = createRequire(import.meta.url);
 const font = (file: string) => readFileSync(require.resolve(file));
@@ -22,7 +21,7 @@ const fonts = [
 ] as const;
 
 const C = {
-  bg: '#f4f3ee', ink: '#21211f', muted: '#595851', faint: '#686760', line: '#b4b2aa', dot: '#f35420',
+  bg: PAPER, ink: INK, muted: '#595851', faint: '#686760', line: '#b4b2aa', dot: '#f35420',
   frame: '#d5d3ca', well: '#34332f',
 };
 const KEY_COLOURS = {
@@ -42,8 +41,6 @@ export interface Card {
   keys: SectionKey[];
   /** The URL path printed in the footer. */
   path: string;
-  /** The home card: a bigger name and no header. */
-  home?: boolean;
 }
 
 type Node = { type: string; props: Record<string, unknown> };
@@ -103,10 +100,14 @@ function clamp(text: string, max: number): string {
   return text.slice(0, text.lastIndexOf(' ', max)).replace(/[,.;:]$/, '') + '...';
 }
 
+/** The address printed on cards, without the www. */
+const HOST = new URL(SITE_URL).host.replace(/^www\./, '');
+
 const logo = `data:image/svg+xml;base64,${Buffer.from(buddySvg({ padding: 0 })).toString('base64')}`;
 
 export async function renderCard(card: Card): Promise<Buffer> {
-  const home = card.home ?? false;
+  // The home card has a bigger name and no name in the header.
+  const home = card.path === '/';
   const mono = { fontFamily: 'IBM Plex Mono', fontSize: 22, color: C.faint, letterSpacing: '-0.01em' };
   // Satori adds padding to a fixed size, so the frame is padded by an inner box instead.
   const tree = el('div', {
@@ -135,12 +136,12 @@ export async function renderCard(card: Card): Promise<Buffer> {
     el('div', { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' },
       el('div', { display: 'flex', flexDirection: 'column', gap: 8, ...mono },
         card.footer ? el('div', { display: 'flex', color: C.muted }, clamp(card.footer, 52)) : '',
-        el('div', { display: 'flex' }, `piotrszaran.com${card.path === '/' ? '' : card.path}`),
+        el('div', { display: 'flex' }, `${HOST}${home ? '' : card.path}`),
       ),
       board(card.keys, home ? 124 : 132),
     ),
   ));
 
   const svg = await satori(tree as never, { width: OG_WIDTH, height: OG_HEIGHT, fonts: fonts as never });
-  return new Resvg(svg, { fitTo: { mode: 'width', value: OG_WIDTH } }).render().asPng();
+  return new Resvg(svg).render().asPng();
 }

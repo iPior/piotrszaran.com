@@ -20,8 +20,10 @@ const stack = [
   { label: 'Data', tools: defaultData },
   { label: 'Infrastructure', tools: defaultPlatformInfrastructure },
 ];
+const url = canonicalUrl('/about');
+const profile = { '@type': 'ProfilePage', '@id': `${url}#page`, url, mainEntity: { '@id': person['@id'] } };
 ---
-<Desk name="About" schema={[{ '@type': 'ProfilePage', '@id': `${canonicalUrl('/about')}#page`, url: canonicalUrl('/about'), mainEntity: { '@id': person['@id'] } }]}>
+<Desk schema={[profile]}>
   <main>
     <div class="intro">
       <h1>Hi, I’m Piotr</h1>

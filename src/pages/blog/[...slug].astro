@@ -2,8 +2,8 @@
 import { getEntry, render } from 'astro:content';
 import { Image as Cover } from 'astro:assets';
 import Detail from '@/components/keycaps/Detail.astro';
-import { calculateReadingTime, publishedPosts } from '@/lib/blog';
-import { ASSET_ORIGIN, canonicalUrl, ogImagePath, person, website } from '@/lib/seo';
+import { publishedPosts, readingMinutes } from '@/lib/blog';
+import { canonicalUrl, ogImageUrl, person, website } from '@/lib/seo';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import ChevronDown from '@lucide/astro/icons/chevron-down';
 
@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const sections = headings.filter(({ depth }) => depth === 2 || depth === 3);
-const { title, description, date, readingTime, projectSlug, coverImage, tags } = post.data;
+const { title, description, date, projectSlug, coverImage, tags } = post.data;
 const project = projectSlug ? await getEntry('projects', projectSlug) : null;
 const readableDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const url = canonicalUrl(`/blog/${post.id}`);
@@ -27,18 +27,18 @@ const posting = {
   url,
   mainEntityOfPage: url,
   datePublished: date.toISOString(),
-  image: new URL(ogImagePath(`/blog/${post.id}`), ASSET_ORIGIN).href,
+  image: ogImageUrl(`/blog/${post.id}`),
   author: { '@id': person['@id'] },
   isPartOf: { '@id': website['@id'] },
   inLanguage: 'en-CA',
   ...(tags?.length ? { keywords: tags.join(', ') } : {}),
 };
 ---
-<Detail archive="blog" title={title} description={description} type="article" published={date} schema={[posting]}>
+<Detail archive="blog" title={title} description={description} published={date} schema={[posting]}>
   <Fragment slot="context">
     {post.data.archived && <a href="/blog/archive">Archive</a>}
     <time datetime={date.toISOString()}>{readableDate.format(date)}</time>
-    <span>{readingTime ?? calculateReadingTime(post.body ?? '')} min read</span>
+    <span>{readingMinutes(post)} min read</span>
   </Fragment>
   <Fragment slot="links">
     {project && !project.data.hidden && (

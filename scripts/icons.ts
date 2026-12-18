@@ -5,9 +5,8 @@
 import { writeFileSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
 import { buddySvg } from '../src/lib/buddy';
+import { INK_DARK, PAPER } from '../src/lib/theme';
 
-const BG = '#f4f3ee';
-const INK = '#21211f';
 const out = (name: string) => new URL(`../public/${name}`, import.meta.url);
 
 function png(svg: string, size: number): Buffer {
@@ -35,19 +34,19 @@ function ico(images: { size: number; data: Buffer }[]): Buffer {
 }
 
 // Browser tab: transparent, and light on dark browser themes.
-writeFileSync(out('favicon.svg'), buddySvg({ padding: 0.02, darkInk: '#ecebe4' }));
+writeFileSync(out('favicon.svg'), buddySvg({ padding: 0.02, darkInk: INK_DARK }));
 
 // Legacy browsers and feed readers: transparent dark buddy.
 const tab = buddySvg({ padding: 0.02 });
 writeFileSync(out('favicon.ico'), ico([16, 32, 48].map(size => ({ size, data: png(tab, size) }))));
 
 // Home screens: the buddy on the site's paper colour. iOS rounds the corners itself.
-const tile = buddySvg({ background: BG, ink: INK, padding: 0.2 });
+const tile = buddySvg({ background: PAPER, padding: 0.2 });
 writeFileSync(out('apple-touch-icon.png'), png(tile, 180));
 writeFileSync(out('icon-192.png'), png(tile, 192));
 writeFileSync(out('icon-512.png'), png(tile, 512));
 
 // Android adaptive icons crop to a circle, so keep the buddy inside the middle 60%.
-writeFileSync(out('icon-maskable-512.png'), png(buddySvg({ background: BG, ink: INK, padding: 0.27 }), 512));
+writeFileSync(out('icon-maskable-512.png'), png(buddySvg({ background: PAPER, padding: 0.27 }), 512));
 
 console.log('Icons written to public/');

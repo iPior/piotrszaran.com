@@ -1,7 +1,7 @@
 import { email, github, linkedin } from '@/data';
 
-/** Production origin. Canonical URLs, the sitemap and JSON-LD use it, as set in astro.config.mjs. */
-export const SITE_URL = 'https://www.piotrszaran.com';
+/** Production origin, from `site` in astro.config.mjs. Canonical URLs, the sitemap and JSON-LD use it. */
+export const SITE_URL = import.meta.env.SITE.replace(/\/$/, '');
 
 /**
  * Search engines may index the site. Keep it false while this site is a preview
@@ -10,7 +10,6 @@ export const SITE_URL = 'https://www.piotrszaran.com';
 export const INDEXABLE = false;
 
 export const SITE_NAME = 'Piotr Szaran';
-export const JOB_TITLE = 'Software Developer';
 
 /**
  * Social cards must be fetched from a domain that serves them. On Vercel this is the
@@ -27,57 +26,53 @@ export const OG_HEIGHT = 630;
 
 export type SectionKey = 'P' | 'B' | 'A' | 'O';
 
+/** The home page title. Other pages are titled "<heading> | Piotr Szaran". */
+export const HOME_TITLE = `${SITE_NAME} | Software Developer in Toronto`;
+
 export interface StaticPage {
-  title: string;
-  description: string;
-  /** The page's own heading, used as the social card title. */
+  /** The page's own heading: the start of its title and its social card title. */
   heading: string;
-  /** The key shown on the social card. */
-  key?: SectionKey;
+  description: string;
+  /** The keys shown on the social card. */
+  keys: SectionKey[];
 }
 
 /** Titles and descriptions for pages that are not collection entries, by path. */
 export const STATIC_PAGES: Record<string, StaticPage> = {
   '/': {
-    title: `${SITE_NAME} | Software Developer in Toronto`,
     heading: SITE_NAME,
-    description: 'Piotr Szaran is a software developer in Toronto. He builds internal tools for Ontario\'s judiciary, websites for small businesses and nonprofits, and a self-hosted home platform.',
+    description: 'Software developer in Toronto. I build internal tools for Ontario\'s judiciary and websites for small businesses and nonprofits.',
+    keys: ['P', 'B', 'A'],
   },
   '/about': {
-    title: `About | ${SITE_NAME}`,
     heading: 'About',
     description: 'About Piotr Szaran, a software developer in Toronto who builds internal tools for Ontario\'s judiciary and websites for small businesses and nonprofits.',
-    key: 'A',
+    keys: ['A'],
   },
   '/projects': {
-    title: `Projects | ${SITE_NAME}`,
     heading: 'Projects',
     description: 'Software by Piotr Szaran: internal tools for Ontario\'s judiciary, client websites, and Pior Labs, a self-hosted household platform.',
-    key: 'P',
+    keys: ['P'],
   },
   '/projects/archive': {
-    title: `Project archive | ${SITE_NAME}`,
     heading: 'Project archive',
     description: 'Earlier builds, weekend experiments and the first versions of this site.',
-    key: 'P',
+    keys: ['P'],
   },
   '/blog': {
-    title: `Blog | ${SITE_NAME}`,
     heading: 'Blog',
     description: 'Writing by Piotr Szaran on building software, self-hosting and client work.',
-    key: 'B',
+    keys: ['B'],
   },
   '/blog/archive': {
-    title: `Blog archive | ${SITE_NAME}`,
     heading: 'Blog archive',
     description: 'Posts about earlier builds, weekend experiments and the first versions of this site.',
-    key: 'B',
+    keys: ['B'],
   },
   '/recruiter-overview': {
-    title: `Recruiter Overview | ${SITE_NAME}`,
     heading: 'Recruiter Overview',
     description: 'A quick overview of Piotr Szaran\'s software development experience, skills and education.',
-    key: 'O',
+    keys: ['O'],
   },
 };
 
@@ -92,10 +87,15 @@ export function canonicalUrl(pathname: string): string {
   return new URL(path === '/' ? '/' : `${path}/`, SITE_URL).href;
 }
 
-/** The generated social card for a page: "/" is /og/index.png, "/blog/x" is /og/blog/x.png. */
-export function ogImagePath(pathname: string): string {
+/** The social card's route slug: "/" is "index", "/blog/x" is "blog/x". */
+export function ogSlug(pathname: string): string {
   const path = normalizePath(pathname);
-  return `/og${path === '/' ? '/index' : path}.png`;
+  return path === '/' ? 'index' : path.slice(1);
+}
+
+/** Absolute URL of a page's generated social card, served from ASSET_ORIGIN. */
+export function ogImageUrl(pathname: string): string {
+  return new URL(`/og/${ogSlug(pathname)}.png`, ASSET_ORIGIN).href;
 }
 
 export const person = {
@@ -103,7 +103,7 @@ export const person = {
   '@id': `${SITE_URL}/#person`,
   name: SITE_NAME,
   url: `${SITE_URL}/`,
-  jobTitle: JOB_TITLE,
+  jobTitle: 'Software Developer',
   email: `mailto:${email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Toronto', addressRegion: 'ON', addressCountry: 'CA' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Toronto' },

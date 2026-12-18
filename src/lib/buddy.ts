@@ -3,6 +3,8 @@
  * and social cards. The eyes and smile are cut out with a mask, so they show
  * whatever sits behind the icon.
  */
+import { INK } from './theme';
+
 const SHAPE = `
   <rect x="2" y="1" width="38" height="30" rx="5" />
   <path d="M16 30h10v5h7v3H9v-3h7z" />`;
@@ -16,13 +18,11 @@ interface BuddyOptions {
   background?: string;
   /** Space around the buddy, as a share of the icon size. */
   padding?: number;
-  /** Corner radius of the background, as a share of the icon size. */
-  radius?: number;
   /** Swaps to a light body when the browser uses a dark theme (favicon.svg only). */
   darkInk?: string;
 }
 
-export function buddySvg({ ink = '#21211f', background, padding = 0.06, radius = 0, darkInk }: BuddyOptions = {}): string {
+export function buddySvg({ ink = INK, background, padding = 0, darkInk }: BuddyOptions = {}): string {
   // The drawing is 42 x 38; centre it in a square box.
   const box = 42 / (1 - 2 * padding);
   const x = (box - 42) / 2;
@@ -31,7 +31,7 @@ export function buddySvg({ ink = '#21211f', background, padding = 0.06, radius =
     ? `<style>.ink{fill:${ink}}@media (prefers-color-scheme:dark){.ink{fill:${darkInk}}}</style>`
     : '';
   const bg = background
-    ? `<rect width="${box}" height="${box}" rx="${box * radius}" fill="${background}" />`
+    ? `<rect width="${box}" height="${box}" fill="${background}" />`
     : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${box.toFixed(3)} ${box.toFixed(3)}">${style}
   <defs><mask id="face" maskUnits="userSpaceOnUse" x="-10" y="-10" width="70" height="70">
