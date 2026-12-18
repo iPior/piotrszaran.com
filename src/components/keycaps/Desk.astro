@@ -1,6 +1,6 @@
 ---
 import Page from './Page.astro';
-import { studio, github, linkedin, email } from '@/data';
+import { studioLink, github, linkedin, email } from '@/data';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
 interface Props { name: string; home?: boolean; description?: string }
@@ -24,7 +24,7 @@ const { name, home = false } = Astro.props;
         </button>
         {!home && <a href="/">Piotr Szaran</a>}
       </div>
-      {!home && <a class="freelance" href={studio}>Freelance <ArrowUpRight size={14}/></a>}
+      {!home && <a class="freelance" {...studioLink}>Freelance <ArrowUpRight size={14}/></a>}
     </header>
     <slot />
     <footer>

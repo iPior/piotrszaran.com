@@ -1,7 +1,7 @@
 ---
 import './board.css';
 import BackKey from './BackKey.astro';
-import { studio } from '@/data';
+import { studioLink } from '@/data';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
 interface Props { home?: boolean }
@@ -11,14 +11,14 @@ const keys = [
   { key: 'P', label: 'Projects', href: '/projects' },
   { key: 'B', label: 'Blog', href: '/blog' },
   { key: 'A', label: 'About', href: '/about' },
-  { key: 'F', label: 'Freelance', href: studio },
+  { key: 'F', label: 'Freelance', ...studioLink },
   { key: 'O', label: 'Recruiter Overview', href: '/recruiter-overview' },
 ].filter(({ key }) => home || ['P', 'B', 'A'].includes(key));
 ---
 <div class:list={['navigation', { compact: !home }]}>
   <nav class="board" aria-label="Keyboard navigation">
-    {keys.map(({ key, label, href }) => (
-      <a href={href} data-key={key} class:list={{ orange: home && key === 'O', subtle: home && key === 'F' }}
+    {keys.map(({ key, label, href, ...attrs }) => (
+      <a href={href} {...attrs} data-key={key} class:list={{ orange: home && key === 'O', subtle: home && key === 'F' }}
         aria-current={currentPage === href ? 'page' : undefined} aria-keyshortcuts={key} aria-label={label}>
         <span class="cap">
           <kbd>{key}</kbd>
