@@ -2,7 +2,7 @@
 import Archive from '@/components/keycaps/Archive.astro';
 import ProjectIcon from '@/components/keycaps/ProjectIcon.astro';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
-import { isPaused, portfolio } from '@/lib/projects';
+import { PROJECT_CATEGORY_LABELS, isPaused, portfolio } from '@/lib/projects';
 
 const { projects, featured, building, archived } = await portfolio();
 const groups = [
@@ -27,7 +27,7 @@ const month = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric'
         </div>
         <span class="category">
           {progress && <span class="dot" title={isPaused(progress.updated) ? 'Paused' : 'In progress'}></span>}
-          {p.category === 'work' ? 'Work' : 'Personal'}
+          {PROJECT_CATEGORY_LABELS[p.category]}
         </span>
         <time datetime={p.date.toISOString()}>{month.format(p.date)}</time>
         <ArrowRight size={19} />
