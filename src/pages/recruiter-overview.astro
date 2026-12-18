@@ -38,8 +38,12 @@ const jobs = [
         stack: ['Next.js', 'Supabase', 'Twilio', 'Resend'],
       },
       {
-        text: 'Built and maintain sites for <a href="/projects/njtec-systems">NJ TEC Systems</a> and the <a href="/projects/council-polish-studies">Council of Support for Polish Studies</a>, whose <strong>bilingual content the council edits itself</strong>.',
-        stack: ['Astro', 'Next.js', 'Sanity', 'Vercel'],
+        text: 'Built the <a href="/projects/council-polish-studies">Council of Support for Polish Studies</a> site and its CMS so the council can run it without a developer: <strong>every page and translation is edited in Sanity</strong>, with English and Polish fields on all 8 content types and localized URLs.',
+        stack: ['Next.js', 'TypeScript', 'Sanity', 'GROQ', 'next-intl', 'Resend'],
+      },
+      {
+        text: 'Build <strong>marketing sites for local small businesses</strong>, such as <a href="/projects/njtec-systems">NJ TEC Systems</a> and <a href="https://djp2p.ca" target="_blank" rel="noopener">P2P</a>, with contact forms that email leads and local SEO.',
+        stack: ['Astro', 'TypeScript', 'Resend', 'Vercel'],
       },
     ],
   },
@@ -64,8 +68,11 @@ const jobs = [
     dates: 'Jan 2023 - May 2025',
     highlights: [
       {
-        text: 'Led the rollout of an asset management system, from user testing to staff training, and <strong>migrated 3,000+ assets from Excel</strong> with Python.',
-        stack: ['Python'],
+        text: 'Led the rollout of an asset management system, from user testing to staff training, and <strong>migrated 3,000+ assets from Excel</strong>.',
+      },
+      {
+        text: 'Wrote Python scripts against its API for bulk inventory updates and bi-weekly supply day packing lists, <strong>saving the team an estimated 4-6 hours a week</strong>.',
+        stack: ['Python', 'pandas', 'REST API'],
       },
     ],
   },
@@ -93,6 +100,9 @@ const skills = [
       <nav class="keys" aria-label="Keyboard navigation"><div class="board">
         <a href={resume} target="_blank" data-key="R" aria-keyshortcuts="R" aria-label="Resume (opens PDF)">
           <span class="cap"><kbd>R</kbd><ArrowUpRight size={18}/><span>Resume</span></span>
+        </a>
+        <a href="/about" data-key="A" aria-keyshortcuts="A" aria-label="About">
+          <span class="cap"><kbd>A</kbd><span>About</span></span>
         </a>
         <BackKey />
       </div></nav>
