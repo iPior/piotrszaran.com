@@ -8,7 +8,7 @@ import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { buddySvg } from './buddy';
 import { OG_HEIGHT, OG_WIDTH, SITE_URL, type SectionKey } from './seo';
-import { INK, PAPER } from './theme';
+import { palette } from './theme';
 
 const require = createRequire(import.meta.url);
 const font = (file: string) => readFileSync(require.resolve(file));
@@ -20,13 +20,11 @@ const fonts = [
   { name: 'IBM Plex Mono', weight: 600, style: 'normal', data: font('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff') },
 ] as const;
 
-const C = {
-  bg: PAPER, ink: INK, muted: '#595851', faint: '#686760', line: '#b4b2aa', dot: '#f35420',
-  frame: '#d5d3ca', well: '#34332f',
-};
+// Cards always use the light theme.
+const C = palette.light;
 const KEY_COLOURS = {
-  plain: { top: '#fffefa', base: '#ebe9e0', front: '#c3c0b6', text: C.ink },
-  orange: { top: '#ff7742', base: '#ff5719', front: '#c53707', text: '#341807' },
+  plain: { top: C.keyTop, base: C.keyBase, front: C.keyFront, text: C.ink },
+  orange: palette.keyOrange,
 };
 const KEY_LABELS: Record<SectionKey, string> = { P: 'Projects', B: 'Blog', A: 'About', O: 'Overview' };
 
@@ -69,8 +67,8 @@ function key(k: SectionKey, size: number): Node {
 
 function board(keys: SectionKey[], size: number): Node {
   return el('div', {
-    display: 'flex', gap: 5, padding: 9, borderRadius: 26, border: `8px solid ${C.frame}`, backgroundColor: C.well,
-    boxShadow: '0 5px 0 1px #b6b3a9, 0 8px 2px #878378, 0 24px 30px -10px rgba(52,41,25,.4)',
+    display: 'flex', gap: 5, padding: 9, borderRadius: 26, border: `8px solid ${C.boardFrame}`, backgroundColor: C.boardWell,
+    boxShadow: C.boardShadow,
   }, ...keys.map(k => key(k, size)));
 }
 

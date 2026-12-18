@@ -29,7 +29,8 @@
   --top: #a6cef2; --base: #82afe0; --front: #4976a6; --shade: #34547a; --side: #6595c7; color: #102642;
 }
 .board .orange {
-  --top: #ff7742; --base: #ff5719; --front: #c53707; --shade: #933207; --side: #eb450f; color: #341807;
+  --top: var(--key-orange-top); --base: var(--key-orange-base); --front: var(--key-orange-front);
+  --shade: var(--key-orange-shade); --side: var(--key-orange-side); color: var(--key-orange-text);
 }
 .board .subtle {
   --top: #d3d2cb; --base: #c0bfb8; --front: #98978f; --shade: #77766f; --side: #aeada6; color: #292925;

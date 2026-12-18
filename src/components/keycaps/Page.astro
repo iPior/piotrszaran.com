@@ -2,7 +2,7 @@
 import './fonts.css'
 import Icons from './Icons.astro'
 import { HOME_TITLE, INDEXABLE, OG_HEIGHT, OG_WIDTH, SITE_NAME, STATIC_PAGES, canonicalUrl, normalizePath, ogImageUrl, person, website } from '@/lib/seo'
-import { PAPER, PAPER_DARK } from '@/lib/theme'
+import { PAPER, PAPER_DARK, themeCss } from '@/lib/theme'
 
 interface Props {
   /** The page's heading; titles become "<heading> | Piotr Szaran". Static pages get it from STATIC_PAGES. */
@@ -67,6 +67,7 @@ const graph = {
     <meta name="twitter:image" content={image} />
     <meta name="twitter:image:alt" content={imageAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    <style is:inline set:html={themeCss}></style>
     <script is:inline define:vars={{ darkPaper: PAPER_DARK }}>
       try {
         if (localStorage.getItem('keycaps-theme') === 'dark') {
@@ -81,26 +82,6 @@ const graph = {
 </html>
 
 <style is:global>
-  :root {
-    color-scheme: light;
-    --bg: #f4f3ee; --ink: #21211f; --ink-soft: #403f3a; --muted: #595851; --faint: #686760;
-    --line: #b4b2aa; --line-soft: #cccac2; --surface: #f8f7f2; --chip: #ebe9e0; --outline: #21211f20;
-    --accent: #ce3900; --accent-ink: #a93810; --dot: #f35420; --grid: #27292322;
-    --print-shadow: 0 1px 2px #35261540, 0 4px 8px #35261514, 0 18px 30px -10px #35261538;
-    --board-frame: #d5d3ca; --board-well: #34332f;
-    --board-shadow: 0 1px 0 1px #aaa79e, 0 5px 0 1px #b6b3a9, 0 8px 2px #878378, 0 14px 12px -5px #34291955, 0 34px 50px -18px #40301a44;
-    --key-top: #fffefa; --key-base: #ebe9e0; --key-front: #c3c0b6; --key-side: #dad7cf; --key-shade: #a29f97; --key-glint: #fff6;
-  }
-  :root[data-theme=dark] {
-    color-scheme: dark;
-    --bg: #171715; --ink: #ecebe4; --ink-soft: #cfcdc5; --muted: #a9a79e; --faint: #94928a;
-    --line: #4d4c47; --line-soft: #3a3935; --surface: #23231f; --chip: #2c2b27; --outline: #ecebe41f;
-    --accent: #ff7a45; --accent-ink: #ff8f5e; --dot: #f35420; --grid: #ecebe41a;
-    --print-shadow: 0 1px 2px #0008, 0 4px 8px #0006, 0 18px 30px -10px #000a;
-    --board-frame: #34332f; --board-well: #0d0d0c;
-    --board-shadow: 0 1px 0 1px #45443f, 0 5px 0 1px #2b2a27, 0 8px 2px #090908, 0 14px 12px -5px #0008, 0 34px 50px -18px #0009;
-    --key-top: #4a4944; --key-base: #3c3b37; --key-front: #222220; --key-side: #302f2c; --key-shade: #191917; --key-glint: #ffffff21;
-  }
   html { background: var(--bg); }
   *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
   body {

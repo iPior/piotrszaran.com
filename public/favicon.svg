@@ -5,9 +5,7 @@
   </mask></defs>
   
   <g transform="translate(0.875 2.875)">
-    <g class="ink" fill="#21211f" mask="url(#face)">
-  <rect x="2" y="1" width="38" height="30" rx="5" />
-  <path d="M16 30h10v5h7v3H9v-3h7z" /></g>
+    <g class="ink" fill="#21211f" mask="url(#face)"><rect x="2" y="1" width="38" height="30" rx="5" /><path d="M16 30h10v5h7v3H9v-3h7z" /></g>
     <circle cx="35" cy="26" r="1.8" fill="#ff5a14" />
   </g>
 </svg>
