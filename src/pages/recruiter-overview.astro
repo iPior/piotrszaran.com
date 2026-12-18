@@ -2,22 +2,68 @@
 import Desk from '@/components/keycaps/Desk.astro';
 import BackKey from '@/components/keycaps/BackKey.astro';
 import '@/components/keycaps/board.css';
-import { github, linkedin, resume } from '@/data';
+import { email, github, linkedin, resume, studioLink, defaultFrontend, defaultBackend, defaultData, defaultPlatformInfrastructure } from '@/data';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
-const highlights = [
-  'Built a hardware purchasing and returns platform with React, TypeScript and role-based permissions.',
-  'Deployed a help desk app to 2,600+ computers, guiding staff through diagnostics and ticket filing.',
-  'Replaced manual network access requests with a searchable workflow and audit exports.',
+// Highlights are trusted HTML so project names can link to their write-ups.
+const jobs = [
+  {
+    title: 'Judicial IT Support Officer (Software\u00a0Developer)',
+    org: 'Ministry of the Attorney General, Judicial Information Technology Office',
+    dates: 'May 2026 - present',
+    highlights: [
+      'Launched <a href="/projects/jito-enarf-form">eNARF</a>, a guided online form for court network access requests that replaced emailed Word documents.',
+      'Built <a href="/projects/jito-jbot">J-Bot</a>, an intranet search assistant measured against a 155-question evaluation suite.',
+      'Led two summer student developers.',
+    ],
+  },
+  {
+    title: 'Regional Systems Officer',
+    org: 'Ministry of the Attorney General, Judicial Information Technology Office',
+    dates: 'May 2025 - May 2026',
+    highlights: [
+      'Built an <a href="/projects/jito-order-management">order management platform</a> for hardware purchasing and returns with React, TypeScript and role-based permissions.',
+      'Deployed a <a href="/projects/judicial-help-desk-email">help desk app</a> to 2,600+ judicial computers.',
+    ],
+  },
+  {
+    title: 'Freelance Web Developer',
+    org: 'Pior Studio',
+    href: studioLink.href,
+    dates: 'Jan 2025 - present',
+    highlights: [
+      'Built websites for <a href="/projects/next-level-therapy">Next Level Therapy</a>, <a href="/projects/njtec-systems">NJ TEC Systems</a> and the <a href="/projects/council-polish-studies">Council of Support for Polish Studies</a>.',
+    ],
+  },
+  {
+    title: 'Asset and Fleet Coordinator',
+    org: 'Ministry of the Solicitor General, Animal Welfare Services',
+    dates: 'Jan 2023 - May 2025',
+    highlights: [
+      'Led the rollout of an asset management system and migrated 3,000+ assets from Excel, using Python for bulk updates.',
+    ],
+  },
 ];
-const skills = ['TypeScript', 'React', 'Node.js', 'PHP', 'PostgreSQL', 'MariaDB', 'Docker', 'Terraform'];
+const skills = [
+  { label: 'Frontend', tools: defaultFrontend },
+  { label: 'Backend', tools: defaultBackend },
+  { label: 'Data', tools: defaultData },
+  { label: 'Infrastructure', tools: defaultPlatformInfrastructure },
+];
 ---
 
-<Desk name="Recruiter Overview" description="A quick overview of Piotr Szaran's software development experience, selected work and skills.">
+<Desk name="Recruiter Overview" description="A quick overview of Piotr Szaran's software development experience, skills and education.">
   <main>
-    <div class="eyebrow">SOFTWARE DEVELOPER · TORONTO, CANADA</div>
     <div class="identity">
-      <h1>Piotr Szaran</h1>
+      <div>
+        <h1>Piotr Szaran</h1>
+        <p class="summary">Software developer in Toronto. I build internal tools for Ontario’s judiciary, and websites for small businesses and nonprofits.</p>
+        <p class="links">
+          <a href={'mailto:' + email}>{email}</a>
+          <a href={linkedin} target="_blank">LinkedIn <ArrowUpRight size={14}/></a>
+          <a href={github} target="_blank">GitHub <ArrowUpRight size={14}/></a>
+        </p>
+      </div>
       <nav class="keys" aria-label="Keyboard navigation"><div class="board">
         <a href={resume} target="_blank" data-key="R" aria-keyshortcuts="R" aria-label="Resume (opens PDF)">
           <span class="cap"><kbd>R</kbd><ArrowUpRight size={18}/><span>Resume</span></span>
@@ -25,61 +71,94 @@ const skills = ['TypeScript', 'React', 'Node.js', 'PHP', 'PostgreSQL', 'MariaDB'
         <BackKey />
       </div></nav>
     </div>
-    <p class="summary">Software developer building internal tools for Ontario’s judiciary, websites for small businesses and nonprofits, and a self-hosted platform at home.</p>
 
-    <section>
-      <h2>Selected work</h2>
-      <ul>{highlights.map((item) => <li>{item}</li>)}</ul>
-      <p class="role">Judicial IT Support Officer (Software&nbsp;Developer) · Ontario Ministry of the Attorney General <span>May 2026 - present</span></p>
-      <p class="previous">Previously: Regional Systems Officer, Ontario Ministry of the Attorney General · May 2025 - May 2026</p>
-      <p class="previous">Also: Freelance Web Developer, Pior Studio · Jan 2025 - present</p>
-      <p class="previous">Before that: Asset and Fleet Coordinator, Ontario Ministry of the Solicitor General · Jan 2023 - May 2025</p>
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <ol class="rows">
+        {jobs.map((job) => (
+          <li>
+            <span class="when">{job.dates}</span>
+            <div>
+              <h3>{job.title}</h3>
+              <p class="org">{job.href ? <a href={job.href} target="_blank" rel="noopener">{job.org}</a> : job.org}</p>
+              <ul>{job.highlights.map((item) => <li set:html={item} />)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
 
-    <section>
-      <h2>Tools I use</h2>
-      <p class="skills">{skills.join(' · ')}</p>
+    <section aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <dl class="rows">
+        {skills.map(({ label, tools }) => (
+          <div>
+            <dt class="when">{label}</dt>
+            <dd>{tools.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
 
-    <section class="education">
-      <h2>Education</h2>
-      <p>Honours Bachelor of Science, major in Statistics, minors in Computer Science and Mathematics · University of Toronto, 2023</p>
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <div class="rows">
+        <div>
+          <span class="when">2023</span>
+          <div>
+            <h3>Honours Bachelor of Science</h3>
+            <p class="org">University of Toronto</p>
+            <p class="detail">Major in Statistics, minors in Computer Science and Mathematics</p>
+          </div>
+        </div>
+      </div>
     </section>
-
-    <nav class="links" aria-label="Contact and profiles">
-      <a href={linkedin} target="_blank">LinkedIn <ArrowUpRight size={14}/></a>
-      <a href={github} target="_blank">GitHub <ArrowUpRight size={14}/></a>
-    </nav>
   </main>
 </Desk>
 
 <style>
-  main { width: min(100%, 760px); margin: auto; padding: clamp(34px,6vh,70px) 0 46px; }
-  .identity { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 10px; }
-  .keys { flex: 0 0 auto; }
+  main { width: min(100%, 800px); margin: auto; padding: clamp(34px,6vh,70px) 0 46px; }
+
+  .identity { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; }
+  .keys { flex: 0 0 auto; margin-top: 8px; }
   .board { --size: 80px; padding: 4px; border-width: 5px; border-radius: 19px; }
   .board :global(.cap span) { font-size: 13px; }
-  .eyebrow { color: var(--muted); font: 12px/1.5 var(--mono); letter-spacing: .04em; }
-  h1 { font: 670 clamp(54px,8vw,84px)/1 var(--sans); letter-spacing: -.069em; }
-  .summary { max-width: 620px; margin-top: 18px; color: var(--ink-soft); font: 440 clamp(19px,2.5vw,25px)/1.45 var(--sans); letter-spacing: -.025em; }
-  section { margin-top: 34px; }
-  h2 { padding-bottom: 10px; border-bottom: 1px solid var(--line); font: 650 20px/1.2 var(--sans); letter-spacing: -.04em; }
-  ul { margin: 13px 0 0; padding-left: 19px; }
-  li { padding-left: 4px; margin: 8px 0; color: var(--ink-soft); font: 16px/1.5 var(--sans); }
-  li::marker { color: var(--accent); }
-  .role { margin-top: 18px; font: 630 15px/1.5 var(--sans); }
-  .role span { color: var(--muted); font: 12px var(--mono); white-space: nowrap; }
-  .previous, .education p { margin-top: 6px; color: var(--muted); font: 14px/1.5 var(--sans); }
-  .skills { margin-top: 13px; color: var(--ink-soft); font: 16px/1.8 var(--sans); }
-  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 34px; font: 14px var(--sans); }
-  .links a { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; }
+  h1 { font: 670 clamp(50px,7.4vw,80px)/1 var(--sans); letter-spacing: -.065em; }
+  h1::after { content: ''; display: inline-block; background: var(--dot); width: .068em; height: .8em; margin-left: .095em; vertical-align: -.055em; }
+  .summary { max-width: 34em; margin-top: 16px; color: var(--ink-soft); font: 440 clamp(18px,2.1vw,21px)/1.45 var(--sans); letter-spacing: -.018em; text-wrap: pretty; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; font: 15px/1.4 var(--sans); }
+  .links a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; text-decoration: underline; text-decoration-color: var(--dot); text-underline-offset: 4px; }
   .links a:hover { color: var(--accent); }
-  @media(max-width: 600px) {
+
+  section { margin-top: 44px; }
+  h2 { padding-bottom: 12px; border-bottom: 1px solid var(--line); font: 650 24px/1.2 var(--sans); letter-spacing: -.04em; }
+
+  /* One shared grid: a fixed date or label column, then the content. */
+  .rows { list-style: none; }
+  .rows > :is(li, div) { display: grid; grid-template-columns: 9.5rem minmax(0,1fr); gap: 0 20px; padding-top: 20px; }
+  .rows > div { padding-top: 14px; }
+  .when { padding-top: 4px; color: var(--muted); font: 12px/1.5 var(--mono); }
+  h3 { font: 630 18px/1.3 var(--sans); letter-spacing: -.025em; }
+  .org { margin-top: 2px; color: var(--muted); font: 15px/1.45 var(--sans); }
+  .org a:hover { color: var(--accent); }
+  .detail { margin-top: 6px; color: var(--ink-soft); font: 15.5px/1.5 var(--sans); }
+  ul { margin-top: 8px; padding-left: 18px; list-style: disc; }
+  ul li { padding-left: 4px; margin-top: 5px; color: var(--ink-soft); font: 15.5px/1.5 var(--sans); text-wrap: pretty; }
+  ul li::marker { color: var(--accent); }
+  ul li :global(a) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--dot); text-underline-offset: 3px; }
+  ul li :global(a:hover) { color: var(--accent); }
+  dl.rows > div { align-items: baseline; }
+  dl .when { padding-top: 0; }
+  dd { font: 490 16.5px/1.5 var(--sans); letter-spacing: -.015em; }
+
+  @media(max-width: 640px) {
     main { padding-top: 28px; }
-    .identity { gap: 14px; }
+    .identity { flex-direction: column; gap: 24px; }
+    .keys { margin-top: 0; }
     .board { --size: 68px; }
-    .identity h1 { font-size: clamp(42px,11vw,64px); }
-    .role span { display: block; }
-    section { margin-top: 28px; }
+    h1 { font-size: clamp(44px,13vw,64px); }
+    section { margin-top: 36px; }
+    .rows > :is(li, div) { grid-template-columns: 1fr; }
+    .when { padding-top: 0; margin-bottom: 2px; }
   }
 </style>
