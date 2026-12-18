@@ -10,9 +10,9 @@ Run `bunx astro check` and `bun run build` before previewing the static output w
 
 ## Search and sharing
 
-Page titles, descriptions and the indexing switch live in `src/lib/seo.ts`. Every page is `noindex` while `INDEXABLE` is false. Set it to true when this site replaces www.piotrszaran.com. Canonical URLs, the sitemap and JSON-LD always use the production origin, `https://www.piotrszaran.com`.
+Page titles, descriptions and the indexing switch live in `src/lib/seo.ts`. Search engines may index every page while `INDEXABLE` is true; set it to false to hide the site. Canonical URLs, the sitemap and JSON-LD always use the production origin, `https://www.piotrszaran.com`. The previous site lives at v2.piotrszaran.com, and `vercel.json` redirects its old `/blogs/` links to `/blog/`.
 
-Each page gets a 1200x630 social card at `/og/<path>.png`. The build renders the cards from `src/lib/og-card.ts`, using each page's title and description. Social cards load from the Vercel production domain, so link previews work before the domain switch.
+Each page gets a 1200x630 social card at `/og/<path>.png`. The build renders the cards from `src/lib/og-card.ts`, using each page's title and description. Social cards load from the Vercel production domain.
 
 The favicon and app icons in `public/` are drawn from the header buddy in `src/lib/buddy.ts`. Run `bun scripts/icons.ts` after changing it.
 
