@@ -6,6 +6,7 @@ import { email, github, linkedin, resume, studioLink, defaultFrontend, defaultBa
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 
 // Highlights are trusted HTML so project names can link to their write-ups.
+// Jobs are sorted by end date, newest first, so current roles lead.
 // Each highlight: what was built, one <strong> result, and the stack on its own line.
 const jobs = [
   {
@@ -27,21 +28,6 @@ const jobs = [
     ],
   },
   {
-    title: 'Regional Systems Officer',
-    org: 'Ministry of the Attorney General, Judicial Information Technology Office',
-    dates: 'May 2025 - May 2026',
-    highlights: [
-      {
-        text: 'Built an <a href="/projects/jito-order-management">order management platform</a> for hardware purchasing, receiving and deployment that <strong>replaced the team\'s Excel tracking</strong>, with role-based access and transaction checks.',
-        stack: ['React', 'TypeScript', 'Node.js', 'Express', 'MariaDB', 'GitHub Actions'],
-      },
-      {
-        text: 'Replaced the judiciary\'s static support email with a guided <a href="/projects/judicial-help-desk-email">help desk app</a> that attaches system diagnostics, <strong>deployed to 2,600+ judicial computers</strong>.',
-        stack: ['PowerShell', 'WPF'],
-      },
-    ],
-  },
-  {
     title: 'Freelance Software Developer',
     org: 'Pior Studio',
     href: studioLink.href,
@@ -54,6 +40,21 @@ const jobs = [
       {
         text: 'Built and maintain sites for <a href="/projects/njtec-systems">NJ TEC Systems</a> and the <a href="/projects/council-polish-studies">Council of Support for Polish Studies</a>, whose <strong>bilingual content the council edits itself</strong>.',
         stack: ['Astro', 'Next.js', 'Sanity', 'Vercel'],
+      },
+    ],
+  },
+  {
+    title: 'Regional Systems Officer',
+    org: 'Ministry of the Attorney General, Judicial Information Technology Office',
+    dates: 'May 2025 - May 2026',
+    highlights: [
+      {
+        text: 'Built an <a href="/projects/jito-order-management">order management platform</a> for hardware purchasing, receiving and deployment that <strong>replaced the team\'s Excel tracking</strong>, with role-based access and transaction checks.',
+        stack: ['React', 'TypeScript', 'Node.js', 'Express', 'MariaDB', 'GitHub Actions'],
+      },
+      {
+        text: 'Replaced the judiciary\'s static support email with a guided <a href="/projects/judicial-help-desk-email">help desk app</a> that attaches system diagnostics, <strong>deployed to 2,600+ judicial computers</strong>.',
+        stack: ['PowerShell', 'WPF'],
       },
     ],
   },
